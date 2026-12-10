@@ -9,10 +9,14 @@ verzweigte, simulationsfähige Szenarien überführt. Jede Entscheidung im Szena
 
 **Live ansehen:** https://jien234.github.io/szenarienersteller/
 
+**Nur Mitspielen (ohne Werkstatt, z. B. für Schulklassen):** https://jien234.github.io/szenarienersteller/#mitspielen
+
 ## Zwei Bereiche
 
 **Mitspielen** – für Bürger:innen
 - allein (mit Rolle wie Schüler:in, Landwirt:in, Pendler:in …) oder in der Gruppe mit Abstimmung
+- alltagsnahe Rollen-Szenarien: Wahl von Anbietern mit „Weltraum-Check“, Folgen „für dich“ und „wenn viele so handeln wie du“
+- die Zukunftsansicht hängt von den getroffenen Entscheidungen ab
 - Jahresleiste, drehbarer 3D-Globus und Weltkarte zeigen, wie sich Orbit und Erde verändern
 - Optionskarten mit Folgen-Pfeilen, Waage für Vor- und Nachteile, Wahrscheinlichkeit und Zitaten aus der Beteiligung
 - Infoboxen, Begriffserklärungen, Zeitsprung in die Zukunft
@@ -26,7 +30,7 @@ verzweigte, simulationsfähige Szenarien überführt. Jede Entscheidung im Szena
 - Import und Export als JSON
 
 ## Hinweise
-- Alle Inhalte (Beiträge, Szenarien, Zahlen, Firmen) sind **erfundene Beispieldaten**.
+- Alle Inhalte (Beiträge, Szenarien, Zahlen) sind **erfundene Beispieldaten**. Die Firmen StarWave, OrbitNet, SkyFarm und AgroOrbit sind **erfunden**.
 - Die Zukunftsansicht zeigt eine vereinfachte, mögliche Entwicklung zur Veranschaulichung, **keine Vorhersage**.
 - Daten werden nur im Browser (localStorage) gespeichert; es gibt keinen Server.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Szenarienersteller</title>
-<meta name="claude:search" content="Eine freundliche Mitmach-Simulation für Bewohner:innen zum Thema Weltraumschrott: allein oder in der Gruppe Entscheidungen treffen, mit Jahresleiste, drehbarem 3D-Globus und Weltkarte, die zeigen, wie sich Erde und Orbit verändern. Optionskarten zeigen Folgen als Pfeile und Waage, Infoboxen erklären Begriffe und Herkunft der Ideen. Dazu eine Werkstatt zum Bauen der Szenarien. Ähnlich einem interaktiven Planspiel.">
+<meta name="claude:search" content="Eine freundliche Mitmach-Simulation zum Thema Weltraumschrott: allein mit einer Rolle wie Schüler:in oder Landwirt:in oder in der Gruppe Alltagsentscheidungen treffen, etwa welchen Internet-Anbieter man wählt, mit Weltraum-Check, Folgen für dich und Wenn viele so handeln. Jahresleiste, 3D-Globus und Weltkarte zeigen die Zukunft. Dazu eine Werkstatt zum Bauen der Szenarien. Ähnlich einem interaktiven Planspiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +80,7 @@ main{padding:18px max(4vw,16px) 40px;max-width:1440px;margin:0 auto}
 <main>
 <section id="v-spielen" hidden>
 <style>
-#v-spielen{--r:18px;--line2:light-dark(#c9cde0,#3a3f55)}
+#v-spielen{--r:18px;--line2:light-dark(#c9cde0,#3a3f55);--hi:light-dark(#2a31b0,#9aa2ff)}
 html.p-big #v-spielen{zoom:1.15}
 html.p-contrast{--mute:var(--ink);--line:light-dark(#4a4f63,#b9bdd0);--soft:light-dark(#e2e5f3,#2a2f42)}
 html.p-less #v-spielen .lead,html.p-less #v-spielen .qt,html.p-less #v-spielen .hint{display:none}
@@ -94,9 +94,9 @@ html.p-still *{transition:none!important;animation:none!important}
 .ylab{display:flex;gap:6px;align-items:center;font-weight:600;font-size:14px;color:var(--mute)}
 .yw{flex:1;padding:30px 18px 0}
 .ytrack{position:relative;height:10px;background:var(--line2);border-radius:5px}
-.yfill{position:absolute;left:0;top:0;bottom:0;background:var(--orbit);border-radius:5px;transition:width .7s}
-.yprev{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 10px);transition:width .7s}
-.yd{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--paper);border:3px solid var(--orbit)}
+.yfill{position:absolute;left:0;top:0;bottom:0;background:var(--hi);border-radius:5px;transition:width .7s}
+.yprev{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 10px);transition:width .7s}.yprev.g{background:repeating-linear-gradient(90deg,var(--good) 0 6px,transparent 6px 10px)}
+.yd{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--paper);border:3px solid var(--hi)}
 .ynow{position:absolute;top:-32px;transform:translateX(-50%);background:var(--orbit);color:#fff;font:700 15px "Space Grotesk",sans-serif;padding:3px 11px;border-radius:99px;transition:left .7s;white-space:nowrap}
 .yticks{position:relative;height:20px;font-size:12px;color:var(--mute)}.yticks span{position:absolute;transform:translateX(-50%);top:5px}
 .ptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -106,14 +106,14 @@ html.p-still *{transition:none!important;animation:none!important}
 .tog{display:inline-flex;gap:8px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;font-size:15px}
 .tog input{width:20px;height:20px;margin:0;accent-color:var(--orbit)}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;align-items:start}
-@media(max-width:980px){.pgrid{grid-template-columns:minmax(0,1fr)}.world{order:-1}}
+@media(max-width:980px){.pgrid{grid-template-columns:minmax(0,1fr)}.world{order:2}}
 .world{position:sticky;top:110px;background:#0b1038;color:#e8ecff;border-radius:22px;padding:14px;overflow:hidden;
 background-image:radial-gradient(1px 1px at 12% 18%,#ffffff99 50%,transparent),radial-gradient(1px 1px at 72% 84%,#ffffff88 50%,transparent),radial-gradient(1.5px 1.5px at 86% 14%,#ffffffaa 50%,transparent),radial-gradient(1px 1px at 38% 64%,#ffffff77 50%,transparent),radial-gradient(1px 1px at 58% 8%,#ffffff88 50%,transparent),radial-gradient(1.5px 1.5px at 6% 76%,#ffffff99 50%,transparent)}
 @media(max-width:980px){.world{position:relative;top:0}}
 .wtabs{display:flex;gap:4px;background:#ffffff1a;border-radius:12px;padding:4px;width:max-content}
 #v-spielen .wtabs button{background:transparent;border:0;color:#e8ecff;min-height:36px;padding:6px 14px}
 #v-spielen .wtabs button.on{background:#fff;color:#1b2080;font-weight:600}
-#wglobe{height:330px;cursor:grab;touch-action:none}@media(max-width:600px){#wglobe{height:250px}}
+#wglobe{height:330px;cursor:grab;touch-action:pan-y}@media(max-width:600px){#wglobe{height:230px}}
 #wmap{position:relative;margin:12px 0 4px}#mapc{display:block;border-radius:12px}
 .mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ff6a3d;color:#fff;box-shadow:0 0 0 3px #ff6a3d55}
 .mk .ic{width:16px;height:16px}.mk.s1{background:#f0a13a;box-shadow:0 0 0 3px #f0a13a55}
@@ -130,11 +130,11 @@ background-image:radial-gradient(1px 1px at 12% 18%,#ffffff99 50%,transparent),r
 .kick{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:light-dark(#2a31b0,#aeb4ff)}
 #play h2{font-size:clamp(28px,3.4vw,42px);margin:6px 0 10px;outline:none}
 .lead{font-size:18px;margin:0 0 18px;max-width:62ch}
-.term{display:inline!important;background:none;border:0!important;border-bottom:2px dotted var(--orbit)!important;border-radius:0!important;padding:0;min-height:0;font:inherit;color:inherit;cursor:help}
+.term{display:inline!important;background:none;border:0!important;border-bottom:2px dotted var(--hi)!important;border-radius:0!important;padding:0;min-height:0;font:inherit;color:inherit;cursor:help}
 .q{font-size:19px;font-weight:600;margin:4px 0 12px}
 .tiles,.tiles2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}.tiles2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 #v-spielen .tile{flex-direction:column;gap:8px;padding:22px 16px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--paper);min-height:150px;font-size:15px;transition:transform .15s,border-color .15s}
-#v-spielen .tile:hover{transform:translateY(-3px);border-color:var(--orbit)}.tile b{font:700 19px "Space Grotesk",sans-serif}.tile span{color:var(--mute);font-size:14px}.tile .ic{color:var(--orbit)}
+#v-spielen .tile:hover{transform:translateY(-3px);border-color:var(--orbit)}.tile b{font:700 19px "Space Grotesk",sans-serif}.tile span{color:var(--mute);font-size:14px}.tile .ic{color:var(--hi)}
 .ocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:0 0 14px}
 .oc{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px}
 .oc.no{border-style:dashed;opacity:.7}
@@ -143,7 +143,7 @@ background-image:radial-gradient(1px 1px at 12% 18%,#ffffff99 50%,transparent),r
 .effs{display:flex;flex-wrap:wrap;gap:6px}
 .ef{white-space:nowrap;display:inline-flex;gap:5px;align-items:center;font-size:14px;font-weight:500;padding:5px 11px;border-radius:99px;background:var(--soft)}
 .ef .ic{width:16px;height:16px}.ef.good{background:var(--good-bg);color:var(--good)}.ef.bad{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
-.wk{display:inline-flex;gap:3px;align-items:center;font-size:12px;color:var(--mute);white-space:nowrap}.wk i{width:7px;height:7px;border-radius:50%;background:var(--line2)}.wk i.on{background:var(--orbit)}.wk span{margin-left:4px}
+.wk{display:inline-flex;gap:3px;align-items:center;font-size:12px;color:var(--mute);white-space:nowrap}.wk i{width:7px;height:7px;border-radius:50%;background:var(--line2)}.wk i.on{background:var(--hi)}.wk span{margin-left:4px}
 .waage{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:4px;font-size:13px;font-weight:600}
 .waage svg{width:180px;height:62px}.wl.good{color:var(--good);text-align:right}.wl.bad{color:var(--acc)}
 .qt{display:flex;gap:10px;margin:0;background:var(--soft);border-radius:14px;padding:10px 12px}
@@ -157,9 +157,9 @@ background-image:radial-gradient(1px 1px at 12% 18%,#ffffff99 50%,transparent),r
 .sm{font-size:18px;margin:0 0 12px;display:flex;gap:8px;align-items:center}
 .hint{font-size:14px;color:var(--mute);margin:-6px 0 12px}
 .minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.mini{display:flex;gap:10px;align-items:flex-start}.mini>.ic{width:26px;height:26px;color:var(--orbit);margin-top:2px}.mi{flex:1}
+.mini{display:flex;gap:10px;align-items:flex-start}.mini>.ic{width:26px;height:26px;color:var(--hi);margin-top:2px}.mi{flex:1}
 .mh{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}.mh b{font:700 17px "Space Grotesk",sans-serif}
-.tr{position:relative;height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .7s}.tr .old{background:var(--line2)}.tr .new{background:var(--orbit)}
+.tr{position:relative;height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .7s}.tr .old{background:var(--line2)}.tr .new{background:var(--hi)}
 .dl{display:inline-flex;gap:4px;align-items:center;font-size:13px;font-weight:600;margin-top:5px}.dl .ic{width:15px;height:15px}.dl.good{color:var(--good)}.dl.bad{color:var(--acc)}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;align-items:center}.tag{display:inline-flex;gap:6px;align-items:center;background:var(--soft);border-radius:99px;padding:6px 12px;font-size:14px}
 .me{display:flex;gap:14px;align-items:flex-start;background:var(--good-bg);border-radius:var(--r);padding:16px 18px;margin:0 0 14px}.me .ic.lg{color:var(--good)}
@@ -187,7 +187,7 @@ background-image:radial-gradient(1px 1px at 12% 18%,#ffffff99 50%,transparent),r
 .path{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:s}
 .path li{flex:1 1 200px;background:var(--soft);border-radius:14px;padding:12px;font-size:14px;position:relative}.path li span{display:block;color:var(--mute);font-size:13px}.path li>b{display:block;margin:2px 0 8px;font-size:15px}
 .ends{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 14px}
-.end{border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:15px;display:flex;gap:8px;align-items:center}.end.on{border:2px solid var(--orbit);background:var(--soft)}.end .ic{color:var(--orbit)}
+.end{border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:15px;display:flex;gap:8px;align-items:center}.end.on{border:2px solid var(--orbit);background:var(--soft)}.end .ic{color:var(--hi)}
 .rate{display:flex;gap:10px;flex-wrap:wrap}
 #v-spielen .rate button{flex-direction:column;min-width:120px;padding:14px;border-radius:16px}
 .note2{background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px}
@@ -197,6 +197,17 @@ dialog::backdrop{background:rgba(10,14,40,.55)}dialog h2{font-size:28px;margin:6
 .ibox{border-radius:16px;background:var(--soft);padding:14px 16px;margin:0 0 10px}.ibox h3{font-size:16px;margin:0 0 8px;display:flex;gap:8px;align-items:center}.ibox p{margin:0 0 6px}
 .ibox.tip{background:light-dark(#fff4cf,#3a3214)}.ibox.tip .ic{color:light-dark(#8a6400,#ffd66b)}
 .say{margin:4px 0;font-size:15px}.say.good{color:var(--good)}.say.bad{color:var(--acc)}
+.wc{border:1.5px dashed var(--line2);border-radius:14px;padding:10px 12px}.wct{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--hi);margin-bottom:6px}
+.wcr{display:flex;flex-wrap:wrap;gap:6px}.wci{display:inline-flex;gap:5px;align-items:center;font-size:13px;padding:4px 10px;border-radius:99px;background:var(--soft)}.wci .ic{width:16px;height:16px}
+.wci.good{background:var(--good-bg);color:var(--good)}.wci.bad{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+.wv{grid-column:1/-1;text-align:center;font-size:13px;font-weight:600;color:var(--mute);margin-top:2px}.wv.good{color:var(--good)}.wv.bad{color:var(--acc)}
+.me.nt{background:var(--soft)}.me.nt .ic.lg{color:var(--hi)}
+.crowd .ppl{display:flex;flex-wrap:wrap;gap:2px;color:var(--line2)}.crowd .ppl .ic{width:22px;height:22px}.crowd.good .ppl{color:var(--good)}.crowd.bad .ppl{color:var(--acc)}
+.fut{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:15px;background:var(--soft);border-radius:12px;padding:10px 12px}.fut b{font:700 17px "Space Grotesk",sans-serif}
+.arr{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}.arr.good{background:var(--good-bg);color:var(--good)}.arr.bad{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+.fut.big2{margin:0 0 12px;font-weight:600}.fut.big2.good{background:var(--good-bg);color:var(--good)}.fut.big2.bad{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.tip{display:block;font-size:12px;color:var(--mute);margin-top:4px;line-height:1.35;font-weight:400}.tag{white-space:nowrap}.tag.fd{background:var(--good-bg);color:var(--good);font-weight:600}
+header.lock .mode{display:none}
 </style>
 <div class="pv">
 <div id="ptop"></div>
@@ -286,7 +297,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <script src="lib/topojson-client.min.js"></script>
 <script>
 {
-const KEY='szenarienersteller.v4',W=160,H=58,GW=860,GH=640;
+const KEY='szenarienersteller.v5',W=160,H=58,GW=860,GH=640;
 const TY={situation:'Situation',entscheidung:'Entscheidung',regel:'Regel',ende:'Ende'};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -298,12 +309,12 @@ function example(){return{
 name:'Weltraumschrott im Erdorbit',start:'n1',startJahr:2026,weltKennzahl:'risiko',
 introKurz:'Um die Erde kreist immer mehr Weltraumschrott. Du entscheidest, was passiert, und siehst sofort die Folgen.',
 intro:'Rund um die Erde kreisen immer mehr kaputte Satelliten und Trümmerteile. Sie gefährden Satelliten, die wir jeden Tag für Navigation, Wetterbericht und Internet brauchen. In dieser Simulation triffst du die Entscheidungen und siehst sofort, welche Folgen sie mit hoher Wahrscheinlichkeit haben. Alle Wahlmöglichkeiten stammen aus Beiträgen von Bürger:innen, Fachleuten und Betroffenen.',
-metrics:[{id:'kosten',name:'Kosten',start:20,good:'low',icon:'coin',desc:'Was es die Allgemeinheit kostet'},{id:'risiko',name:'Gefahr im Orbit',start:70,good:'low',icon:'satellite',desc:'Wie gefährdet Satelliten sind'},{id:'akzeptanz',name:'Zustimmung',start:50,good:'high',icon:'heart-handshake',desc:'Wie viele Menschen die Lösung mittragen'}],
+metrics:[{id:'kosten',name:'Kosten',start:20,good:'low',icon:'coin',desc:'Was es die Allgemeinheit kostet'},{id:'risiko',name:'Gefahr im Orbit',start:55,good:'low',icon:'satellite',desc:'Wie gefährdet Satelliten durch Schrott sind (0 = kaum, 100 = sehr)'},{id:'akzeptanz',name:'Zustimmung',start:50,good:'high',icon:'heart-handshake',desc:'Wie viele Menschen die Lösung mittragen'}],
 services:[
-{id:'wetter',name:'Wetterbericht',icon:'cloud-storm',ab:50,text:'Wettervorhersagen werden ungenauer',regions:[[10,50,16],[-95,40,20],[115,32,16]]},
-{id:'gps',name:'Navigation',icon:'gps',ab:62,text:'Navigation per Satellit fällt zeitweise aus',regions:[]},
+{id:'wetter',name:'Wetterbericht',icon:'cloud-storm',ab:60,text:'Wettervorhersagen werden ungenauer',regions:[[10,50,16],[-95,40,20],[115,32,16]]},
+{id:'gps',name:'Navigation',icon:'gps',ab:66,text:'Navigation per Satellit fällt zeitweise aus',regions:[]},
 {id:'internet',name:'Internet per Satellit',icon:'wifi-off',ab:72,text:'Abgelegene Regionen verlieren ihr Internet',regions:[[20,2,24],[-60,-12,20],[-100,62,16],[100,62,20],[134,-25,14]]},
-{id:'warnung',name:'Katastrophenwarnung',icon:'bell-ringing',ab:82,text:'Warnungen vor Stürmen und Fluten kommen zu spät',regions:[[85,20,12],[-72,18,9],[122,12,9],[36,-18,8]]}],
+{id:'warnung',name:'Katastrophenwarnung',icon:'bell-ringing',ab:80,text:'Warnungen vor Stürmen und Fluten kommen zu spät',regions:[[85,20,12],[-72,18,9],[122,12,9],[36,-18,8]]}],
 roles:[
 {id:'pendler',name:'Pendler:in',icon:'car',services:['gps','wetter'],texte:{gps:'Dein Navi zeigt öfter falsche Wege oder fällt ganz aus. Staus und Umwege werden häufiger.',wetter:'Glatteis und Unwetter kommen öfter überraschend.'},gut:'Navi und Wetter-App funktionieren wie gewohnt.'},
 {id:'landwirt',name:'Landwirt:in',icon:'tractor',services:['wetter','gps'],texte:{wetter:'Unwetter kommen überraschender. Aussaat und Ernte sind schwerer zu planen.',gps:'Traktoren mit Satelliten-Lenkung arbeiten ungenauer.'},gut:'Wetterdaten und Satelliten-Lenkung bleiben verlässlich.'},
@@ -326,7 +337,7 @@ contribs:[
 nodes:[
 {id:'n1',type:'situation',title:'Es wird eng im Orbit',text:'Immer mehr Trümmer kreisen um die Erde und gefährden Satelliten.',contribIds:['b1'],subjectId:'s1',reason:'Ausgangslage, wie sie in der Beteiligung beschrieben wurde',x:340,y:20},
 {id:'n2',type:'entscheidung',title:'Was soll passieren?',text:'In der Beteiligung wurden zwei Wege vorgeschlagen.',contribIds:['b2','b3'],subjectId:'s4',reason:'Moderation fasst die Beiträge zu einem Entscheidungspunkt zusammen',x:340,y:120},
-{id:'n3',type:'situation',title:'Die Mission wird geplant',text:'Eine Mission zum Einsammeln großer Trümmer wird vorbereitet.',contribIds:['b2'],subjectId:'s2',reason:'Folge der Option Aufräummission',x:150,y:230},
+{id:'n3',type:'entscheidung',title:'Wer bezahlt die Mission?',text:'Österreich kann allein zahlen oder sich die Kosten mit anderen Ländern teilen.',contribIds:['b4','b5'],subjectId:'s4',reason:'Moderation bündelt Finanzierungsfragen',x:150,y:230},
 {id:'n4',type:'regel',title:'Reicht das Geld?',text:'Die Zustimmung hängt an den Kosten.',contribIds:['b4'],subjectId:'s1',reason:'Bürger:innen knüpfen ihre Zustimmung an eine Kostengrenze',x:150,y:350},
 {id:'n5',type:'ende',title:'Mission gestoppt',text:'Zu teuer: Die Zustimmung bricht ein, der Schrott bleibt oben.',contribIds:['b4'],subjectId:'s1',reason:'Kostengrenze aus Beitrag b4 überschritten',x:20,y:510},
 {id:'n6',type:'ende',title:'Der Orbit wird sauberer',text:'Große Trümmer werden entfernt, Satelliten sind sicherer.',contribIds:['b2'],subjectId:'s2',reason:'Kostengrenze eingehalten',x:260,y:510},
@@ -336,122 +347,135 @@ nodes:[
 {id:'n10',type:'ende',title:'Gemeinsame Regel für alle',text:'Die Regel kommt später, gilt aber für viele Länder und wird mitgetragen.',contribIds:['b5'],subjectId:'s5',reason:'Folge der internationalen Abstimmung',x:680,y:510}],
 trans:[
 {id:'t1',from:'n1',to:'n2',label:'Weiter',kurz:'',folge:'',jahre:0,wk:'wahrscheinlich',wissen:'',effects:{},contribId:'',subjectId:'',reason:'',cond:null},
-{id:'t2',from:'n2',to:'n3',label:'Trümmer einsammeln',kurz:'Eine Mission holt große Trümmer aus dem Orbit.',folge:'Österreich beteiligt sich mit anderen Ländern an einer Mission, die große Trümmerteile einfängt. Das kostet viel Geld, und Ergebnisse gibt es erst in einigen Jahren.',jahre:3,wk:'sehr wahrscheinlich',wissen:'In Europa werden erste Missionen vorbereitet, die Weltraumschrott gezielt einfangen sollen.',effects:{kosten:40,risiko:-10,akzeptanz:5},contribId:'b2',subjectId:'s2',reason:'Technisch machbarer Weg laut Fachperson',cond:null},
-{id:'t3',from:'n2',to:'n7',label:'Betreiber in die Pflicht',kurz:'Wer Satelliten startet, räumt sie auch wieder weg.',folge:'Firmen, die Satelliten starten, müssen sie am Ende selbst wieder aus dem Orbit holen. Für die Allgemeinheit kostet das wenig, die Betreiber sind aber verärgert.',jahre:2,wk:'wahrscheinlich',wissen:'Schon heute gibt es Richtlinien, nach denen Satelliten nach dem Ende ihrer Arbeit den Orbit verlassen sollen. Sie werden aber nicht immer eingehalten.',effects:{kosten:5,risiko:-5,akzeptanz:-5},contribId:'b3',subjectId:'s3',reason:'Forderung aus dem Stakeholder-Workshop',cond:null},
-{id:'t4',from:'n3',to:'n4',label:'Weiter',kurz:'',folge:'',jahre:1,wk:'wahrscheinlich',wissen:'',effects:{},contribId:'',subjectId:'',reason:'',cond:null},
-{id:'t5',from:'n4',to:'n5',label:'Zu teuer',kurz:'Die Kosten sind über der Grenze. Die Mission wird gestoppt.',folge:'Die Kosten liegen über der Grenze, die Bürger:innen genannt haben. Die Unterstützung bricht weg, und die Mission wird gestoppt. Der Schrott bleibt oben.',jahre:1,wk:'sehr wahrscheinlich',wissen:'Schon ein Teil mit wenigen Zentimetern kann einen Satelliten bei einem Zusammenstoß zerstören, weil es so schnell fliegt.',effects:{akzeptanz:-25},contribId:'b4',subjectId:'s1',reason:'Kostengrenze 55 aus der Co-Design-Runde',cond:{m:'kosten',op:'>',v:55}},
-{id:'t6',from:'n4',to:'n6',label:'Geld reicht',kurz:'Die Mission startet und räumt große Trümmer weg.',folge:'Die Kosten bleiben im Rahmen. Die Mission startet und entfernt große Trümmer, das Risiko für Satelliten sinkt deutlich.',jahre:2,wk:'wahrscheinlich',wissen:'Große Trümmer zuerst zu entfernen bringt am meisten, weil sie bei Zusammenstößen in viele kleine Teile zerbrechen.',effects:{risiko:-35,akzeptanz:10},contribId:'b2',subjectId:'s2',reason:'Mission kann wie geplant starten',cond:null},
+{id:'t2',trend:-0.3,fuerDich:'Ein kleiner Teil deiner Steuern fließt in die Mission. Ergebnisse siehst du erst in ein paar Jahren.',viele:'Wenn viele Länder so handeln, wird der Orbit Stück für Stück sauberer.',from:'n2',to:'n3',label:'Trümmer einsammeln',kurz:'Eine Mission holt große Trümmer aus dem Orbit.',folge:'Österreich beteiligt sich mit anderen Ländern an einer Mission, die große Trümmerteile einfängt. Das kostet viel Geld, und Ergebnisse gibt es erst in einigen Jahren.',jahre:3,wk:'sehr wahrscheinlich',wissen:'In Europa werden erste Missionen vorbereitet, die Weltraumschrott gezielt einfangen sollen.',effects:{kosten:40,risiko:-10,akzeptanz:5},contribId:'b2',subjectId:'s2',reason:'Technisch machbarer Weg laut Fachperson',cond:null},
+{id:'t3',trend:-0.25,fuerDich:'Für dich kostet es fast nichts. Satelliten-Dienste könnten etwas teurer werden.',viele:'Wenn viele Länder das verlangen, entsteht weniger neuer Schrott.',from:'n2',to:'n7',label:'Betreiber in die Pflicht',kurz:'Wer Satelliten startet, räumt sie auch wieder weg.',folge:'Firmen, die Satelliten starten, müssen sie am Ende selbst wieder aus dem Orbit holen. Für die Allgemeinheit kostet das wenig, die Betreiber sind aber verärgert.',jahre:2,wk:'wahrscheinlich',wissen:'Schon heute gibt es Richtlinien, nach denen Satelliten nach dem Ende ihrer Arbeit den Orbit verlassen sollen. Sie werden aber nicht immer eingehalten.',effects:{kosten:5,risiko:-5,akzeptanz:-5},contribId:'b3',subjectId:'s3',reason:'Forderung aus dem Stakeholder-Workshop',cond:null},
+{id:'t4',from:'n3',to:'n4',label:'Österreich zahlt allein',kurz:'Schneller entschieden, aber teurer.',folge:'Österreich finanziert die Mission allein. Das geht schneller, kostet aber deutlich mehr.',fuerDich:'Ein größerer Teil deiner Steuern fließt in die Mission.',viele:'Wenn jedes Land allein zahlt, werden nur wenige Missionen fertig.',trend:0,jahre:1,wk:'wahrscheinlich',wissen:'',effects:{kosten:20},contribId:'b4',subjectId:'s1',reason:'Frage nach den Kosten aus der Co-Design-Runde',cond:null},
+{id:'t4b',from:'n3',to:'n4',label:'Kosten mit anderen Ländern teilen',kurz:'Dauert länger, ist aber günstiger.',folge:'Österreich legt mit anderen europäischen Ländern zusammen. Die Abstimmung dauert, dafür sinken die Kosten.',fuerDich:'Für dich kostet es weniger. Du wartest etwas länger auf Ergebnisse.',viele:'Wenn Länder zusammenlegen, gibt es mehr Missionen für dasselbe Geld.',trend:-.2,jahre:2,wk:'wahrscheinlich',wissen:'Viele Raumfahrtprojekte in Europa werden gemeinsam über die Europäische Weltraumorganisation ESA finanziert. Österreich ist dort Mitglied.',effects:{kosten:-5},contribId:'b5',subjectId:'s5',reason:'Behörde empfiehlt internationale Abstimmung',cond:null},
+{id:'t5',trend:0.5,fuerDich:'Der Schrott bleibt oben. Navi und Wetter-App werden mit der Zeit unzuverlässiger.',viele:'Wenn überall gespart wird, wächst der Schrott weiter.',from:'n4',to:'n5',label:'Zu teuer',kurz:'Die Kosten sind über der Grenze. Die Mission wird gestoppt.',folge:'Die Kosten liegen über der Grenze, die Bürger:innen genannt haben. Die Unterstützung bricht weg, und die Mission wird gestoppt. Der Schrott bleibt oben.',jahre:1,wk:'sehr wahrscheinlich',wissen:'Schon ein Teil mit wenigen Zentimetern kann einen Satelliten bei einem Zusammenstoß zerstören, weil es so schnell fliegt.',effects:{akzeptanz:-25,risiko:10},contribId:'b4',subjectId:'s1',reason:'Kostengrenze 55 aus der Co-Design-Runde',cond:{m:'kosten',op:'>',v:55}},
+{id:'t6',trend:-0.4,fuerDich:'Satelliten für Navi, Wetter und Internet sind wieder sicherer.',viele:'Wenn viele Länder so handeln, bleibt der Orbit dauerhaft nutzbar.',from:'n4',to:'n6',label:'Geld reicht',kurz:'Die Mission startet und räumt große Trümmer weg.',folge:'Die Kosten bleiben im Rahmen. Die Mission startet und entfernt große Trümmer, das Risiko für Satelliten sinkt deutlich.',jahre:2,wk:'wahrscheinlich',wissen:'Große Trümmer zuerst zu entfernen bringt am meisten, weil sie bei Zusammenstößen in viele kleine Teile zerbrechen.',effects:{risiko:-35,akzeptanz:10},contribId:'b2',subjectId:'s2',reason:'Mission kann wie geplant starten',cond:null},
 {id:'t7',from:'n7',to:'n8',label:'Weiter',kurz:'',folge:'',jahre:1,wk:'wahrscheinlich',wissen:'',effects:{},contribId:'',subjectId:'',reason:'',cond:null},
-{id:'t8',from:'n8',to:'n9',label:'Sofort allein regeln',kurz:'Schnell, aber nur für Österreich.',folge:'Österreich regelt es sofort allein. Das wirkt schnell, wird aber als Alleingang kritisiert und gilt nur für österreichische Betreiber.',jahre:1,wk:'wahrscheinlich',wissen:'Österreich hat seit 2011 ein eigenes Weltraumgesetz.',effects:{kosten:5,risiko:-10,akzeptanz:-10},contribId:'b3',subjectId:'s3',reason:'Betreiber wünschen rasche Klarheit',cond:null},
-{id:'t9',from:'n8',to:'n10',label:'Mit anderen Ländern',kurz:'Dauert länger, gilt aber für viele.',folge:'Österreich stimmt sich mit anderen Ländern ab. Das dauert länger, die Regel wird aber von vielen mitgetragen und gilt für viel mehr Satelliten.',jahre:4,wk:'möglich',wissen:'Der Weltraum gehört keinem Land allein. Seit 1967 gibt es dafür einen internationalen Weltraumvertrag.',effects:{risiko:-20,akzeptanz:15},contribId:'b5',subjectId:'s5',reason:'Behörde empfiehlt Abstimmung',cond:null}],
+{id:'t8',trend:-0.1,fuerDich:'Schnell geregelt, aber nur österreichische Satelliten halten sich daran.',viele:'Wenn jedes Land allein regelt, gibt es viele verschiedene Regeln und Lücken.',from:'n8',to:'n9',label:'Sofort allein regeln',kurz:'Schnell, aber nur für Österreich.',folge:'Österreich regelt es sofort allein. Das wirkt schnell, wird aber als Alleingang kritisiert und gilt nur für österreichische Betreiber.',jahre:1,wk:'wahrscheinlich',wissen:'Österreich hat seit 2011 ein eigenes Weltraumgesetz.',effects:{kosten:5,risiko:-10,akzeptanz:-10},contribId:'b3',subjectId:'s3',reason:'Betreiber wünschen rasche Klarheit',cond:null},
+{id:'t9',trend:-0.4,fuerDich:'Es dauert, aber am Ende gilt die Regel für viel mehr Satelliten.',viele:'Wenn viele Länder mitmachen, gilt die Regel fast für den ganzen Orbit.',from:'n8',to:'n10',label:'Mit anderen Ländern',kurz:'Dauert länger, gilt aber für viele.',folge:'Österreich stimmt sich mit anderen Ländern ab. Das dauert länger, die Regel wird aber von vielen mitgetragen und gilt für viel mehr Satelliten.',jahre:4,wk:'möglich',wissen:'Der Weltraum gehört keinem Land allein. Seit 1967 gibt es dafür einen internationalen Weltraumvertrag.',effects:{risiko:-20,akzeptanz:15},contribId:'b5',subjectId:'s5',reason:'Behörde empfiehlt Abstimmung',cond:null}],
 runs:[]}}
 
 const SHARED=['contribs','subjects','roles','services','glossar'];
 const RN=(id,type,title,text,c,s,reason,x,y)=>({id,type,title,text,contribIds:c,subjectId:s,reason,x,y});
 const RT=(id,from,to,label,kurz,folge,jahre,wk,wissen,effects,contribId,subjectId,reason,cond)=>({id,from,to,label,kurz,folge,jahre,wk,wissen,effects,contribId,subjectId,reason,cond:cond||null});
 const W1=(id,from,to)=>RT(id,from,to,'Weiter','','',0,'wahrscheinlich','',{},'','','');
-const RISK={id:'risiko',name:'Gefahr im Orbit',start:70,good:'low',icon:'satellite',desc:'Wie gefährdet Satelliten sind'};
+const RISK={id:'risiko',name:'Gefahr im Orbit',start:55,good:'low',icon:'satellite',desc:'Wie gefährdet Satelliten durch Schrott sind (0 = kaum, 100 = sehr)'};
+const MIT={id:'mit',name:'Mitstreiter:innen',start:0,good:'high',icon:'users',desc:'Wie viele Leute durch dich mitmachen (0 = niemand, 100 = sehr viele)'};
+const X=o=>Object.assign({label:'Weiter',kurz:'',folge:'',fuerDich:'',viele:'',trend:0,check:null,jahre:0,wk:'wahrscheinlich',wissen:'',effects:{},contribId:'',subjectId:'',reason:'',cond:null},o);
+const CK=(firma,entsorgung,satelliten,preis)=>({firma,entsorgung,satelliten,preis});
+const NOSAT=CK('Glasfaser / Mobilfunk','egal','keine','€€');
 function roleScenarios(){return[
-{id:'sz-schule',name:'Unsere Klasse und der Orbit',icon:'school',kurz:'Was kannst du in der Schule bewirken?',rollen:['schueler'],start:'a1',startJahr:2026,weltKennzahl:'risiko',
-introKurz:'Du kannst keinen Schrott einsammeln, aber andere aufmerksam machen. Probier aus, was das bringt.',intro:'',
-metrics:[{id:'wissen',name:'Bekanntheit',start:20,good:'high',icon:'bulb',desc:'Wie viele Leute über das Thema Bescheid wissen'},{id:'zeit',name:'Aufwand',start:10,good:'low',icon:'clock',desc:'Wie viel Zeit es dich kostet'},{...RISK}],
-nodes:[RN('a1','situation','Ein Referat steht an','In Physik darfst du ein Thema wählen. Du hast vom Schrott im Orbit gehört.',['b6'],'s6','Anlass aus dem Beitrag einer Lehrkraft',340,20),
-RN('a2','entscheidung','Was machst du daraus?','Du kannst klein anfangen oder die ganze Klasse mitnehmen.',['b6','b11'],'s4','Moderation bündelt Vorschläge von Lehrkraft und Jugendlichen',340,130),
-RN('a3','ende','Die Klasse weiß Bescheid','Dein Referat kommt gut an. Ein paar Leute erzählen es zu Hause weiter.',['b6'],'s6','Folge des Referats',40,270),
-RN('a4','entscheidung','Wie soll das Projekt aussehen?','Ihr habt zwei Ideen.',['b11'],'s7','Vorschläge aus der Jugendwerkstatt',480,270),
-RN('a5','regel','Schafft ihr das neben der Schule?','Ob das Projekt klappt, hängt am Aufwand.',['b6'],'s6','Lehrkraft nennt eine Grenze für den Zeitaufwand',340,400),
-RN('a6','ende','Projekt ausgezeichnet','Eure Idee gewinnt einen Preis. Die Lokalzeitung berichtet.',['b11'],'s7','Aufwand im Rahmen',180,520),
-RN('a7','ende','Zu viel auf einmal','Das Projekt schläft ein, weil neben der Schule die Zeit fehlt.',['b6'],'s6','Aufwand über der Grenze',420,520),
-RN('a8','ende','Eure Stimme wurde gehört','Eine Abgeordnete antwortet und nimmt das Thema mit.',['b11'],'s7','Folge des Briefs',660,400)],
-trans:[W1('ta1','a1','a2'),
-RT('ta2','a2','a3','Nur das Referat halten','Du erklärst das Thema deiner Klasse.','Du hältst ein gutes Referat. Deine Klasse versteht jetzt, warum Schrott im Orbit gefährlich ist.',0,'sehr wahrscheinlich','Schon ein Teil mit wenigen Zentimetern kann einen Satelliten zerstören, weil es so schnell fliegt.',{wissen:15,zeit:5},'b6','s6','Lehrkraft schlägt das Thema für den Unterricht vor'),
-RT('ta3','a2','a4','Klassenprojekt starten','Ihr macht mit der ganzen Klasse etwas daraus.','Du überzeugst deine Klasse, ein gemeinsames Projekt zu starten. Das macht Spaß, kostet aber Zeit.',1,'wahrscheinlich','',{wissen:30,zeit:25},'b11','s7','Jugendliche wollen selbst aktiv werden'),
-RT('ta4','a4','a5','Beim Schulwettbewerb mitmachen','Ihr reicht eine eigene Idee ein.','Ihr entwickelt eine Idee gegen Weltraumschrott und reicht sie bei einem Schulwettbewerb ein.',1,'möglich','In Europa gibt es Schulwettbewerbe, bei denen Jugendliche Mini-Satelliten in der Größe einer Getränkedose bauen.',{wissen:20,zeit:30,risiko:-1},'b11','s7','Idee aus der Jugendwerkstatt'),
-RT('ta5','a4','a8','Brief an die Politik','Ihr fordert Regeln gegen Weltraumschrott.','Ihr schreibt einen Brief an Abgeordnete und fordert Regeln gegen Weltraumschrott. Viele unterschreiben mit.',1,'wahrscheinlich','',{wissen:15,zeit:10,risiko:-3},'b11','s7','Jugendliche wollen gehört werden'),
-RT('ta6','a5','a7','Zu viel Aufwand','Der Aufwand ist zu groß geworden.','Neben Hausübungen und Prüfungen fehlt die Zeit. Das Projekt schläft ein.',0,'wahrscheinlich','',{wissen:-10},'b6','s6','Grenze 60 für den Zeitaufwand',{m:'zeit',op:'>',v:60}),
-RT('ta7','a5','a6','Es klappt','Der Aufwand bleibt machbar.','Ihr teilt die Arbeit gut auf. Das Projekt wird fertig und ausgezeichnet.',0,'möglich','',{wissen:20},'b11','s7','Aufwand im Rahmen')],runs:[]},
+{id:'sz-schule',name:'Das Internet für unser Haus',icon:'school',kurz:'Deine Familie braucht neues Internet. Du darfst mitreden.',rollen:['schueler'],start:'a1',startJahr:2026,weltKennzahl:'risiko',
+introKurz:'Ihr wohnt am Land, das Internet ist langsam. Deine Eltern fragen dich, weil du dich auskennst.',intro:'',
+metrics:[{id:'freude',name:'Zufriedenheit',start:40,good:'high',icon:'mood-empty',desc:'Wie zufrieden du und deine Familie seid (0 = gar nicht, 100 = sehr)'},{id:'kosten',name:'Kosten',start:30,good:'low',icon:'coin',desc:'Was es deine Familie jeden Monat kostet (0 = nichts, 100 = sehr teuer)'},{...MIT},{...RISK}],
+nodes:[RN('a1','situation','Das WLAN ruckelt','Beim Zocken und bei der Hausübung bricht das Internet ständig ab. Deine Eltern wollen einen neuen Anbieter.',['b6'],'s1','Alltagserfahrung aus dem World Café',330,20),
+RN('a2','entscheidung','Welchen Anbieter empfiehlst du?','Du vergleichst drei Angebote. Achte auf den Weltraum-Check.',['b6','b12'],'s4','Moderation bündelt die Frage nach Anbietern',330,130),
+RN('a3','entscheidung','Erzählst du es weiter?','Du weißt jetzt mehr als die meisten. Was machst du damit?',['b8'],'s7','Jugendliche wollen ihr Wissen teilen',330,280),
+RN('a4','regel','Machen genug mit?','Ob sich in deiner Schule etwas bewegt, hängt davon ab, wie viele mitmachen.',['b8'],'s7','Wirkung entsteht erst, wenn viele mitmachen',330,410),
+RN('a5','ende','Die ganze Klasse checkt mit','Viele Familien schauen jetzt, wie ihr Internet-Anbieter mit dem Weltraum umgeht.',['b8'],'s7','Genug Mitstreiter:innen',90,530),
+RN('a6','ende','Entscheidung getroffen','Deine Familie hat gewählt. Noch wissen es aber nur wenige.',['b6'],'s1','Zu wenige Mitstreiter:innen',570,530)],
+trans:[X({id:'ta1',from:'a1',to:'a2'}),
+X({id:'ta2',from:'a2',to:'a3',label:'StarWave',kurz:'Billig und schnell, aber ohne Plan für alte Satelliten.',folge:'StarWave schickt tausende kleine Satelliten ins All. Wenn sie kaputt sind, bleiben viele einfach oben.',fuerDich:'Das Internet ist sofort schnell, und es ist das günstigste Angebot. Deine Eltern freuen sich.',viele:'Wenn viele so wählen, schickt StarWave noch mehr Satelliten hoch. Der Orbit wird voller.',trend:.35,check:CK('StarWave','nein','sehr viele','€'),wk:'sehr wahrscheinlich',wissen:'Manche Anbieter planen zehntausende Satelliten. Je mehr oben sind, desto wichtiger ist ein Plan fürs Entsorgen.',effects:{freude:25,kosten:-5,risiko:2},contribId:'b6',subjectId:'s1',reason:'Wunsch nach Transparenz beim Anbieter'}),
+X({id:'ta3',from:'a2',to:'a3',label:'OrbitNet',kurz:'Etwas teurer, holt seine Satelliten am Ende wieder runter.',folge:'OrbitNet lenkt alte Satelliten gezielt in die Atmosphäre, wo sie verglühen. Dafür kostet es ein paar Euro mehr.',fuerDich:'Schnelles Internet und ein gutes Gefühl. Es kostet ein bisschen mehr im Monat.',viele:'Wenn viele so wählen, lohnt es sich für alle Anbieter, ihren Schrott aufzuräumen.',trend:-.3,check:CK('OrbitNet','ja','viele','€€'),wk:'wahrscheinlich',wissen:'Satelliten in niedriger Umlaufbahn können am Ende gezielt abgebremst werden und verglühen dann in der Atmosphäre.',effects:{freude:20,kosten:10},contribId:'b6',subjectId:'s1',reason:'Anbieter mit Entsorgungsplan bevorzugen'}),
+X({id:'ta4',from:'a2',to:'a3',label:'Glasfaser der Gemeinde',kurz:'Braucht gar keinen Satelliten, dauert aber ein halbes Jahr.',folge:'Die Gemeinde verlegt Glasfaser bis zu eurem Haus. Das braucht keinen Satelliten, aber ihr müsst warten.',fuerDich:'Ein halbes Jahr musst du noch mit dem langsamen Internet leben. Danach ist es am schnellsten.',viele:'Wenn viele so wählen, braucht es weniger neue Satelliten im Orbit.',trend:-.4,check:NOSAT,jahre:1,wk:'wahrscheinlich',wissen:'Glasfaser ist am Boden verlegt. Sie ist schnell und braucht keine Technik im All.',effects:{freude:10,kosten:5},contribId:'b12',subjectId:'s2',reason:'Bodennetze entlasten den Orbit'}),
+X({id:'ta5',from:'a3',to:'a4',label:'Referat in der Klasse',kurz:'Du erklärst deiner Klasse den Weltraum-Check.',folge:'Du zeigst deiner Klasse, worauf man bei Internet-Anbietern achten kann. Viele hatten davon noch nie gehört.',fuerDich:'Du bist jetzt die Person, die sich bei dem Thema auskennt. Ein paar Leute fragen dich nach dem Unterricht.',viele:'Wenn viele so handeln, wissen bald ganze Schulen Bescheid und fragen bei Anbietern nach.',trend:-.2,wk:'wahrscheinlich',wissen:'Wer etwas erklärt, merkt es sich selbst am besten.',effects:{mit:35},contribId:'b8',subjectId:'s7',reason:'Jugendliche als Multiplikator:innen'}),
+X({id:'ta6',from:'a3',to:'a4',label:'Kurzes Video posten',kurz:'Du machst ein 30-Sekunden-Video über Weltraumschrott.',folge:'Dein Video wird ein paar hundert Mal angeschaut. Manche kommentieren, manche scrollen weiter.',fuerDich:'Du bekommst einige Likes und ein paar Fragen. Nicht jeder Kommentar ist nett.',viele:'Wenn viele so handeln, wird Weltraumschrott ein Thema, über das man redet.',trend:-.15,wk:'möglich',effects:{mit:20},contribId:'b8',subjectId:'s7',reason:'Soziale Medien als Kanal der Jugendlichen'}),
+X({id:'ta7',from:'a3',to:'a4',label:'Für mich behalten',kurz:'Du sagst niemandem etwas.',folge:'Du behältst es für dich. Deine Familie hat gewählt, sonst ändert sich nichts.',fuerDich:'Kein Aufwand für dich. Aber auch niemand sonst erfährt davon.',viele:'Wenn alle es für sich behalten, ändert sich bei den Anbietern nichts.',trend:0,wk:'sehr wahrscheinlich',effects:{},contribId:'b8',subjectId:'s7',reason:'Vergleichsoption ohne Weitergabe'}),
+X({id:'ta8',from:'a4',to:'a5',label:'Genug machen mit',kurz:'Viele aus deiner Klasse ziehen mit.',folge:'Mehrere Familien wechseln oder fragen bei ihrem Anbieter nach. Die Schule greift das Thema auf.',fuerDich:'Du hast etwas angestoßen. Deine Lehrerin fragt, ob du beim Projekttag mitmachst.',viele:'So entsteht Druck auf Anbieter: Wer keinen Entsorgungsplan hat, verliert Kund:innen.',trend:-.2,wk:'wahrscheinlich',effects:{mit:10},contribId:'b8',subjectId:'s7',reason:'Grenze 25 Mitstreiter:innen',cond:{m:'mit',op:'>=',v:25}}),
+X({id:'ta9',from:'a4',to:'a6',label:'Noch zu wenige',kurz:'Es bleibt bei deiner Familie.',folge:'Deine Familie hat entschieden, aber sonst bewegt sich wenig.',fuerDich:'Für euch zu Hause passt es. Mehr ginge, wenn du es weitererzählst.',viele:'Erst wenn viele mitmachen, ändern Anbieter etwas.',trend:0,wk:'wahrscheinlich',effects:{},contribId:'b8',subjectId:'s7',reason:'Zu wenige Mitstreiter:innen'})],runs:[]},
 
-{id:'sz-hof',name:'Mein Hof und das Wetter aus dem All',icon:'tractor',kurz:'Wie machst du deinen Hof unabhängiger?',rollen:['landwirt'],start:'h1',startJahr:2026,weltKennzahl:'risiko',
-introKurz:'Wetterdaten und Traktor-Lenkung hängen an Satelliten. Was tust du, wenn sie ausfallen?',intro:'',
-metrics:[{id:'ernte',name:'Ernte-Sicherheit',start:60,good:'high',icon:'tractor',desc:'Wie gut du Aussaat und Ernte planen kannst'},{id:'kosten',name:'Kosten',start:20,good:'low',icon:'coin',desc:'Was es deinen Hof kostet'},{...RISK}],
-nodes:[RN('h1','situation','Die Wetterdaten werden ungenauer','Fachleute warnen: Satelliten für Wetter und Lenkung könnten öfter ausfallen.',['b7'],'s8','Anliegen aus der Landwirtschaft',340,20),
-RN('h2','entscheidung','Wie stellst du dich auf?','Du hast drei Möglichkeiten.',['b7'],'s4','Moderation bündelt Vorschläge aus der Landwirtschaft',340,130),
-RN('h3','ende','Unabhängiger vom All','Deine eigene Wetterstation hilft, wenn Satellitendaten fehlen.',['b7'],'s8','Folge der eigenen Station',40,270),
-RN('h4','entscheidung','Was macht ihr gemeinsam?','Mit den Nachbarhöfen habt ihr zwei Ideen.',['b7','b4'],'s8','Gemeinsame Lösungen aus dem Bürger:innenrat',340,270),
-RN('h5','ende','Starke Gemeinschaft','Euer gemeinsames Messnetz hilft allen Höfen in der Gegend.',['b7'],'s8','Folge des Messnetzes',200,400),
-RN('h6','ende','Eure Stimme zählt','Die Landwirtschaftskammer setzt sich für den Schutz von Satelliten ein.',['b1'],'s8','Folge der Forderung',480,400),
-RN('h7','ende','Vom Unwetter überrascht','Ein Hagel kommt ohne Vorwarnung, ein Teil der Ernte ist verloren.',['b7'],'s8','Folge des Abwartens',640,270)],
-trans:[W1('th1','h1','h2'),
-RT('th2','h2','h3','Eigene Wetterstation','Du misst das Wetter direkt am Hof.','Du kaufst eine Wetterstation für den Hof. Sie misst Regen, Wind und Temperatur vor Ort, auch wenn Satelliten ausfallen.',1,'sehr wahrscheinlich','Wetterstationen am Boden ergänzen Satelliten. Für eine gute Vorhersage braucht es aber beides.',{ernte:15,kosten:20},'b7','s8','Wunsch nach verlässlichen Daten vom eigenen Hof'),
-RT('th3','h2','h4','Mit Nachbarhöfen zusammentun','Ihr teilt Geräte und Daten.','Du schließt dich mit Nachbarhöfen zusammen. Gemeinsam ist vieles günstiger.',1,'wahrscheinlich','',{ernte:10,kosten:5},'b7','s8','Idee aus dem Bürger:innenrat'),
-RT('th4','h2','h7','Abwarten','Du änderst vorerst nichts.','Du wartest ab. Solange die Satelliten laufen, geht alles gut. Bei Ausfällen fehlt dir aber die Warnung.',2,'wahrscheinlich','',{ernte:-20},'b7','s8','Risiko, wenn nichts getan wird'),
-RT('th5','h4','h5','Gemeinsames Messnetz','Mehrere Höfe teilen ihre Wetterdaten.','Ihr baut auf mehreren Höfen Messstationen auf und teilt die Daten. So seht ihr Unwetter früher kommen.',1,'wahrscheinlich','',{ernte:15,kosten:10},'b7','s8','Daten teilen statt allein messen'),
-RT('th6','h4','h6','Regeln fordern','Ihr fordert Schutz für die Satelliten, die ihr braucht.','Ihr wendet euch über die Landwirtschaftskammer an die Politik und fordert Regeln gegen Weltraumschrott.',2,'möglich','',{ernte:5,risiko:-4},'b1','s8','Anliegen aus dem World Café')],runs:[]},
+{id:'sz-hof',name:'Welche Daten kaufe ich für den Hof?',icon:'tractor',kurz:'Dein Traktor und deine Ernteplanung brauchen Daten aus dem All.',rollen:['landwirt'],start:'h1',startJahr:2026,weltKennzahl:'risiko',
+introKurz:'Satelliten helfen dir beim Lenken und beim Planen der Ernte. Du suchst einen Datenanbieter.',intro:'',
+metrics:[{id:'ernte',name:'Ernte-Planung',start:50,good:'high',icon:'tractor',desc:'Wie gut du Aussaat und Ernte planen kannst (0 = gar nicht, 100 = sehr gut)'},{id:'kosten',name:'Kosten',start:30,good:'low',icon:'coin',desc:'Was es deinen Hof kostet (0 = nichts, 100 = sehr teuer)'},{...MIT},{...RISK}],
+nodes:[RN('h1','situation','Der Vertrag läuft aus','Dein Datenvertrag für Traktor-Lenkung und Wetterkarten endet. Du brauchst einen neuen.',['b7'],'s8','Anliegen aus der Landwirtschaft',330,20),
+RN('h2','entscheidung','Bei wem kaufst du die Daten?','Drei Angebote liegen auf dem Tisch. Achte auf den Weltraum-Check.',['b7','b12'],'s4','Moderation bündelt Angebote',330,130),
+RN('h3','entscheidung','Und die Nachbarhöfe?','Bei der nächsten Genossenschafts-Sitzung kommt das Thema auf.',['b7'],'s8','Gemeinsam mehr Gewicht',330,280),
+RN('h4','regel','Zieht die Region mit?','Ob Anbieter reagieren, hängt davon ab, wie viele Höfe mitmachen.',['b7'],'s8','Wirkung über die Genossenschaft',330,410),
+RN('h5','ende','Die Region zieht mit','Die Genossenschaft kauft nur noch bei Anbietern mit Entsorgungsplan.',['b7'],'s8','Genug Mitstreiter:innen',90,530),
+RN('h6','ende','Dein Hof ist versorgt','Du hast deine Daten. In der Region bleibt alles beim Alten.',['b7'],'s8','Zu wenige Mitstreiter:innen',570,530)],
+trans:[X({id:'th1',from:'h1',to:'h2'}),
+X({id:'th2',from:'h2',to:'h3',label:'SkyFarm',kurz:'Günstig, eigene Kleinsatelliten, kein Entsorgungsplan.',folge:'SkyFarm hat eigene Kleinsatelliten nur für die Landwirtschaft. Was mit ihnen am Ende passiert, ist nicht geregelt.',fuerDich:'Gute Daten zum kleinen Preis. Dein Traktor fährt auf den Zentimeter genau.',viele:'Wenn viele Höfe so wählen, startet SkyFarm noch mehr Satelliten ohne Plan.',trend:.3,check:CK('SkyFarm','nein','viele','€'),wk:'sehr wahrscheinlich',effects:{ernte:20,kosten:-5,risiko:2},contribId:'b7',subjectId:'s8',reason:'Günstigstes Angebot'}),
+X({id:'th3',from:'h2',to:'h3',label:'AgroOrbit',kurz:'Teurer, entsorgt seine Satelliten nach der Nutzung.',folge:'AgroOrbit holt seine Satelliten am Ende kontrolliert herunter. Das kostet mehr.',fuerDich:'Gleich gute Daten wie bei SkyFarm. Du zahlst etwas mehr pro Hektar.',viele:'Wenn viele Höfe so wählen, wird Aufräumen im All zum Standard.',trend:-.25,check:CK('AgroOrbit','ja','viele','€€€'),wk:'wahrscheinlich',effects:{ernte:20,kosten:15},contribId:'b7',subjectId:'s8',reason:'Bereitschaft, für Nachhaltigkeit mehr zu zahlen'}),
+X({id:'th4',from:'h2',to:'h3',label:'Öffentliche EU-Daten',kurz:'Kostenlose Daten aus dem EU-Programm Copernicus, die viele gemeinsam nutzen.',folge:'Du nutzt die frei verfügbaren Satellitendaten der EU und ergänzt sie mit einer Wetterstation am Hof.',fuerDich:'Fast gratis, aber du musst dich etwas einarbeiten. Ganz so genau wie die Bezahl-Daten ist es nicht.',viele:'Wenn viele so handeln, braucht es weniger neue Satelliten, weil vorhandene Daten geteilt werden.',trend:-.4,check:CK('Copernicus (EU)','ja','wenige, geteilt','€'),wk:'wahrscheinlich',wissen:'Copernicus ist das Erdbeobachtungs-Programm der EU. Seine Daten sind für alle frei nutzbar.',effects:{ernte:10,kosten:-10},contribId:'b12',subjectId:'s2',reason:'Vorhandene Daten teilen statt neue Satelliten'}),
+X({id:'th5',from:'h3',to:'h4',label:'Gemeinsam einkaufen',kurz:'Die Genossenschaft kauft nur bei nachhaltigen Anbietern.',folge:'Du schlägst vor, dass alle Höfe gemeinsam einkaufen und auf den Weltraum-Check achten.',fuerDich:'Als Gruppe bekommt ihr bessere Preise. Die Sitzung dauert dafür eine Stunde länger.',viele:'Wenn viele Genossenschaften so handeln, müssen Anbieter umdenken.',trend:-.3,wk:'wahrscheinlich',effects:{mit:40,kosten:-5},contribId:'b7',subjectId:'s8',reason:'Gemeinsam mehr Gewicht'}),
+X({id:'th6',from:'h3',to:'h4',label:'Jeder für sich',kurz:'Jeder Hof entscheidet selbst.',folge:'Das Thema wird kurz besprochen, dann geht es um den nächsten Punkt.',fuerDich:'Keine Diskussion, du bist schneller zu Hause.',viele:'Wenn alle für sich entscheiden, haben Anbieter keinen Grund, etwas zu ändern.',trend:0,wk:'sehr wahrscheinlich',effects:{mit:5},contribId:'b7',subjectId:'s8',reason:'Vergleichsoption'}),
+X({id:'th7',from:'h4',to:'h5',label:'Die Region zieht mit',kurz:'Genug Höfe machen mit.',folge:'Die Genossenschaft schreibt den Weltraum-Check in ihre Einkaufsregeln.',fuerDich:'Andere Höfe fragen dich um Rat. Du giltst als Vorreiter:in.',viele:'Anbieter ohne Entsorgungsplan verlieren eine ganze Region als Kundschaft.',trend:-.2,effects:{mit:10},contribId:'b7',subjectId:'s8',reason:'Grenze 30 Mitstreiter:innen',cond:{m:'mit',op:'>=',v:30}}),
+X({id:'th8',from:'h4',to:'h6',label:'Noch zu wenige',kurz:'Es bleibt bei deinem Hof.',folge:'Dein Hof ist versorgt, die Region bleibt wie sie ist.',fuerDich:'Für dich passt es.',viele:'Erst gemeinsam entsteht Druck auf die Anbieter.',effects:{},contribId:'b7',subjectId:'s8',reason:'Zu wenige Mitstreiter:innen'})],runs:[]},
 
-{id:'sz-weg',name:'Unterwegs, wenn das Navi spinnt',icon:'car',kurz:'Wie kommst du trotzdem gut an?',rollen:['pendler'],start:'p1',startJahr:2026,weltKennzahl:'risiko',
-introKurz:'Dein Navi zeigt immer öfter falsche Wege. Was machst du?',intro:'',
-metrics:[{id:'zeit',name:'Zeit im Verkehr',start:40,good:'low',icon:'clock',desc:'Wie lange du jeden Tag unterwegs bist'},{id:'kosten',name:'Kosten',start:20,good:'low',icon:'coin',desc:'Was dich der Weg kostet'},{...RISK}],
-nodes:[RN('p1','situation','Das Navi spinnt','Gestörte Satellitensignale führen dich immer öfter in die Irre.',['b8'],'s1','Erfahrung aus dem World Café',340,20),
-RN('p2','entscheidung','Was tust du?','Du hast drei Möglichkeiten.',['b8'],'s4','Moderation bündelt Vorschläge',340,130),
-RN('p3','ende','Entspannt ankommen','Mit Bus und Bahn kommst du an, egal was das Navi macht.',['b8'],'s1','Folge des Umstiegs',40,270),
-RN('p4','ende','Gut vorbereitet','Mit Offline-Karten und Ausweichrouten findest du immer hin.',['b8'],'s1','Folge der Vorbereitung',340,270),
-RN('p5','regel','Wie oft fällt das Navi aus?','Das hängt davon ab, wie voll der Orbit ist.',['b1'],'s1','Ausfälle hängen an der Gefahr im Orbit',640,270),
-RN('p6','ende','Ständig im Stau','Falsche Wege und Umwege kosten dich jede Woche Stunden.',['b8'],'s1','Viele Ausfälle',520,400),
-RN('p7','ende','Geht gerade noch','Ab und zu ein Umweg, sonst läuft es.',['b8'],'s1','Wenige Ausfälle',760,400)],
-trans:[W1('tp1','p1','p2'),
-RT('tp2','p2','p3','Öffis statt Auto','Bus und Bahn brauchen kein Navi.','Du steigst auf Bus und Bahn um. Die fahren feste Strecken und brauchen keine Satellitennavigation.',0,'sehr wahrscheinlich','Züge fahren nach festen Fahrplänen. Für die Sicherheit auf der Strecke nutzen sie eigene Signale am Boden.',{zeit:-5,kosten:-5},'b8','s1','Vorschlag aus dem World Café'),
-RT('tp3','p2','p4','Offline-Karten und Plan B','Du lädst Karten herunter und kennst Ausweichrouten.','Du lädst Karten aufs Handy und merkst dir Ausweichrouten. Fällt das Signal aus, weißt du trotzdem weiter.',0,'sehr wahrscheinlich','Offline-Karten zeigen den Weg, auch ohne Internet. Deinen genauen Standort brauchen sie aber trotzdem vom Satelliten.',{zeit:-10},'b8','s1','Praktischer Tipp aus der Beteiligung'),
-RT('tp4','p2','p5','Weiter wie bisher','Du verlässt dich weiter aufs Navi.','Du fährst weiter mit Navi. Wie gut das klappt, hängt davon ab, wie oft es ausfällt.',2,'wahrscheinlich','',{zeit:10,kosten:5},'b8','s1','Ausgangslage ohne Änderung'),
-RT('tp5','p5','p6','Oft gestört','Bei so viel Schrott fällt das Navi oft aus.','Weil die Gefahr im Orbit hoch ist, fallen Signale oft aus. Du stehst häufiger im Stau.',1,'wahrscheinlich','',{zeit:20,kosten:5},'b1','s1','Grenze 65 für die Gefahr im Orbit',{m:'risiko',op:'>',v:65}),
-RT('tp6','p5','p7','Selten gestört','Das Navi fällt nur selten aus.','Die Gefahr im Orbit ist noch überschaubar. Ab und zu gibt es einen Umweg.',1,'möglich','',{zeit:5},'b8','s1','Gefahr im Rahmen')],runs:[]},
+{id:'sz-weg',name:'Das Satelliten-Paket im neuen Auto',icon:'car',kurz:'Beim Autokauf wird dir Internet per Satellit angeboten.',rollen:['pendler'],start:'p1',startJahr:2026,weltKennzahl:'risiko',
+introKurz:'Du kaufst ein neues Auto. Der Händler bietet dir ein Zusatzpaket an.',intro:'',
+metrics:[{id:'komfort',name:'Komfort',start:50,good:'high',icon:'car',desc:'Wie bequem deine Fahrten sind (0 = gar nicht, 100 = sehr)'},{id:'kosten',name:'Kosten',start:30,good:'low',icon:'coin',desc:'Was es dich kostet (0 = nichts, 100 = sehr teuer)'},{...MIT},{...RISK}],
+nodes:[RN('p1','situation','Im Autohaus','Der Verkäufer zeigt dir „Internet überall, auch im Funkloch – per Satellit“.',['b10'],'s3','Situation aus dem Stakeholder-Workshop',330,20),
+RN('p2','entscheidung','Nimmst du das Paket?','Drei Möglichkeiten. Achte auf den Weltraum-Check.',['b6'],'s4','Moderation bündelt Optionen',330,130),
+RN('p3','entscheidung','Sagst du etwas?','Du könntest nachfragen oder es weitererzählen.',['b6'],'s1','Kund:innen können nachfragen',330,280),
+RN('p4','regel','Fragen genug nach?','Ob sich etwas ändert, hängt davon ab, wie viele nachfragen.',['b10'],'s3','Wirkung über Kundenfragen',330,410),
+RN('p5','ende','Das Autohaus fragt nach','Der Händler will von seinem Anbieter wissen, was mit alten Satelliten passiert.',['b10'],'s3','Genug Mitstreiter:innen',90,530),
+RN('p6','ende','Du fährst los','Dein Auto ist abgeholt. Beim Thema Weltraum ändert sich nichts.',['b6'],'s1','Zu wenige Mitstreiter:innen',570,530)],
+trans:[X({id:'tp1',from:'p1',to:'p2'}),
+X({id:'tp2',from:'p2',to:'p3',label:'StarWave-Paket nehmen',kurz:'Internet im Auto überall, ohne Entsorgungsplan.',folge:'Dein Auto ist jetzt immer online. Die Satelliten dahinter haben keinen Plan fürs Lebensende.',fuerDich:'Musik und Navi laufen überall, auch im Mühlviertler Funkloch. Kostet 15 Euro im Monat.',viele:'Wenn viele so wählen, braucht es noch mehr Satelliten ohne Plan.',trend:.3,check:CK('StarWave','nein','sehr viele','€€'),wk:'sehr wahrscheinlich',effects:{komfort:20,kosten:15,risiko:2},contribId:'b6',subjectId:'s1',reason:'Bequemlichkeit als Kaufgrund'}),
+X({id:'tp3',from:'p2',to:'p3',label:'Nur mit OrbitNet',kurz:'Du willst das Paket nur von einem Anbieter mit Entsorgungsplan.',folge:'Du fragst nach, ob es das Paket auch mit OrbitNet gibt. Gibt es, ist aber etwas teurer.',fuerDich:'Fast gleicher Komfort, etwas höhere Kosten. Der Verkäufer ist überrascht von deiner Frage.',viele:'Wenn viele so wählen, bieten Autohersteller nur noch nachhaltige Anbieter an.',trend:-.2,check:CK('OrbitNet','ja','viele','€€€'),wk:'wahrscheinlich',effects:{komfort:15,kosten:20,mit:10},contribId:'b6',subjectId:'s1',reason:'Anbieter mit Entsorgungsplan bevorzugen'}),
+X({id:'tp4',from:'p2',to:'p3',label:'Ablehnen, das Handy reicht',kurz:'Du nutzt einfach dein Handy im Auto.',folge:'Du verzichtest auf das Paket. Dein Handy macht Navi und Musik über das normale Mobilfunknetz.',fuerDich:'Du sparst Geld. Im Funkloch ist die Musik halt kurz weg.',viele:'Wenn viele so handeln, braucht es weniger zusätzliche Satelliten.',trend:-.3,check:NOSAT,wk:'sehr wahrscheinlich',effects:{komfort:-5,kosten:-10},contribId:'b12',subjectId:'s2',reason:'Vorhandene Netze nutzen'}),
+X({id:'tp5',from:'p3',to:'p4',label:'Beim Händler nachfragen',kurz:'Du fragst, wie der Anbieter mit alten Satelliten umgeht.',folge:'Du stellst die Frage direkt beim Kauf. Der Händler notiert sie für den Hersteller.',fuerDich:'Fünf Minuten Gespräch. Der Verkäufer verspricht, sich zu erkundigen.',viele:'Wenn viele so fragen, merkt der Hersteller, dass Kund:innen das wichtig ist.',trend:-.2,wk:'wahrscheinlich',effects:{mit:20},contribId:'b10',subjectId:'s3',reason:'Kundenfragen erzeugen Druck'}),
+X({id:'tp6',from:'p3',to:'p4',label:'In der Fahrgemeinschaft erzählen',kurz:'Du erzählst es den drei Leuten, mit denen du pendelst.',folge:'Auf der Fahrt zur Arbeit wird diskutiert. Zwei wollen beim nächsten Autokauf auch nachfragen.',fuerDich:'Endlich ein anderes Gesprächsthema als das Wetter.',viele:'Wenn viele so handeln, verbreitet sich das Wissen von Auto zu Auto.',trend:-.2,wk:'wahrscheinlich',effects:{mit:30},contribId:'b6',subjectId:'s1',reason:'Weitererzählen im Alltag'}),
+X({id:'tp7',from:'p3',to:'p4',label:'Nichts sagen',kurz:'Du unterschreibst einfach.',folge:'Du unterschreibst und fährst los.',fuerDich:'Schnell erledigt.',viele:'Wenn niemand fragt, ändert sich nichts.',effects:{},contribId:'b6',subjectId:'s1',reason:'Vergleichsoption'}),
+X({id:'tp8',from:'p4',to:'p5',label:'Genug fragen nach',kurz:'Der Händler gibt die Frage weiter.',folge:'Weil mehrere Kund:innen gefragt haben, schreibt der Händler an den Hersteller.',fuerDich:'Ein paar Wochen später bekommst du eine Mail mit einer Antwort.',viele:'So kommen Kundenwünsche bis zum Hersteller.',trend:-.2,effects:{mit:10},contribId:'b10',subjectId:'s3',reason:'Grenze 25 Mitstreiter:innen',cond:{m:'mit',op:'>=',v:25}}),
+X({id:'tp9',from:'p4',to:'p6',label:'Noch zu wenige',kurz:'Es bleibt bei dir.',folge:'Du fährst los, sonst bewegt sich nichts.',fuerDich:'Für dich passt es.',viele:'Erst wenn viele nachfragen, reagiert der Hersteller.',effects:{},contribId:'b6',subjectId:'s1',reason:'Zu wenige Mitstreiter:innen'})],runs:[]},
 
-{id:'sz-warn',name:'Wenn die Warnung zu spät kommt',icon:'ambulance',kurz:'Wie warnt ihr die Menschen rechtzeitig?',rollen:['rettung'],start:'r1',startJahr:2026,weltKennzahl:'risiko',
-introKurz:'Ein Unwetter zieht auf. Die Daten aus dem All sind lückenhaft. Wie bereitet ihr euch vor?',intro:'',
-metrics:[{id:'schutz',name:'Schutz der Menschen',start:60,good:'high',icon:'shield-check',desc:'Wie gut die Bevölkerung geschützt ist'},{id:'zeit',name:'Einsatzdauer',start:30,good:'low',icon:'clock',desc:'Wie lange Einsätze dauern'},{...RISK}],
-nodes:[RN('r1','situation','Ein Unwetter zieht auf','Satellitendaten für Warnungen sind lückenhaft. Ihr müsst planen.',['b9'],'s9','Anliegen der Einsatzorganisationen',340,20),
-RN('r2','entscheidung','Wie bereitet ihr euch vor?','Drei Wege stehen zur Wahl.',['b9'],'s4','Moderation bündelt Vorschläge',340,130),
-RN('r3','ende','Rechtzeitig gewarnt','Sirenen und Funk erreichen alle, auch ohne Satellit.',['b9'],'s9','Folge der Übung',40,270),
-RN('r4','ende','Viele Augen vor Ort','Freiwillige melden Pegel und Wetter, ihr seid früh gewarnt.',['b9'],'s9','Folge des Beobachtungsnetzes',340,270),
-RN('r5','regel','Kommt die Warnung an?','Das hängt davon ab, ob die Satelliten laufen.',['b1'],'s9','Warnung hängt an der Gefahr im Orbit',640,270),
-RN('r6','ende','Warnung zu spät','Die Satellitenwarnung kommt zu spät, viele werden überrascht.',['b9'],'s9','Satellit fällt aus',520,400),
-RN('r7','ende','Warnung kommt an','Diesmal klappt es, aber ihr seid abhängig vom All.',['b9'],'s9','Satellit läuft',760,400)],
-trans:[W1('tr1','r1','r2'),
-RT('tr2','r2','r3','Sirenen und Funk üben','Warnen ohne Satellit, mit Technik, die verlässlich ist.','Ihr übt mit Sirenen und Funk. Diese Technik funktioniert auch, wenn Satelliten ausfallen.',0,'sehr wahrscheinlich','In Österreich werden die Sirenen einmal im Jahr beim Zivilschutz-Probealarm getestet.',{schutz:15,zeit:-5},'b9','s9','Vorschlag der Einsatzorganisationen'),
-RT('tr3','r2','r4','Freiwillige als Beobachter','Menschen vor Ort melden Pegel und Wetter.','Ihr baut ein Netz aus Freiwilligen auf, die Pegelstände und Wetter melden.',1,'wahrscheinlich','',{schutz:10,zeit:5},'b9','s9','Idee aus dem Bürger:innenrat'),
-RT('tr4','r2','r5','Auf den Satelliten verlassen','Ihr vertraut weiter auf Satellitenwarnungen.','Ihr verlasst euch weiter auf Warnungen aus Satellitendaten. Ob das gut geht, hängt am Orbit.',0,'wahrscheinlich','',{},'b9','s9','Ausgangslage ohne Änderung'),
-RT('tr5','r5','r6','Satellit gestört','Die Daten fehlen, die Warnung kommt spät.','Weil die Gefahr im Orbit hoch ist, fehlen Daten. Die Warnung kommt zu spät.',0,'wahrscheinlich','',{schutz:-25,zeit:20},'b1','s9','Grenze 65 für die Gefahr im Orbit',{m:'risiko',op:'>',v:65}),
-RT('tr6','r5','r7','Satellit läuft','Die Warnung kommt rechtzeitig.','Die Satelliten liefern Daten, die Warnung kommt rechtzeitig.',0,'möglich','',{schutz:5},'b9','s9','Gefahr im Rahmen')],runs:[]},
+{id:'sz-warn',name:'Was kauft unsere Wache?',icon:'ambulance',kurz:'Eure Einsatzorganisation braucht neue Satelliten-Telefone.',rollen:['rettung'],start:'r1',startJahr:2026,weltKennzahl:'risiko',
+introKurz:'Bei Katastrophen fällt oft das Handynetz aus. Ihr braucht Telefone, die über Satellit funktionieren.',intro:'',
+metrics:[{id:'erreich',name:'Erreichbarkeit',start:60,good:'high',icon:'shield-check',desc:'Wie sicher ihr im Einsatz erreichbar seid (0 = gar nicht, 100 = immer)'},{id:'kosten',name:'Kosten',start:30,good:'low',icon:'coin',desc:'Was es eure Organisation kostet (0 = nichts, 100 = sehr teuer)'},{...MIT},{...RISK}],
+nodes:[RN('r1','situation','Die alten Geräte sind kaputt','Beim letzten Hochwasser waren die Satelliten-Telefone zu alt. Du sitzt im Einkaufs-Team.',['b9'],'s9','Anliegen der Einsatzorganisationen',330,20),
+RN('r2','entscheidung','Welches System kauft ihr?','Drei Angebote. Achte auf den Weltraum-Check.',['b9','b11'],'s4','Moderation bündelt Angebote',330,130),
+RN('r3','entscheidung','Und für die Zukunft?','Bald stehen weitere Einkäufe an.',['b9'],'s9','Regeln für künftige Einkäufe',330,280),
+RN('r4','regel','Ziehen andere nach?','Ob andere Wachen mitmachen, hängt davon ab, wie viele davon erfahren.',['b9'],'s9','Wirkung über andere Organisationen',330,410),
+RN('r5','ende','Andere Wachen ziehen nach','Mehrere Organisationen achten jetzt beim Einkauf auf den Weltraum.',['b9'],'s9','Genug Mitstreiter:innen',90,530),
+RN('r6','ende','Eure Wache ist versorgt','Ihr seid gut ausgestattet. Bei den anderen bleibt es, wie es war.',['b9'],'s9','Zu wenige Mitstreiter:innen',570,530)],
+trans:[X({id:'tr1',from:'r1',to:'r2'}),
+X({id:'tr2',from:'r2',to:'r3',label:'Günstigstes Angebot',kurz:'Billig, aber ohne Entsorgungsplan.',folge:'Ihr kauft beim günstigsten Anbieter. Was mit seinen Satelliten passiert, steht nirgends.',fuerDich:'Mehr Geld bleibt für Ausrüstung übrig. Die Telefone funktionieren gut.',viele:'Wenn viele so einkaufen, wachsen Anbieter ohne Plan fürs Aufräumen.',trend:.25,check:CK('StarWave','nein','sehr viele','€'),wk:'sehr wahrscheinlich',effects:{erreich:15,kosten:-5,risiko:2},contribId:'b9',subjectId:'s9',reason:'Kostendruck im Einkauf'}),
+X({id:'tr3',from:'r2',to:'r3',label:'Anbieter mit Entsorgungsplan',kurz:'Etwas teurer, holt seine Satelliten wieder runter.',folge:'Ihr kauft bei einem Anbieter, der seine Satelliten am Ende verglühen lässt.',fuerDich:'Gleich gute Telefone, aber das Budget ist knapper.',viele:'Wenn viele so einkaufen, lohnt sich Aufräumen für Anbieter.',trend:-.25,check:CK('OrbitNet','ja','viele','€€€'),wk:'wahrscheinlich',effects:{erreich:15,kosten:15},contribId:'b9',subjectId:'s9',reason:'Nachhaltigkeit im Einkauf'}),
+X({id:'tr4',from:'r2',to:'r3',label:'Gemeinsames System',kurz:'Mit anderen Einsatzorganisationen ein System teilen.',folge:'Ihr schließt euch mit Feuerwehr und anderen Rettungsdiensten zusammen und nutzt ein gemeinsames System.',fuerDich:'Abstimmen dauert länger. Dafür sprecht ihr im Einsatz alle über dasselbe System.',viele:'Wenn viele Systeme geteilt werden, braucht es weniger Satelliten.',trend:-.35,check:CK('Gemeinsames System','ja','wenige, geteilt','€€'),jahre:1,wk:'wahrscheinlich',wissen:'Geteilte Systeme brauchen weniger Satelliten, weil nicht jede Organisation eigene braucht.',effects:{erreich:20,kosten:5,mit:15},contribId:'b11',subjectId:'s2',reason:'Gemeinsam genutzte Systeme entlasten den Orbit'}),
+X({id:'tr5',from:'r3',to:'r4',label:'In jede Ausschreibung schreiben',kurz:'Weltraum-Check wird Pflicht bei jedem Einkauf.',folge:'Ihr schreibt fest: Künftig kauft ihr nur bei Anbietern mit Entsorgungsplan.',fuerDich:'Einmal Arbeit für die neue Regel, danach gilt sie automatisch.',viele:'Wenn viele öffentliche Stellen so einkaufen, müssen Anbieter nachziehen.',trend:-.3,wk:'wahrscheinlich',effects:{mit:35},contribId:'b9',subjectId:'s9',reason:'Öffentlicher Einkauf als Hebel'}),
+X({id:'tr6',from:'r3',to:'r4',label:'Diesmal reicht es',kurz:'Keine neue Regel.',folge:'Ihr belasst es bei diesem Einkauf.',fuerDich:'Keine zusätzliche Arbeit.',viele:'Ohne Regeln entscheidet jedes Mal wieder der Preis.',effects:{},contribId:'b9',subjectId:'s9',reason:'Vergleichsoption'}),
+X({id:'tr7',from:'r4',to:'r5',label:'Andere ziehen nach',kurz:'Genug Organisationen machen mit.',folge:'Eure Regel spricht sich herum, andere Wachen übernehmen sie.',fuerDich:'Du wirst zu einem Treffen eingeladen, um eure Regel vorzustellen.',viele:'So wird nachhaltiger Einkauf zum Standard.',trend:-.2,effects:{mit:10},contribId:'b9',subjectId:'s9',reason:'Grenze 30 Mitstreiter:innen',cond:{m:'mit',op:'>=',v:30}}),
+X({id:'tr8',from:'r4',to:'r6',label:'Noch zu wenige',kurz:'Es bleibt bei eurer Wache.',folge:'Ihr seid versorgt, sonst ändert sich wenig.',fuerDich:'Für euch passt es.',viele:'Erst wenn viele mitmachen, ändert sich der Markt.',effects:{},contribId:'b9',subjectId:'s9',reason:'Zu wenige Mitstreiter:innen'})],runs:[]},
 
-{id:'sz-firma',name:'Mein Betrieb braucht Verbindung',icon:'building-store',kurz:'Wie sicherst du deinen Betrieb ab?',rollen:['firma'],start:'f1',startJahr:2026,weltKennzahl:'risiko',
-introKurz:'Deine Filiale auf dem Land hängt am Satelliteninternet. Was tust du?',intro:'',
-metrics:[{id:'betrieb',name:'Betrieb läuft',start:70,good:'high',icon:'building-store',desc:'Wie zuverlässig dein Betrieb arbeiten kann'},{id:'kosten',name:'Kosten',start:20,good:'low',icon:'coin',desc:'Was es deinen Betrieb kostet'},{...RISK}],
-nodes:[RN('f1','situation','Das Satelliteninternet wackelt','Immer öfter bricht die Verbindung in deiner Filiale ab.',['b10'],'s3','Erfahrung von Betrieben auf dem Land',340,20),
-RN('f2','entscheidung','Wie sicherst du dich ab?','Drei Wege stehen zur Wahl.',['b10'],'s4','Moderation bündelt Vorschläge',340,130),
-RN('f3','ende','Doppelt abgesichert','Fällt eine Leitung aus, läuft die andere weiter.',['b10'],'s3','Folge der zweiten Leitung',40,270),
-RN('f4','ende','Teil der Lösung','Dein Anbieter räumt seine Satelliten am Ende weg. Das spricht sich herum.',['b3'],'s3','Folge der Anbieterwahl',340,270),
-RN('f5','regel','Hält die Verbindung?','Das hängt davon ab, wie voll der Orbit ist.',['b1'],'s3','Verbindung hängt an der Gefahr im Orbit',640,270),
-RN('f6','ende','Ausfall im Weihnachtsgeschäft','Ausgerechnet im Dezember fällt die Kasse stundenlang aus.',['b10'],'s3','Verbindung bricht ab',520,400),
-RN('f7','ende','Glück gehabt','Die Verbindung hält, aber das Risiko bleibt.',['b10'],'s3','Verbindung hält',760,400)],
-trans:[W1('tf1','f1','f2'),
-RT('tf2','f2','f3','Zweite Leitung','Du sicherst dich zusätzlich über Mobilfunk ab.','Du lässt eine zweite Verbindung über Mobilfunk einrichten. Das kostet, aber dein Betrieb läuft weiter.',0,'sehr wahrscheinlich','',{betrieb:15,kosten:15},'b10','s3','Vorschlag aus dem Stakeholder-Workshop'),
-RT('tf3','f2','f4','Nachhaltigen Anbieter wählen','Dein Anbieter entsorgt seine Satelliten am Ende selbst.','Du wechselst zu einem Anbieter, der seine Satelliten am Ende ihrer Arbeit wieder aus dem Orbit holt.',1,'wahrscheinlich','Wenn viele Kund:innen darauf achten, lohnt es sich für Anbieter, sauber zu arbeiten.',{betrieb:5,kosten:10,risiko:-3},'b3','s3','Verursacherprinzip aus dem Stakeholder-Workshop'),
-RT('tf4','f2','f5','Nichts ändern','Du bleibst beim jetzigen Anschluss.','Du bleibst bei deinem Anschluss. Ob das gut geht, hängt am Orbit.',1,'wahrscheinlich','',{},'b10','s3','Ausgangslage ohne Änderung'),
-RT('tf5','f5','f6','Verbindung bricht ab','Bei so viel Schrott fällt die Verbindung aus.','Weil die Gefahr im Orbit hoch ist, fällt die Verbindung im wichtigsten Monat aus.',0,'wahrscheinlich','',{betrieb:-25},'b1','s3','Grenze 65 für die Gefahr im Orbit',{m:'risiko',op:'>',v:65}),
-RT('tf6','f5','f7','Verbindung hält','Die Verbindung hält diesmal.','Die Gefahr im Orbit ist überschaubar, die Verbindung hält.',0,'möglich','',{betrieb:5},'b10','s3','Gefahr im Rahmen')],runs:[]}]}
+{id:'sz-firma',name:'Unser Betrieb und der Orbit',icon:'building-store',kurz:'Deine Filialen am Land brauchen Internet.',rollen:['firma'],start:'f1',startJahr:2026,weltKennzahl:'risiko',
+introKurz:'Deine Kund:innen fragen immer öfter nach Nachhaltigkeit. Jetzt steht ein neuer Internetvertrag an.',intro:'',
+metrics:[{id:'betrieb',name:'Betrieb läuft',start:60,good:'high',icon:'building-store',desc:'Wie zuverlässig dein Betrieb arbeitet (0 = gar nicht, 100 = perfekt)'},{id:'kosten',name:'Kosten',start:30,good:'low',icon:'coin',desc:'Was es deinen Betrieb kostet (0 = nichts, 100 = sehr teuer)'},{...MIT},{...RISK}],
+nodes:[RN('f1','situation','Neuer Vertrag nötig','Deine drei Filialen am Land brauchen eine schnellere Verbindung.',['b10'],'s3','Erfahrung von Betrieben auf dem Land',330,20),
+RN('f2','entscheidung','Welchen Anbieter nimmst du?','Drei Angebote. Achte auf den Weltraum-Check.',['b10'],'s4','Moderation bündelt Angebote',330,130),
+RN('f3','entscheidung','Machst du es öffentlich?','Andere Betriebe im Ort stehen vor derselben Frage.',['b10'],'s3','Betriebe als Vorbilder',330,280),
+RN('f4','regel','Ziehen andere Betriebe mit?','Ob Anbieter reagieren, hängt davon ab, wie viele Betriebe mitmachen.',['b10'],'s3','Wirkung über Geschäftskund:innen',330,410),
+RN('f5','ende','Andere Betriebe ziehen nach','Im Ort achten mehrere Betriebe beim Einkauf auf den Weltraum-Check.',['b10'],'s3','Genug Mitstreiter:innen',90,530),
+RN('f6','ende','Dein Betrieb läuft','Deine Filialen sind verbunden. Sonst bleibt alles beim Alten.',['b10'],'s3','Zu wenige Mitstreiter:innen',570,530)],
+trans:[X({id:'tf1',from:'f1',to:'f2'}),
+X({id:'tf2',from:'f2',to:'f3',label:'StarWave',kurz:'Schnell und günstig, kein Entsorgungsplan.',folge:'Alle Filialen bekommen Satelliten-Internet von StarWave. Was mit alten Satelliten passiert, ist nicht geregelt.',fuerDich:'Schnelles Internet zum kleinen Preis, die Kassen laufen stabil.',viele:'Wenn viele Betriebe so wählen, wächst der Orbit ohne Plan weiter.',trend:.3,check:CK('StarWave','nein','sehr viele','€'),wk:'sehr wahrscheinlich',effects:{betrieb:20,kosten:-5,risiko:2},contribId:'b10',subjectId:'s3',reason:'Günstigstes Angebot'}),
+X({id:'tf3',from:'f2',to:'f3',label:'OrbitNet',kurz:'Etwas teurer, mit Entsorgungsplan.',folge:'Du nimmst OrbitNet. Die Satelliten werden am Ende ihrer Arbeit kontrolliert heruntergeholt.',fuerDich:'Gleich gutes Internet, etwas höhere Kosten. Du kannst es Kund:innen erzählen.',viele:'Wenn viele so wählen, wird Aufräumen im All zum Standard.',trend:-.25,check:CK('OrbitNet','ja','viele','€€€'),wk:'wahrscheinlich',effects:{betrieb:20,kosten:15},contribId:'b10',subjectId:'s3',reason:'Nachhaltigkeit als Kaufkriterium'}),
+X({id:'tf4',from:'f2',to:'f3',label:'Mobilfunk plus Glasfaser',kurz:'Kein Satellit, dafür Bauarbeiten in zwei Filialen.',folge:'Du lässt Glasfaser legen und sicherst mit Mobilfunk ab. Dafür muss in zwei Filialen gegraben werden.',fuerDich:'Zwei Wochen Baustelle vor dem Geschäft. Danach am zuverlässigsten.',viele:'Wenn viele so handeln, braucht es weniger neue Satelliten.',trend:-.35,check:NOSAT,jahre:1,wk:'wahrscheinlich',effects:{betrieb:15,kosten:10},contribId:'b12',subjectId:'s2',reason:'Bodennetze entlasten den Orbit'}),
+X({id:'tf5',from:'f3',to:'f4',label:'Auf Website und im Geschäft zeigen',kurz:'Du schreibst den Weltraum-Check in deine Einkaufsregeln und zeigst es.',folge:'Auf deiner Website und an der Kassa steht jetzt, worauf du beim Einkauf achtest.',fuerDich:'Einige Kund:innen sprechen dich darauf an. Das gibt Pluspunkte.',viele:'Wenn viele Betriebe so handeln, wird es zur Erwartung der Kundschaft.',trend:-.2,wk:'wahrscheinlich',effects:{mit:25,betrieb:5},contribId:'b10',subjectId:'s3',reason:'Transparenz gegenüber Kund:innen'}),
+X({id:'tf6',from:'f3',to:'f4',label:'Mit anderen Betrieben bestellen',kurz:'Mehrere Betriebe im Ort verhandeln gemeinsam.',folge:'Du lädst Betriebe aus dem Ort ein und ihr verhandelt gemeinsam mit Anbietern.',fuerDich:'Ein Abend Treffen. Gemeinsam bekommt ihr bessere Preise.',viele:'Gemeinsam haben Betriebe genug Gewicht, um Anbieter umzustimmen.',trend:-.3,wk:'wahrscheinlich',effects:{mit:40,kosten:-5},contribId:'b10',subjectId:'s3',reason:'Gemeinsam mehr Gewicht'}),
+X({id:'tf7',from:'f3',to:'f4',label:'Für uns behalten',kurz:'Du erzählst niemandem davon.',folge:'Du behältst es für dich.',fuerDich:'Kein Aufwand.',viele:'Ohne Vorbilder bleibt alles, wie es ist.',effects:{},contribId:'b10',subjectId:'s3',reason:'Vergleichsoption'}),
+X({id:'tf8',from:'f4',to:'f5',label:'Andere ziehen nach',kurz:'Genug Betriebe machen mit.',folge:'Mehrere Betriebe übernehmen deine Regel.',fuerDich:'Die Lokalzeitung fragt nach einem Interview.',viele:'So entsteht Druck auf Anbieter.',trend:-.2,effects:{mit:10},contribId:'b10',subjectId:'s3',reason:'Grenze 25 Mitstreiter:innen',cond:{m:'mit',op:'>=',v:25}}),
+X({id:'tf9',from:'f4',to:'f6',label:'Noch zu wenige',kurz:'Es bleibt bei deinem Betrieb.',folge:'Dein Betrieb läuft, sonst ändert sich wenig.',fuerDich:'Für dich passt es.',viele:'Erst gemeinsam bewegt sich etwas.',effects:{},contribId:'b10',subjectId:'s3',reason:'Zu wenige Mitstreiter:innen'})],runs:[]}]}
 const EXTRA_SUBJ=[{id:'s6',name:'Lehrkraft',role:'Bringt Schule und Unterricht ein'},{id:'s7',name:'Jugendliche',role:'Bringen Sicht der jungen Generation ein'},{id:'s8',name:'Landwirtschaft',role:'Vertritt Höfe und Ernte'},{id:'s9',name:'Einsatzorganisation',role:'Vertritt Rettung und Katastrophenschutz'}];
 const EXTRA_CONTRIBS=[
-{id:'b6',text:'Schulen sollten Weltraum und Nachhaltigkeit im Unterricht aufgreifen, damit Jugendliche mitreden können.',subjectId:'s6',format:'Co-Design-Runde',date:'2026-11-05',tags:'Bildung'},
-{id:'b7',text:'Wir brauchen verlässliche Wetterdaten für die Ernte, auch wenn Satelliten einmal ausfallen.',subjectId:'s8',format:'Bürger:innenrat',date:'2026-11-12',tags:'Landwirtschaft'},
-{id:'b8',text:'Wenn das Navi ausfällt, brauchen wir gute Öffis und Ausweichrouten als Alternative.',subjectId:'s1',format:'World Café',date:'2026-10-14',tags:'Mobilität'},
-{id:'b9',text:'Warnungen vor Unwettern müssen auch ohne Satelliten funktionieren, zum Beispiel über Sirenen.',subjectId:'s9',format:'Expert:innen-Interview',date:'2026-11-18',tags:'Katastrophenschutz'},
-{id:'b10',text:'Betriebe auf dem Land brauchen eine Verbindung, die nicht nur an einem Satelliten hängt.',subjectId:'s3',format:'Stakeholder-Workshop',date:'2026-10-27',tags:'Wirtschaft'},
-{id:'b11',text:'Wir Jugendlichen wollen nicht nur zuhören, sondern selbst Projekte starten und gehört werden.',subjectId:'s7',format:'Jugendwerkstatt',date:'2026-11-20',tags:'Jugend'}];
+{id:'b6',text:'Ich will wissen, welche Firmen ihre Satelliten wieder entsorgen, bevor ich einen Vertrag abschließe.',subjectId:'s1',format:'World Café',date:'2026-10-14',tags:'Konsum, Transparenz'},
+{id:'b7',text:'Wir würden mehr für Daten zahlen, wenn der Anbieter nachhaltig arbeitet. Gemeinsam haben wir mehr Gewicht.',subjectId:'s8',format:'Bürger:innenrat',date:'2026-11-12',tags:'Landwirtschaft'},
+{id:'b8',text:'Wir Jugendlichen können unsere Familien und die Klasse überzeugen, wenn wir die Fakten kennen.',subjectId:'s7',format:'Jugendwerkstatt',date:'2026-11-20',tags:'Jugend'},
+{id:'b9',text:'Öffentliche Einkäufe sollten vorschreiben, dass Anbieter ihre Satelliten wieder entsorgen.',subjectId:'s9',format:'Expert:innen-Interview',date:'2026-11-18',tags:'Öffentlicher Einkauf'},
+{id:'b10',text:'Unsere Kund:innen fragen nach. Ein einfacher Nachhaltigkeits-Check für Anbieter würde uns helfen.',subjectId:'s3',format:'Stakeholder-Workshop',date:'2026-10-27',tags:'Wirtschaft'},
+{id:'b11',text:'Gemeinsam genutzte Systeme brauchen weniger Satelliten im Orbit als viele einzelne.',subjectId:'s2',format:'Expert:innen-Interview',date:'2026-10-20',tags:'Technik'},
+{id:'b12',text:'Was am Boden geht, etwa Glasfaser oder geteilte öffentliche Daten, entlastet den Orbit.',subjectId:'s2',format:'Co-Design-Runde',date:'2026-11-05',tags:'Infrastruktur'}];
 function exampleLib(){const g=example(),lib={titel:'Unser Orbit, unsere Entscheidungen',introKurz:'Um die Erde kreist immer mehr Weltraumschrott. Probier aus, was du selbst tun kannst und was die Gesellschaft tun könnte.',active:'sz-gesellschaft',scenarios:[]};
 SHARED.forEach(k=>{lib[k]=g[k];delete g[k]});Object.assign(g,{id:'sz-gesellschaft',icon:'world',kurz:'Was soll Österreich gegen den Schrott tun?',rollen:[]});
 lib.subjects.push(...EXTRA_SUBJ.map(x=>({...x})));lib.contribs.push(...EXTRA_CONTRIBS.map(x=>({...x})));lib.scenarios=[g,...roleScenarios()];return lib}
 function emptyScenario(){return{id:uid('sz'),name:'Neues Szenario',icon:'planet',kurz:'',rollen:[],start:'',startJahr:2026,weltKennzahl:'risiko',intro:'',introKurz:'',metrics:[{id:'kosten',name:'Kosten',start:30,good:'low',icon:'coin',desc:''},{...RISK},{id:'akzeptanz',name:'Zustimmung',start:50,good:'high',icon:'heart-handshake',desc:''}],nodes:[],trans:[],runs:[]}}
 function fromSingle(o){const lib=exampleLib(),sc={...o};SHARED.forEach(k=>{if(Array.isArray(o[k]))lib[k]=o[k];delete sc[k]});sc.id=sc.id||uid('sz');sc.rollen=sc.rollen||[];lib.scenarios=[sc];lib.active=sc.id;return lib}
 let L;try{L=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!L||!Array.isArray(L.scenarios)||!L.scenarios.length){let o4=null;try{o4=JSON.parse(localStorage.getItem('szenarienersteller.v4'))}catch(e){}if(o4&&Array.isArray(o4.scenarios)&&!o4.scenarios.some(x=>x.id==='sz-schule'))L=o4}
 if(!L||!Array.isArray(L.scenarios)||!L.scenarios.length){let o=null;try{o=JSON.parse(localStorage.getItem('szenarienersteller.v3'))}catch(e){}
 L=o&&Array.isArray(o.nodes)&&o.name!=='Weltraumschrott im Erdorbit'?fromSingle(o):exampleLib()}
 {const E=exampleLib();SHARED.forEach(k=>{if(!Array.isArray(L[k]))L[k]=E[k]});L.titel=L.titel||E.titel;L.introKurz=L.introKurz||E.introKurz}
@@ -459,7 +483,7 @@ function link(){L.scenarios.forEach(sc=>SHARED.forEach(k=>{sc[k]=L[k]}))}
 let S;
 function fix(){S.intro=S.intro||'';S.introKurz=S.introKurz||'';S.kurz=S.kurz||'';S.icon=S.icon||'planet';S.rollen=S.rollen||[];S.startJahr=S.startJahr||2026;S.runs=S.runs||[];
 S.metrics.forEach(m=>{m.good=m.good||(/kost|risik|gefahr|aufwand|zeit/i.test(m.name)?'low':'high');m.desc=m.desc||'';m.icon=m.icon||(/kost/i.test(m.name)?'coin':/risik|gefahr/i.test(m.name)?'satellite':/akzept|zustimm/i.test(m.name)?'heart-handshake':'adjustments')});
-S.trans.forEach(t=>{t.folge=t.folge||'';t.kurz=t.kurz||'';t.wissen=t.wissen||'';t.wk=t.wk||'wahrscheinlich';if(t.jahre===undefined)t.jahre=1})}
+S.trans.forEach(t=>{t.folge=t.folge||'';t.kurz=t.kurz||'';t.wissen=t.wissen||'';t.wk=t.wk||'wahrscheinlich';if(t.jahre===undefined)t.jahre=1;t.fuerDich=t.fuerDich||'';t.viele=t.viele||'';t.trend=Number(t.trend)||0;if(t.check===undefined)t.check=null})}
 function activate(id){link();S=L.scenarios.find(x=>x.id===id)||L.scenarios[0];L.active=S.id;fix()}
 activate(L.active);
 const libJSON=sp=>JSON.stringify({...L,scenarios:L.scenarios.map(sc=>{const o={...sc};SHARED.forEach(k=>delete o[k]);return o})},null,sp);
@@ -483,8 +507,9 @@ const ax=a.x+W/2,ay=a.y+H/2,bx=b.x+W/2,by=b.y+H/2,dx=bx-ax,dy=by-ay;
 const k=Math.min(W/2/Math.max(Math.abs(dx),.001),H/2/Math.max(Math.abs(dy),.001));
 const sx=ax+dx*k,sy=ay+dy*k,ex=bx-dx*k,ey=by-dy*k;
 const on=ui.sel&&ui.sel.k==='t'&&ui.sel.id===t.id;
-h+=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="currentColor" stroke-width="${on?2.5:1.4}" marker-end="url(#ar)" style="color:${on?'var(--acc)':'var(--mute)'}"/>`;
-const lx=sx+(ex-sx)*.62,ly=sy+(ey-sy)*.62;const txt=short(t.label||'Weiter',24)+(t.cond&&t.cond.m?' ⟨'+condTxt(t.cond)+'⟩':''),w=Math.min(260,txt.length*6.3+18);
+const sib=S.trans.filter(o=>o.from===t.from&&o.to===t.to),si=sib.indexOf(t),off=(si-(sib.length-1)/2)*(sib.length>1?150:0),ln=Math.hypot(ex-sx,ey-sy)||1,nx=-(ey-sy)/ln,ny=(ex-sx)/ln,cx=(sx+ex)/2+nx*off*2,cy=(sy+ey)/2+ny*off*2;
+h+=`<path d="M${sx} ${sy} Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="currentColor" stroke-width="${on?2.5:1.4}" marker-end="url(#ar)" style="color:${on?'var(--acc)':'var(--mute)'}"/>`;
+const lx=sib.length>1?(sx+ex)/2+nx*off:sx+(ex-sx)*.62,ly=sib.length>1?(sy+ey)/2+ny*off:sy+(ey-sy)*.62;const txt=short(t.label||'Weiter',24)+(t.cond&&t.cond.m?' ⟨'+condTxt(t.cond)+'⟩':''),w=Math.min(260,txt.length*6.3+18);
 lab.push(`<g class="tl${on?' sel':''}${ui.hlB&&t.contribId===ui.hlB?' hl':''}" data-t="${t.id}"><rect x="${lx-w/2}" y="${ly-11}" width="${w}" height="22" rx="11"/><text x="${lx}" y="${ly+4}" text-anchor="middle">${esc(txt)}</text></g>`)}
 for(const n of S.nodes){const on=ui.sel&&ui.sel.k==='n'&&ui.sel.id===n.id,hl=ui.hlB&&(n.contribIds||[]).includes(ui.hlB);
 h+=`<g class="nd${on?' sel':''}${hl?' hl':''}" data-n="${n.id}"><rect class="b n-${n.type}" x="${n.x}" y="${n.y}" width="${W}" height="${H}" rx="9"/>
@@ -537,6 +562,12 @@ h=`<p class="lbl">Übergang von „${esc(f?.title)}“</p>
 ${fld(f?.type==='entscheidung'?'Beschriftung der Option':'Beschriftung',`<input data-f="label" value="${esc(t.label)}">`)}
 ${fld('Kurz für Mitspielende (ein Satz)',`<input data-f="kurz" value="${esc(t.kurz)}" placeholder="Eine Mission holt große Trümmer aus dem Orbit.">`)}
 ${fld('Was passiert genau? (Infobox)',`<textarea data-f="folge">${esc(t.folge)}</textarea>`)}
+${fld('Für dich: was die Person selbst davon merkt',`<textarea data-f="fuerDich" placeholder="Das Internet ist sofort schnell, und es ist günstig.">${esc(t.fuerDich)}</textarea>`)}
+${fld('Wenn viele so handeln: was es im Großen bewirkt',`<textarea data-f="viele" placeholder="Wenn viele so wählen, wird der Orbit voller.">${esc(t.viele)}</textarea>`)}
+${fld('Wirkung auf die Zukunft, wenn viele so handeln',`<select data-f="trend">${[[-.4,'verbessert stark'],[-.2,'verbessert'],[0,'neutral'],[.2,'verschlechtert'],[.4,'verschlechtert stark']].map(([v,l])=>`<option value="${v}"${Math.abs((Number(t.trend)||0)-v)<.11?' selected':''}>${l}</option>`).join('')}</select>`)}
+<h3 style="font-size:16px;margin:16px 0 8px">Weltraum-Check (optional)</h3>
+<div class="row" style="flex-wrap:nowrap"><label class="field" style="flex:1.4"><span>Firma</span><input data-ck="firma" value="${esc(t.check?.firma||'')}" placeholder="leer = kein Check"></label><label class="field" style="flex:1"><span>Entsorgt Satelliten?</span><select data-ck="entsorgung">${['ja','nein','egal'].map(v=>`<option value="${v}"${(t.check?.entsorgung||'ja')===v?' selected':''}>${v==='egal'?'kein Satellit':v}</option>`).join('')}</select></label></div>
+<div class="row" style="flex-wrap:nowrap"><label class="field" style="flex:1"><span>Satelliten</span><input data-ck="satelliten" value="${esc(t.check?.satelliten||'')}" placeholder="viele"></label><label class="field" style="flex:1"><span>Preis</span><select data-ck="preis">${['€','€€','€€€'].map(v=>`<option${(t.check?.preis||'€€')===v?' selected':''}>${v}</option>`).join('')}</select></label></div>
 <div class="row" style="flex-wrap:nowrap"><label class="field" style="flex:1"><span>Dauer in Jahren</span><input type="number" min="0" step="1" data-f="jahre" value="${esc(t.jahre??1)}"></label><label class="field" style="flex:1.4"><span>Wahrscheinlichkeit</span><select data-f="wk">${['sehr wahrscheinlich','wahrscheinlich','möglich'].map(w=>`<option${w===(t.wk||'wahrscheinlich')?' selected':''}>${w}</option>`).join('')}</select></label></div>
 ${fld('Wusstest du? (Infobox)',`<textarea data-f="wissen">${esc(t.wissen)}</textarea>`)}
 ${fld('Ziel',`<select data-f="to">${opts(S.nodes.filter(x=>x.id!==t.from),t.to)}</select>`)}
@@ -553,7 +584,8 @@ ${fld('Begründung',`<textarea data-f="reason">${esc(t.reason)}</textarea>`)}
 P.innerHTML=h}
 const selObj=()=>ui.sel?(ui.sel.k==='n'?node(ui.sel.id):S.trans.find(t=>t.id===ui.sel.id)):null;
 P.addEventListener('input',e=>{const el=e.target,o=selObj();if(!o)return;
-if(el.dataset.f)o[el.dataset.f]=el.value;
+if(el.dataset.f)o[el.dataset.f]=el.dataset.f==='trend'?Number(el.value):el.value;
+else if(el.dataset.ck){const c=o.check||{firma:'',entsorgung:'ja',satelliten:'',preis:'€€'};c[el.dataset.ck]=el.value;o.check=c.firma.trim()?c:null}
 else if(el.dataset.e){o.effects=o.effects||{};o.effects[el.dataset.e]=Math.round(Number(el.value)||0)}
 else if(el.dataset.c){const s=new Set(o.contribIds||[]);el.checked?s.add(el.dataset.c):s.delete(el.dataset.c);o.contribIds=[...s]}
 else if(el.dataset.cond){const c=o.cond||{m:'',op:'>',v:50};c[el.dataset.cond]=el.dataset.cond==='v'?Number(el.value):el.value;o.cond=c.m?c:null}
@@ -670,10 +702,22 @@ const PREF_KEY='szen.prefs';let pref={};try{pref=JSON.parse(localStorage.getItem
 function applyPref(){const r=document.documentElement;['big','contrast','less','still'].forEach(k=>r.classList.toggle('p-'+k,!!pref[k]))}
 applyPref();
 const riskId=()=>met(S.weltKennzahl)?S.weltKennzahl:(S.metrics.find(m=>m.good==='low')||S.metrics[0])?.id;
-const proj=(r,n)=>clamp(r+(r>=60?1:r>=50?.3:-.6)*n,0,100);
+const pSlope=extra=>clamp(.4+(ui.play?ui.play.hist:[]).reduce((a,x)=>a+(Number(S.trans.find(t=>t.id===x.t)?.trend)||0),0)+(extra||0),-1.5,1.5);
+const proj=(r,n,sl)=>clamp(r+(sl===undefined?pSlope():sl)*2*n,0,100);
+const jt=j=>Number(j)===1?'1 Jahr':esc(j)+' Jahre';
+function checkRow(c){if(!c)return'';const none=c.entsorgung==='egal',ok=c.entsorgung==='ja';
+return`<div class="wc"><span class="wct">${ic('satellite')}Weltraum-Check: ${esc(c.firma)}</span><div class="wcr"><span class="wci ${none||ok?'good':'bad'}">${ic(none||ok?'recycle':'trash')}${none?'braucht keinen Satelliten':ok?'entsorgt alte Satelliten':'kein Plan für alte Satelliten'}</span>${none?'':`<span class="wci">${ic('planet')}Satelliten: ${esc(c.satelliten)}</span>`}<span class="wci">${ic('coin')}Preis: ${esc(c.preis)}</span></div></div>`}
+function fuerDichBox(t){if(!t.fuerDich)return'';const p=ui.play,ro=p.mode==='solo'?(S.roles||[]).find(r=>r.id===p.role):null;
+return`<div class="me nt">${ic(ro?ro.icon:(p.mode==='gruppe'?'users-group':'user'),'lg')}<div><span class="kick" style="color:inherit">${p.mode==='gruppe'?'Für euch':'Für dich'}${ro?' als '+esc(ro.name):''}</span><p>${gl(t.fuerDich)}</p></div></div>`}
+function crowdCard(t){if(!t.viele)return'';const p=ui.play,tr=Number(t.trend)||0,cls=tr<0?'good':tr>0?'bad':'',y=pYear(),r20=proj(p.vals[riskId()],20),r20b=proj(p.vals[riskId()],20,pSlope(-tr));
+return`<div class="card2 crowd ${cls}"><h3 class="sm">${ic('users-group')}Wenn viele so handeln wie ${p.mode==='gruppe'?'ihr':'du'}</h3><div class="ppl" aria-hidden="true">${ic('user').repeat(14)}</div><p style="margin:10px 0">${gl(t.viele)}</p>
+<div class="fut">${ic('hourglass')}<span>Weltraumschrott im Jahr ${y+20}:</span><b>${lvl(r20)}</b>${tr?`<span class="arr ${cls}">${tr<0?'besser':'schlechter'} als ohne diese Wahl${lvl(r20)!==lvl(r20b)?' (sonst '+lvl(r20b)+')':''}</span>`:''}</div></div>`}
+function tipFor(endId){const prev={},q=[S.start],seen=new Set([S.start]);while(q.length){const id=q.shift();if(id===endId)break;for(const t of outT(id))if(!seen.has(t.to)){seen.add(t.to);prev[t.to]=t;q.push(t.to)}}
+if(!prev[endId])return'';const path=[];let c=endId;while(prev[c]){path.unshift(prev[c]);c=prev[c].from}
+return path.map(t=>{const f=node(t.from);return f?.type==='entscheidung'?'„'+t.label+'“':f?.type==='regel'&&t.cond&&t.cond.m&&met(t.cond.m)?met(t.cond.m).name+' '+({'>=':'mindestens','<=':'höchstens','>':'über','<':'unter'}[t.cond.op]||t.cond.op)+' '+t.cond.v:''}).filter(Boolean).join(' → ')}
 const svcState=(s,r)=>{const d=r-s.ab;return d>=15?3:d>=5?2:d>=0?1:0};
 const SST=['läuft normal','vielleicht gestört','wahrscheinlich gestört','sehr wahrscheinlich gestört'];
-const lvl=r=>r<30?'wenig':r<50?'mittel':r<70?'viel':'sehr viel';
+const lvl=r=>r<30?'wenig':r<45?'eher wenig':r<60?'mittel':r<75?'viel':'sehr viel';
 const trn=id=>S.trans.find(t=>t.id===id);
 function gl(text){let h=esc(text);for(const g of S.glossar||[]){const w=esc(g.wort);if(!w)continue;let i=-1,from=0;
 while((i=h.indexOf(w,from))>=0){if(h.lastIndexOf('<button',i)>h.lastIndexOf('</button>',i)||h.lastIndexOf('<',i)>h.lastIndexOf('>',i)){from=i+w.length;continue}break}
@@ -683,11 +727,11 @@ return`<span class="ef ${g?'good':'bad'}">${ic(m.icon||'adjustments')}${esc(m.na
 return h||`<span class="ef">${ic('minus')}keine direkte Wirkung</span>`}
 function waage(eff){let pro=0,con=0;for(const m of S.metrics){const d=Number(eff?.[m.id])||0;if(!d)continue;if(better(m,d))pro+=Math.abs(d);else con+=Math.abs(d)}
 if(!pro&&!con)return'';const a=clamp((con-pro)/(pro+con)*16,-16,16);
-return`<div class="waage" role="img" aria-label="Waage: ${pro>con?'die Vorteile überwiegen':con>pro?'die Nachteile überwiegen':'Vor- und Nachteile sind ausgeglichen'}"><span class="wl good">Vorteile</span><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M100 24 L86 66 L114 66 Z" fill="var(--line2)"/><g transform="rotate(${a} 100 24)"><line x1="28" y1="24" x2="172" y2="24" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="24" r="5" fill="var(--ink)"/><line x1="40" y1="24" x2="40" y2="40" stroke="var(--mute)" stroke-width="2"/><line x1="160" y1="24" x2="160" y2="40" stroke="var(--mute)" stroke-width="2"/><g transform="rotate(${-a} 40 40)"><path d="M16 40 h48 a24 13 0 0 1 -48 0z" fill="var(--good)"/></g><g transform="rotate(${-a} 160 40)"><path d="M136 40 h48 a24 13 0 0 1 -48 0z" fill="var(--acc)"/></g></g></svg><span class="wl bad">Nachteile</span></div>`}
+return`<div class="waage" role="img" aria-label="Waage: ${pro>con?'die Vorteile überwiegen':con>pro?'die Nachteile überwiegen':'Vor- und Nachteile sind ausgeglichen'}"><span class="wl good">Vorteile</span><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M100 24 L86 66 L114 66 Z" fill="var(--line2)"/><g transform="rotate(${a} 100 24)"><line x1="28" y1="24" x2="172" y2="24" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="24" r="5" fill="var(--ink)"/><line x1="40" y1="24" x2="40" y2="40" stroke="var(--mute)" stroke-width="2"/><line x1="160" y1="24" x2="160" y2="40" stroke="var(--mute)" stroke-width="2"/><g transform="rotate(${-a} 40 40)"><path d="M16 40 h48 a24 13 0 0 1 -48 0z" fill="var(--good)"/></g><g transform="rotate(${-a} 160 40)"><path d="M136 40 h48 a24 13 0 0 1 -48 0z" fill="var(--acc)"/></g></g></svg><span class="wl bad">Nachteile</span><span class="wv ${pro>con?'good':con>pro?'bad':''}">${pro>con?'Für dich mehr Vorteile':con>pro?'Für dich mehr Nachteile':'Ausgeglichen'}</span></div>`}
 function quote(id,full){const c=cb(id);if(!c)return'';const s=subj(c.subjectId);const k=Math.max(0,S.subjects.indexOf(s));
 return`<figure class="qt"><span class="av" style="background:${AVC[k%AVC.length]}" aria-hidden="true">${esc((s?.name||'?').slice(0,1))}</span><div><blockquote>„${esc(full?c.text:short(c.text,105))}“</blockquote><figcaption>${esc(s?.name||'Beteiligung')} · ${esc(c.format||'Beteiligung')}</figcaption></div></figure>`}
 function mini(from,to){return`<div class="minis">${S.metrics.map(m=>{const a=Math.round(from[m.id]),b=Math.round(to[m.id]),d=b-a,g=better(m,d);
-return`<div class="mini">${ic(m.icon||'adjustments')}<div class="mi"><div class="mh"><span>${esc(m.name)}</span><b>${b}</b></div><div class="tr"><i class="old" style="width:${Math.max(a,b)}%"></i><i class="new" style="width:${b}%"></i></div>${d?`<span class="dl ${g?'good':'bad'}">${ic(g?'check':'alert-triangle')}${d>0?'+':''}${d} · ${g?'besser':'schlechter'}</span>`:''}</div></div>`}).join('')}</div>`}
+return`<div class="mini" title="${esc(m.desc)}">${ic(m.icon||'adjustments')}<div class="mi"><div class="mh"><span>${esc(m.name)}</span><b>${b}</b></div><div class="tr"><i class="old" style="width:${Math.max(a,b)}%"></i><i class="new" style="width:${b}%"></i></div>${d?`<span class="dl ${g?'good':'bad'}">${ic(g?'check':'alert-triangle')}${d>0?'+':''}${d} · ${g?'besser':'schlechter'}</span>`:''}</div></div>`}).join('')}</div>`}
 const vals0=()=>Object.fromEntries(S.metrics.map(m=>[m.id,m.start]));
 function pNew(keep){const o=ui.play;ui.play={phase:'start',mode:null,role:null,cur:S.start&&node(S.start)?S.start:S.nodes[0]?.id,vals:vals0(),start:vals0(),hist:[],votes:{},tie:null,err:'',preview:0,run:false,rated:''};
 if(keep&&o&&o.mode){ui.play.mode=o.mode;ui.play.role=o.role;ui.play.phase='step'}}
@@ -699,7 +743,7 @@ const roleState=(ro,r)=>Math.max(0,...(ro.services||[]).map(id=>{const s=(S.serv
 function topbar(){const p=ui.play,y0=Number(S.startJahr)||2026,span=30,y=pYear(),yp=y+(p.phase==='ende'?p.preview:0),pc=v=>clamp((v-y0)/span*100,0,100);
 let acc=y0;const dots=p.hist.map(x=>{acc+=Number(trn(x.t)?.jahre)||0;return`<i class="yd" style="left:${pc(acc)}%"></i>`}).join('');
 const ticks=[];for(let k=0;k<=span;k+=5)ticks.push(y0+k);const ro=(S.roles||[]).find(r=>r.id===p.role);
-$('#ptop').innerHTML=`<div class="ybar" role="img" aria-label="Zeitleiste: Wir sind im Jahr ${yp}"><span class="ylab">${ic('calendar')}<span>Jahr</span></span><div class="yw"><div class="ytrack"><i class="yfill" style="width:${pc(y)}%"></i>${yp>y?`<i class="yprev" style="left:${pc(y)}%;width:${pc(yp)-pc(y)}%"></i>`:''}<i class="yd" style="left:0"></i>${dots}<span class="ynow" style="left:${clamp(pc(yp),4,96)}%">${yp}</span></div><div class="yticks">${ticks.map(v=>`<span style="left:${pc(v)}%">${v}</span>`).join('')}</div></div></div>
+$('#ptop').innerHTML=`<div class="ybar" role="img" aria-label="Zeitleiste: Wir sind im Jahr ${yp}"><span class="ylab">${ic('calendar')}<span>Jahr</span></span><div class="yw"><div class="ytrack"><i class="yfill" style="width:${pc(y)}%"></i>${yp>y?`<i class="yprev ${pSlope()<0?'g':''}" style="left:${pc(y)}%;width:${pc(yp)-pc(y)}%"></i>`:''}<i class="yd" style="left:0"></i>${dots}<span class="ynow" style="left:${clamp(pc(yp),4,96)}%">${yp}</span></div><div class="yticks">${ticks.map(v=>`<span style="left:${pc(v)}%">${v}</span>`).join('')}</div></div></div>
 <div class="ptools">${p.mode?`<span class="chip2">${ic(p.mode==='solo'?'user':'users-group')}${p.mode==='solo'?'Allein':'Gruppe'}</span>`:''}${ro?`<span class="chip2">${ic(ro.icon)}${esc(ro.name)}</span>`:''}
 <button data-a="p" data-p="speak">${ic('volume')}<span>Vorlesen</span></button><button data-a="p" data-p="a11y" aria-expanded="${!!ui.a11y}">${ic('accessible')}<span>Ansicht</span></button>${p.phase!=='start'?`<button data-a="p" data-p="new">${ic('refresh')}<span>Neu</span></button>`:''}</div>`}
 function a11yPanel(){const el=$('#a11y');el.hidden=!ui.a11y;if(!ui.a11y)return;
@@ -781,8 +825,8 @@ function optCard(t){const p=ui.play;
 if(!condOk(t.cond,p.vals))return`<article class="oc no"><div class="oh"><h3>${esc(t.label)}</h3>${ic('eye-off')}</div><p class="ok">Geht gerade nicht: Dafür müsste ${esc(condTxt(t.cond))} gelten, jetzt ist es ${Math.round(p.vals[t.cond.m])}.</p></article>`;
 let act;if(p.mode==='gruppe'){const n=p.votes[t.id]||0;act=`<div class="vote"><button data-a="p" data-p="vm" data-id="${t.id}" aria-label="Eine Stimme weniger für ${esc(t.label)}">${ic('minus')}</button><b>${n}</b><button data-a="p" data-p="vp" data-id="${t.id}" aria-label="Eine Stimme mehr für ${esc(t.label)}">${ic('plus')}</button><span>Stimmen</span></div>${p.tie&&p.tie.includes(t.id)?`<button class="pri" data-a="p" data-p="choose" data-id="${t.id}">${ic('check')}Diese nehmen</button>`:''}`}
 else act=`<button class="pri" data-a="p" data-p="choose" data-id="${t.id}">${ic('check')}Das wähle ich</button>`;
-return`<article class="oc"><div class="oh"><h3>${esc(t.label)}</h3>${t.jahre?`<span class="tag" title="So lange dauert es">${ic('hourglass')}${esc(t.jahre)} J.</span>`:''}</div>${t.kurz?`<p class="ok">${gl(t.kurz)}</p>`:''}
-<div class="effs">${chips(t.effects)}</div>${waage(t.effects)}<div>${wkBadge(t.wk)}</div>${quote(t.contribId)}
+return`<article class="oc"><div class="oh"><h3>${esc(t.label)}</h3>${Number(t.jahre)?`<span class="tag" title="So lange dauert es">${ic('hourglass')}${jt(t.jahre)}</span>`:''}</div>${t.kurz?`<p class="ok">${gl(t.kurz)}</p>`:''}
+${checkRow(t.check)}<div class="effs">${chips(t.effects)}</div>${waage(t.effects)}${quote(t.contribId)}
 <div class="oact"><button data-a="p" data-p="info" data-id="${t.id}">${ic('info-circle')}Infobox</button>${act}</div></article>`}
 function play(){const el=$('#play');
 if(!S.nodes.length){el.innerHTML='<div class="card2">Noch kein Szenario vorhanden. Lege es in der Werkstatt an.</div>';return}
@@ -798,8 +842,8 @@ else if(p.phase==='wahl'){const ro=(S.roles||[]).find(r=>r.id===p.role);
 const fits=sc=>!(sc.rollen||[]).length||!p.role||sc.rollen.includes(p.role);
 const list=L.scenarios.filter(fits).filter(sc=>sc.nodes.length).sort((a,b)=>((b.rollen||[]).includes(p.role)?1:0)-((a.rollen||[]).includes(p.role)?1:0));
 const roleIcons=sc=>(sc.rollen||[]).length?sc.rollen.map(id=>(S.roles||[]).find(r=>r.id===id)).filter(Boolean).map(r=>`<span class="tag">${ic(r.icon)}${esc(r.name)}</span>`).join(''):`<span class="tag">${ic('users')}für alle</span>`;
-h=`<span class="kick">${ic('map')} Szenario wählen</span><h2 tabindex="-1">${ro?'Was kannst du als '+esc(ro.name)+' tun?':'Worüber wollt ihr entscheiden?'}</h2><p class="lead">${ro?'Oben steht dein eigenes Szenario. Darunter das große Szenario für die ganze Gesellschaft.':'Wählt ein Szenario für eure Gruppe.'}</p>
-<div class="ocs">${list.map(sc=>`<button class="oc tile" style="align-items:flex-start;text-align:left;min-height:0" data-a="p" data-p="scen" data-id="${esc(sc.id)}">${ic(sc.icon||'planet','lg')}<b>${esc(sc.name)}</b><span>${esc(sc.kurz)}</span><span class="row" style="gap:6px">${roleIcons(sc)}</span></button>`).join('')}</div>
+h=`<span class="kick">${ic('map')} Szenario wählen</span><h2 tabindex="-1">${ro?'Was kannst du als '+esc(ro.name)+' tun?':'Worüber wollt ihr entscheiden?'}</h2><p class="lead">${ro?'Dein eigenes Szenario ist mit „Für dich“ markiert. Außerdem gibt es das große Szenario für die ganze Gesellschaft.':'Wählt ein Szenario für eure Gruppe.'}</p>
+<div class="ocs">${list.map(sc=>`<button class="oc tile" style="align-items:flex-start;text-align:left;min-height:0" data-a="p" data-p="scen" data-id="${esc(sc.id)}">${ic(sc.icon||'planet','lg')}<b>${esc(sc.name)}</b><span>${esc(sc.kurz)}</span><span class="row" style="gap:6px">${p.role&&(sc.rollen||[]).includes(p.role)?`<span class="tag fd">${ic('sparkles')}Für dich</span>`:''}${roleIcons(sc)}</span></button>`).join('')}</div>
 <div class="navrow"><button data-a="p" data-p="${p.mode==='solo'&&(S.roles||[]).length?'backrole':'new'}">${ic('arrow-left')}Zurück</button></div>`}
 else if(p.phase==='step'){const n=node(p.cur),out=outT(n.id);
 h=`${!p.hist.length&&S.introKurz?`<div class="note2" style="display:flex;gap:10px;align-items:center">${ic(S.icon||'planet')}<span>${gl(S.introKurz)}</span></div>`:''}<span class="kick">${ic(n.type==='entscheidung'?'scale':n.type==='regel'?'adjustments':'planet')} Schritt ${p.hist.length+1}</span><h2 tabindex="-1">${esc(n.title)}</h2>${n.text?`<p class="lead">${gl(n.text)}</p>`:''}`;
@@ -812,25 +856,28 @@ h+=out.map(t=>`<div class="rc${t===hit?' on':''}">${ic(t===hit?'check':'x')}<div
 h+=(hit?`<button class="pri big" data-a="p" data-p="choose" data-id="${hit.id}">${ic('arrow-right')}Folgen ansehen</button>`:'<p>Für diese Lage sieht das Szenario noch nichts vor.</p>')+`<div style="margin-top:14px">${quote((n.contribIds||[])[0])}</div>`}
 else if(out.length)h+=`<button class="pri big" data-a="p" data-p="choose" data-id="${out[0].id}">${ic('arrow-right')}Weiter</button>`;
 else h+='<p>Hier endet das Szenario noch ohne Ergebnis.</p>';
-h+=`<div class="card2" style="margin-top:20px"><h3 class="sm">${ic('chart-dots')}So steht es gerade</h3>${mini(p.vals,p.vals)}</div><div class="navrow">${back}</div>`}
+h+=`<div class="card2" style="margin-top:20px"><h3 class="sm">${ic('chart-dots')}So steht es gerade</h3><p class="hint">Alle Werte gehen von 0 bis 100. Grün markiert heißt besser, rot heißt schlechter.</p>${mini(p.vals,p.vals)}</div><div class="navrow">${back}</div>`}
 else if(p.phase==='folge'){const x=p.hist[p.hist.length-1],t=trn(x.t),n=node(t.to),rule=node(t.from)?.type==='regel';
-h=`<span class="kick">${ic(rule?'adjustments':'check')} ${rule?'Die Lage hat entschieden':p.mode==='gruppe'?'Eure Wahl':'Deine Wahl'}: ${esc(t.label)}</span><h2 tabindex="-1">Das passiert</h2><p class="lead">${gl(t.kurz||t.folge||n.text)}</p>
-<div class="tags">${Number(t.jahre)?`<span class="tag">${ic('hourglass')}${esc(t.jahre)} ${Number(t.jahre)===1?'Jahr':'Jahre'} vergehen · jetzt ${pYear()}</span>`:''}${wkBadge(t.wk)}</div>`;
+h=`<span class="kick">${ic(rule?'adjustments':'check')} ${rule?'Die Lage hat entschieden':p.mode==='gruppe'?'Eure Wahl':'Deine Wahl'}: ${esc(t.label)}</span><h2 tabindex="-1">Das passiert</h2><p class="lead">${gl(t.folge||t.kurz||n.text)}</p>
+<div class="tags">${Number(t.jahre)?`<span class="tag">${ic('hourglass')}${jt(t.jahre)} ${Number(t.jahre)===1?'vergeht':'vergehen'} · jetzt ${pYear()}</span>`:''}${rule?wkBadge(t.wk):''}</div>`;
 if(x.votes){const os=outT(t.from),tot=os.reduce((s,o)=>s+(x.votes[o.id]||0),0)||1;h+=`<div class="card2"><h3 class="sm">${ic('users-group')}So hat die Gruppe abgestimmt</h3>${os.map(o=>`<div class="vb${o.id===t.id?' win':''}"><span>${esc(o.label)}</span><div class="tr"><i class="new" style="width:${(x.votes[o.id]||0)/tot*100}%"></i></div><b>${x.votes[o.id]||0}</b></div>`).join('')}</div>`}
-h+=`<div class="card2"><h3 class="sm">${ic('sparkles')}So verändern sich die Werte</h3>${mini(x.prev,x.vals)}</div>${impact(x.vals,0)}
+h+=`<div class="card2"><h3 class="sm">${ic('sparkles')}So verändern sich die Werte</h3>${mini(x.prev,x.vals)}</div>${fuerDichBox(t)}${crowdCard(t)}
 <div class="navrow"><button class="pri big" data-a="p" data-p="next">${ic(n.type==='ende'?'flag':'arrow-right')}${n.type==='ende'?'Zum Ergebnis':'Weiter'}</button><button data-a="p" data-p="info" data-id="${t.id}">${ic('info-circle')}Infobox</button>${back}</div>`}
 else{const n=node(p.cur),y=pYear(),r=proj(p.vals[riskId()],p.preview),sv=S.services||[];
 if(!p.run){S.runs.push({end:n.title,path:p.hist.map(x=>trn(x.t)?.label||''),vals:Object.fromEntries(Object.entries(p.vals).map(([k,v])=>[k,Math.round(v)])),start:p.start});p.run=true;save()}
 const steps=p.hist.map(x=>trn(x.t)).filter(t=>t&&showsFolge(t));
+const ich=p.mode==='gruppe';
+const rate=`<div class="card2"><h3 class="sm">${ic('heart-handshake')}Wie ${ich?'findet ihr':'findest du'} dieses Ergebnis?</h3>${p.rated?`<p style="margin:0">${ic('check')} Danke! „${esc(p.rated)}“ wurde gespeichert.</p>`:`<div class="rate">${[['thumb-up','Gefällt mir'],['mood-empty','Bin unsicher'],['thumb-down','Gefällt mir nicht']].map(([i,l])=>`<button data-a="p" data-p="rate" data-r="${l}">${ic(i,'lg')}<span>${l}</span></button>`).join('')}</div>`}</div>`;
 h=`<div class="endban">${ic('flag','lg')}<div><span class="kick">Ergebnis im Jahr ${y}</span><h2 tabindex="-1">${esc(n.title)}</h2><p class="lead">${gl(n.text)}</p></div></div>
-<div class="card2"><h3 class="sm">${ic('hourglass')}Blick in die Zukunft</h3><p class="hint">Was kann mit hoher Wahrscheinlichkeit passieren, wenn es so weitergeht? Tippe auf ein Jahr.</p>
+${rate}
+<div class="card2"><h3 class="sm">${ic('hourglass')}Blick in die Zukunft</h3><p class="hint">Was kann passieren, wenn viele so handeln wie ${ich?'ihr':'du'}? Tippe auf ein Jahr und schau auf den Globus.</p>
 <div class="seg" role="group" aria-label="Zeitsprung">${[0,5,10,20].map(k=>`<button data-a="p" data-p="prev" data-n="${k}" class="${p.preview===k?'on':''}" aria-pressed="${p.preview===k}">${k?'+'+k+' Jahre':'Jetzt'}<small>${y+k}</small></button>`).join('')}</div>
+<div class="fut big2 ${pSlope()<0?'good':pSlope()>0.3?'bad':''}">${ic(pSlope()<0?'recycle':'alert-triangle')}<span>${pSlope()<0?'Der Orbit wird mit der Zeit sauberer.':pSlope()>0.3?(ich?'Der Schrott wächst schneller, weil viele so entscheiden wie ihr.':'Der Schrott wächst schneller, wenn viele so entscheiden wie du.'):pSlope()>0?'Der Schrott wächst langsam weiter.':'Der Orbit bleibt ungefähr gleich.'}</span></div>
 <div class="svcs">${sv.map(s=>{const k=svcState(s,r);return`<div class="svc s${k}">${ic(k?s.icon:'check')}<div><b>${esc(s.name)}</b><em>${SST[k]}</em><span>${k?esc(s.text):'funktioniert weiter'}</span></div></div>`}).join('')}</div></div>
 ${impact(p.vals,p.preview)}
-<div class="card2"><h3 class="sm">${ic('map')}${p.mode==='gruppe'?'Euer':'Dein'} Weg</h3><ol class="path">${steps.map((t,i)=>`<li><span>${i+1}. ${esc(node(t.from)?.title)}</span><b>${esc(t.label)}</b><div class="effs">${chips(t.effects)}</div></li>`).join('')}</ol></div>
-<div class="card2"><h3 class="sm">${ic('flag')}Alle möglichen Ausgänge</h3><div class="ends">${S.nodes.filter(e=>e.type==='ende').map(e=>`<div class="end${e.id===n.id?' on':''}">${ic(e.id===n.id?'check':'flag')}<div>${e.id===n.id?'<small class="hint" style="display:block;margin:0">Euer Ergebnis</small>'.replace('Euer',p.mode==='gruppe'?'Euer':'Dein'):''}<b>${esc(e.title)}</b></div></div>`).join('')}</div>
+<div class="card2"><h3 class="sm">${ic('map')}${ich?'Euer':'Dein'} Weg</h3><ol class="path">${steps.map((t,i)=>`<li><span>${i+1}. ${esc(node(t.from)?.title)}</span><b>${esc(t.label)}</b>${t.fuerDich?`<p class="hint" style="margin:0 0 8px">${esc(t.fuerDich)}</p>`:''}<div class="effs">${chips(t.effects)}</div></li>`).join('')}</ol></div>
+<div class="card2"><h3 class="sm">${ic('flag')}Alle möglichen Ausgänge</h3><p class="hint">Probier einen anderen Weg. Der Tipp zeigt, wie du dorthin kommst.</p><div class="ends">${S.nodes.filter(e=>e.type==='ende').map(e=>{const me=e.id===n.id,tip=me?'':tipFor(e.id);return`<div class="end${me?' on':''}">${ic(me?'check':'flag')}<div>${me?`<small class="hint" style="display:block;margin:0">${ich?'Euer':'Dein'} Ergebnis</small>`:''}<b>${esc(e.title)}</b>${tip?`<small class="tip">Tipp: ${esc(tip)}</small>`:''}</div></div>`}).join('')}</div>
 <div class="row"><button class="pri" data-a="p" data-p="restart">${ic('refresh')}Anderen Weg ausprobieren</button><button data-a="p" data-p="other">${ic('map')}Anderes Szenario</button></div></div>
-<div class="card2"><h3 class="sm">${ic('heart-handshake')}Wie ${p.mode==='gruppe'?'findet ihr':'findest du'} dieses Ergebnis?</h3>${p.rated?`<p style="margin:0">${ic('check')} Danke! Die Einschätzung „${esc(p.rated)}“ wurde gespeichert.</p>`:`<div class="rate">${[['thumb-up','Gefällt mir'],['mood-empty','Bin unsicher'],['thumb-down','Gefällt mir nicht']].map(([i,l])=>`<button data-a="p" data-p="rate" data-r="${l}">${ic(i,'lg')}<span>${l}</span></button>`).join('')}</div>`}</div>
 <div class="navrow">${back}</div>`}
 el.innerHTML=h;topbar();a11yPanel();worldRender();head()}
 function choose(id){const p=ui.play,t=trn(id);if(!t)return;const v={...p.vals};for(const m of S.metrics)v[m.id]=clamp(v[m.id]+(Number(t.effects?.[m.id])||0),0,100);
@@ -923,7 +970,7 @@ $('#scen-pick').innerHTML=p?'':`<select id="sp-sel" aria-label="Szenario wählen
 document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',p?b.dataset.v==='spielen':b.dataset.v==='editor'))}
 document.addEventListener('change',e=>{if(e.target.id!=='sp-sel')return;activate(e.target.value);save();ui.sel=null;ui.sim=null;ui.simStart=null;ui.play=null;ui.delSc=false;route()});
 const VIEWS=['spielen','editor','beitraege','grundlagen','simulation','pruefung','daten'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'spielen';ui.view=v;
+function route(){let hh=location.hash.slice(1);if(hh==='mitspielen')ui.lock=true;if(ui.lock)hh='spielen';$('header').classList.toggle('lock',!!ui.lock);const v=VIEWS.includes(hh)?hh:'spielen';ui.view=v;
 VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
 if(v!=='editor')ui.hlB=ui.view==='editor'?ui.hlB:null;
 head();if(v==='spielen')play();else if(v==='editor'){drawGraph();panel()}else if(v==='beitraege')beitraege();else if(v==='grundlagen')grundlagen();else if(v==='simulation')simulation();else if(v==='pruefung')pruefung();else daten()}
