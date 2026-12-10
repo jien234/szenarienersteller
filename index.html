@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szenarienersteller</title>
+<meta name="claude:search" content="Eine freundliche Mitmach-Simulation für Bewohner:innen zum Thema Weltraumschrott: allein oder in der Gruppe Entscheidungen treffen, mit Jahresleiste, drehbarem 3D-Globus und Weltkarte, die zeigen, wie sich Erde und Orbit verändern. Optionskarten zeigen Folgen als Pfeile und Waage, Infoboxen erklären Begriffe und Herkunft der Ideen. Dazu eine Werkstatt zum Bauen der Szenarien. Ähnlich einem interaktiven Planspiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich, präzise, wie ein Missionsplan. IDEA: eine Missions-Ablaufkarte, auf der jeder Pfad einen Herkunftsvermerk trägt.
+   PICTURE: der Szenario-Graph selbst, groß und anfassbar. COLOUR: tiefes Orbit-Indigo als Kopfband, weißes Papier, Korallrot als Markierung.
+   TYPE: Space Grotesk für Titel, Inter für alles andere. LAYOUT: Kopfband mit Reitern, darunter Arbeitsfläche links und Eigenschaften rechts. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4f9,#0e1017);--paper:light-dark(#fff,#171a24);--ink:light-dark(#141722,#e8eaf2);--mute:light-dark(#5a5f70,#9ba1b4);
+--line:light-dark(rgba(20,23,34,.13),rgba(232,234,242,.13));--orbit:light-dark(#2a31b0,#262c8f);--orbit-ink:#fff;--acc:light-dark(#e8461f,#ff7a5c);
+--soft:light-dark(#eef0fa,#1f2331);--good:light-dark(#157a46,#6fdca1);--good-bg:light-dark(#dcf3e6,#173a29);
+--t-sit:light-dark(#eceef4,#262a38);--t-sit-i:light-dark(#2d3140,#d9dcea);--t-ent:light-dark(#fff0c2,#3b3214);--t-ent-i:light-dark(#6a4c00,#ffd66b);
+--t-reg:light-dark(#e2e4ff,#262b5c);--t-reg-i:light-dark(#2a31b0,#b9bdff);--t-end:light-dark(#d7f2e4,#163829);--t-end-i:light-dark(#11603b,#8fe3b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{cursor:pointer;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
+button:hover{border-color:var(--mute)}button.pri{background:var(--orbit);color:var(--orbit-ink);border-color:transparent}
+button.danger{color:var(--acc)}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1" /><path d="M12 7v10" /></symbol><symbol id="i-alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4" /><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z" /><path d="M12 16h.01" /></symbol><symbol id="i-satellite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.707 6.293l2.586 -2.586a1 1 0 0 1 1.414 0l5.586 5.586a1 1 0 0 1 0 1.414l-2.586 2.586a1 1 0 0 1 -1.414 0l-5.586 -5.586a1 1 0 0 1 0 -1.414z" /><path d="M6 10l-3 3l3 3l3 -3" /><path d="M10 6l3 -3l3 3l-3 3" /><path d="M12 12l1.5 1.5" /><path d="M14.5 17a2.5 2.5 0 0 0 2.5 -2.5" /><path d="M15 21a6 6 0 0 0 6 -6" /></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></symbol><symbol id="i-users-group" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" /><path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M17 10h2a2 2 0 0 1 2 2v1" /><path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M3 13v-1a2 2 0 0 1 2 -2h2" /></symbol><symbol id="i-info-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 9h.01" /><path d="M11 12h1v4h1" /></symbol><symbol id="i-world" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></symbol><symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13" /><path d="M9 4v13" /><path d="M15 7v13" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M11 15h1" /><path d="M12 15v3" /></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 7v5l3 3" /></symbol><symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20l10 0" /><path d="M6 6l6 -1l6 1" /><path d="M12 3l0 17" /><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" /><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" /></symbol><symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5" /><path d="M19 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5" /></symbol><symbol id="i-player-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13 -8z" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></symbol><symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></symbol><symbol id="i-cloud-storm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1" /><path d="M13 14l-2 4l3 0l-2 4" /></symbol><symbol id="i-gps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 17l-1 -4l-4 -1l9 -4z" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18l.01 0" /><path d="M9.172 15.172a4 4 0 0 1 5.656 0" /><path d="M6.343 12.343a7.963 7.963 0 0 1 3.864 -2.14m4.163 .155a7.965 7.965 0 0 1 3.287 2" /><path d="M3.515 9.515a12 12 0 0 1 3.544 -2.455m3.101 -.92a12 12 0 0 1 10.325 3.374" /><path d="M3 3l18 18" /></symbol><symbol id="i-bell-ringing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /><path d="M21 6.727a11.05 11.05 0 0 0 -2.794 -3.727" /><path d="M3 6.727a11.05 11.05 0 0 1 2.792 -3.727" /></symbol><symbol id="i-tractor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M7 15l0 .01" /><path d="M19 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M10.5 17l6.5 0" /><path d="M20 15.2v-4.2a1 1 0 0 0 -1 -1h-6l-2 -5h-6v6.5" /><path d="M18 5h-1a1 1 0 0 0 -1 1v4" /></symbol><symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" /></symbol><symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></symbol><symbol id="i-ambulance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" /><path d="M6 10h4m-2 -2v4" /></symbol><symbol id="i-building-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l18 0" /><path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" /><path d="M5 21l0 -10.15" /><path d="M19 21l0 -10.15" /><path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></symbol><symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a5 5 0 0 1 0 8" /><path d="M17.7 5a9 9 0 0 1 0 14" /><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /></symbol><symbol id="i-text-size" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v-2h13v2" /><path d="M10 5v14" /><path d="M12 19h-4" /><path d="M15 13v-1h6v1" /><path d="M18 12v7" /><path d="M17 19h2" /></symbol><symbol id="i-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 17a5 5 0 0 0 0 -10v10" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z" /></symbol><symbol id="i-thumb-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3" /></symbol><symbol id="i-thumb-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3" /></symbol><symbol id="i-mood-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 10l.01 0" /><path d="M15 10l.01 0" /><path d="M9 15l6 0" /></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14" /><path d="M5 12l14 0" /></symbol><symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0" /></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9z" /><path d="M5 21v-7" /></symbol><symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" /><path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" /><path d="M15 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol><symbol id="i-recycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17l-2 2l2 2" /><path d="M10 19h9a2 2 0 0 0 1.75 -2.75l-.55 -1" /><path d="M8.536 11l-.732 -2.732l-2.732 .732" /><path d="M7.804 8.268l-4.5 7.794a2 2 0 0 0 1.506 2.89l1.141 .024" /><path d="M15.464 11l2.732 .732l.732 -2.732" /><path d="M18.196 11.732l-4.5 -7.794a2 2 0 0 0 -3.256 -.14l-.591 .976" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7h11" /><path d="M6.5 17h11" /><path d="M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z" /><path d="M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6" /></symbol><symbol id="i-adjustments" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M6 4v4" /><path d="M6 12v8" /><path d="M10 16a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M12 4v10" /><path d="M12 18v2" /><path d="M16 7a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M18 4v1" /><path d="M18 9v11" /></symbol><symbol id="i-accessible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M10 16.5l2 -3l2 3m-2 -3v-2l3 -1m-6 0l3 1" /><circle cx="12" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-heart-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /><path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" /><path d="M12.5 15.5l2 2" /><path d="M15 13l2 2" /></symbol><symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" /><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" /><path d="M9.7 17l4.6 0" /></symbol><symbol id="i-planet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.816 13.58c2.292 2.138 3.546 4 3.092 4.9c-.745 1.46 -5.783 -.259 -11.255 -3.838c-5.47 -3.579 -9.304 -7.664 -8.56 -9.123c.464 -.91 2.926 -.444 5.803 .805" /><path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l16 0" /><path d="M10 11l0 6" /><path d="M14 11l0 6" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></symbol><symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" /><path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87" /><path d="M3 3l18 18" /></symbol><symbol id="i-chart-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="M9 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M19 7m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M14 15m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M10.16 10.62l2.34 2.88" /><path d="M15.088 13.328l2.837 -4.586" /></symbol></svg>
+<style>
+header{background:var(--orbit);color:var(--orbit-ink);padding:22px max(4vw,16px) 0}
+header .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+header h1{font-size:clamp(26px,3.4vw,40px)}header p{margin:4px 0 0;opacity:.85;font-size:14px}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+header.play{padding-bottom:22px}header.play nav,header.play #scen-pick{display:none}
+#scen-pick{display:flex;gap:6px;align-items:center}#scen-pick select{width:auto;max-width:280px;border:0;font-weight:600;background:#fff;color:#1b2080}#scen-pick button{background:#ffffff22;color:#fff;border:0;min-height:40px}
+.mode{display:flex;gap:4px;background:rgba(255,255,255,.14);border-radius:10px;padding:4px}
+.mode button{background:transparent;border:0;color:var(--orbit-ink);min-height:36px;padding:6px 14px}.mode button.on{background:#fff;color:#1d2290;font-weight:600}
+nav button{background:transparent;border:0;border-radius:8px 8px 0 0;color:var(--orbit-ink);opacity:.78;flex:none;padding:10px 16px}
+nav button.on{background:var(--bg);color:var(--ink);opacity:1;font-weight:600}
+</style>
+<header>
+<div class="top"><div><h1 id="h-title">Szenarienersteller</h1><p id="h-sub"></p></div>
+<div class="row" style="gap:10px"><div id="scen-pick"></div><div class="mode"><button data-v="spielen">Mitspielen</button><button data-v="editor">Werkstatt</button></div></div></div>
+<nav id="tabs">
+<button data-v="editor">Editor</button><button data-v="beitraege">Beiträge</button><button data-v="grundlagen">Subjekte und Kennzahlen</button>
+<button data-v="simulation">Simulation</button><button data-v="pruefung">Nachvollziehbarkeit</button><button data-v="daten">Daten</button>
+</nav>
+</header>
+
+<style>
+main{padding:18px max(4vw,16px) 40px;max-width:1440px;margin:0 auto}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.lbl{font-size:13px;color:var(--mute);margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.field{margin:0 0 12px}.field>span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.note{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);margin:2px 4px 2px 0}
+.chip.warn{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media(max-width:960px){.ed{grid-template-columns:minmax(0,1fr)}}
+.canvas{background:var(--paper);border:1px solid var(--line);border-radius:12px;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+#g{display:block;touch-action:none;user-select:none}
+.nd{cursor:grab}.nd rect.b{stroke:var(--line);stroke-width:1}.nd.sel rect.b{stroke:var(--acc);stroke-width:2.5}.nd.hl rect.b{stroke:var(--orbit);stroke-width:2.5}
+.nd .ty{font-size:11px;font-weight:600;letter-spacing:.02em}.nd .ti{font-size:13px;font-weight:500}
+.n-situation{fill:var(--t-sit)}.n-entscheidung{fill:var(--t-ent)}.n-regel{fill:var(--t-reg)}.n-ende{fill:var(--t-end)}
+.i-situation{fill:var(--t-sit-i)}.i-entscheidung{fill:var(--t-ent-i)}.i-regel{fill:var(--t-reg-i)}.i-ende{fill:var(--t-end-i)}
+.tl{cursor:pointer}.tl rect{fill:var(--paper);stroke:var(--line)}.tl.sel rect{stroke:var(--acc);stroke-width:2}.tl.hl rect{stroke:var(--orbit);stroke-width:2}
+.tl text{font-size:11.5px;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.list-t{display:block;width:100%;text-align:left;margin:0 0 6px;font-size:14px}
+</style>
+<main>
+<section id="v-spielen" hidden>
+<style>
+#v-spielen{--r:18px;--line2:light-dark(#c9cde0,#3a3f55)}
+html.p-big #v-spielen{zoom:1.15}
+html.p-contrast{--mute:var(--ink);--line:light-dark(#4a4f63,#b9bdd0);--soft:light-dark(#e2e5f3,#2a2f42)}
+html.p-less #v-spielen .lead,html.p-less #v-spielen .qt,html.p-less #v-spielen .hint{display:none}
+html.p-still *{transition:none!important;animation:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:20px;height:20px;flex:none;vertical-align:-4px}.ic.lg{width:34px;height:34px}
+#v-spielen button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px}
+.pv{max-width:1240px;margin:0 auto}
+#ptop{position:relative;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 0;margin:-8px 0 16px;border-bottom:1px solid var(--line)}
+.ybar{flex:1 1 420px;display:flex;align-items:center;gap:10px}
+.ylab{display:flex;gap:6px;align-items:center;font-weight:600;font-size:14px;color:var(--mute)}
+.yw{flex:1;padding:30px 18px 0}
+.ytrack{position:relative;height:10px;background:var(--line2);border-radius:5px}
+.yfill{position:absolute;left:0;top:0;bottom:0;background:var(--orbit);border-radius:5px;transition:width .7s}
+.yprev{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 10px);transition:width .7s}
+.yd{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--paper);border:3px solid var(--orbit)}
+.ynow{position:absolute;top:-32px;transform:translateX(-50%);background:var(--orbit);color:#fff;font:700 15px "Space Grotesk",sans-serif;padding:3px 11px;border-radius:99px;transition:left .7s;white-space:nowrap}
+.yticks{position:relative;height:20px;font-size:12px;color:var(--mute)}.yticks span{position:absolute;transform:translateX(-50%);top:5px}
+.ptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#v-spielen .ptools button{border-radius:99px;min-height:40px;padding:6px 14px}
+.chip2{display:inline-flex;gap:6px;align-items:center;background:var(--soft);border-radius:99px;padding:8px 14px;font-size:14px}
+.a11y{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tog{display:inline-flex;gap:8px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;font-size:15px}
+.tog input{width:20px;height:20px;margin:0;accent-color:var(--orbit)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;align-items:start}
+@media(max-width:980px){.pgrid{grid-template-columns:minmax(0,1fr)}.world{order:-1}}
+.world{position:sticky;top:110px;background:#0b1038;color:#e8ecff;border-radius:22px;padding:14px;overflow:hidden;
+background-image:radial-gradient(1px 1px at 12% 18%,#ffffff99 50%,transparent),radial-gradient(1px 1px at 72% 84%,#ffffff88 50%,transparent),radial-gradient(1.5px 1.5px at 86% 14%,#ffffffaa 50%,transparent),radial-gradient(1px 1px at 38% 64%,#ffffff77 50%,transparent),radial-gradient(1px 1px at 58% 8%,#ffffff88 50%,transparent),radial-gradient(1.5px 1.5px at 6% 76%,#ffffff99 50%,transparent)}
+@media(max-width:980px){.world{position:relative;top:0}}
+.wtabs{display:flex;gap:4px;background:#ffffff1a;border-radius:12px;padding:4px;width:max-content}
+#v-spielen .wtabs button{background:transparent;border:0;color:#e8ecff;min-height:36px;padding:6px 14px}
+#v-spielen .wtabs button.on{background:#fff;color:#1b2080;font-weight:600}
+#wglobe{height:330px;cursor:grab;touch-action:none}@media(max-width:600px){#wglobe{height:250px}}
+#wmap{position:relative;margin:12px 0 4px}#mapc{display:block;border-radius:12px}
+.mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ff6a3d;color:#fff;box-shadow:0 0 0 3px #ff6a3d55}
+.mk .ic{width:16px;height:16px}.mk.s1{background:#f0a13a;box-shadow:0 0 0 3px #f0a13a55}
+.mk.glob{position:static;transform:none;width:auto;height:auto;border-radius:99px;display:inline-flex;gap:6px;padding:4px 10px;font-size:13px;margin:6px 6px 0 0}
+.wleg{display:flex;gap:14px;font-size:13px;color:#c5cbef;margin:2px 0 10px}.wleg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.deb{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:6px}.deb b{font:700 16px "Space Grotesk",sans-serif}
+.wtr{height:10px;border-radius:5px;background:#ffffff22;overflow:hidden;margin-bottom:12px}.wtr i{display:block;height:100%;background:linear-gradient(90deg,#8fd6a4,#f0a13a,#ff6a3d);background-size:400px 100%;transition:width .7s}
+.wsv{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(min-width:701px){#ptop{position:sticky}}@media(max-width:440px){.wsv{grid-template-columns:1fr}}
+.ws{display:flex;gap:8px;align-items:center;background:#ffffff12;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.25}
+.ws em{display:block;font-style:normal;font-size:12px;color:#9fe0b4}.ws.s1 em{color:#ffc36b}.ws.s2 em,.ws.s3 em{color:#ff9b7d}
+.ws .ic{color:#9fe0b4}.ws.s1 .ic{color:#ffc36b}.ws.s2 .ic,.ws.s3 .ic{color:#ff8a66}
+.wnote{font-size:12px;color:#aab1dc;margin:10px 0 0}
+.kick{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:light-dark(#2a31b0,#aeb4ff)}
+#play h2{font-size:clamp(28px,3.4vw,42px);margin:6px 0 10px;outline:none}
+.lead{font-size:18px;margin:0 0 18px;max-width:62ch}
+.term{display:inline!important;background:none;border:0!important;border-bottom:2px dotted var(--orbit)!important;border-radius:0!important;padding:0;min-height:0;font:inherit;color:inherit;cursor:help}
+.q{font-size:19px;font-weight:600;margin:4px 0 12px}
+.tiles,.tiles2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}.tiles2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+#v-spielen .tile{flex-direction:column;gap:8px;padding:22px 16px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--paper);min-height:150px;font-size:15px;transition:transform .15s,border-color .15s}
+#v-spielen .tile:hover{transform:translateY(-3px);border-color:var(--orbit)}.tile b{font:700 19px "Space Grotesk",sans-serif}.tile span{color:var(--mute);font-size:14px}.tile .ic{color:var(--orbit)}
+.ocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:0 0 14px}
+.oc{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px}
+.oc.no{border-style:dashed;opacity:.7}
+.oh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.oh h3{font-size:21px;margin:0}
+.ok{margin:0;color:var(--mute);font-size:15px}
+.effs{display:flex;flex-wrap:wrap;gap:6px}
+.ef{white-space:nowrap;display:inline-flex;gap:5px;align-items:center;font-size:14px;font-weight:500;padding:5px 11px;border-radius:99px;background:var(--soft)}
+.ef .ic{width:16px;height:16px}.ef.good{background:var(--good-bg);color:var(--good)}.ef.bad{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+.wk{display:inline-flex;gap:3px;align-items:center;font-size:12px;color:var(--mute);white-space:nowrap}.wk i{width:7px;height:7px;border-radius:50%;background:var(--line2)}.wk i.on{background:var(--orbit)}.wk span{margin-left:4px}
+.waage{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:4px;font-size:13px;font-weight:600}
+.waage svg{width:180px;height:62px}.wl.good{color:var(--good);text-align:right}.wl.bad{color:var(--acc)}
+.qt{display:flex;gap:10px;margin:0;background:var(--soft);border-radius:14px;padding:10px 12px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.qt blockquote{margin:0;font-size:14px;font-style:italic}.qt figcaption{font-size:12px;color:var(--mute);margin-top:2px}
+.oact{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.vote{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.vote b{font:700 24px "Space Grotesk",sans-serif;color:var(--ink);min-width:28px;text-align:center}
+#v-spielen .vote button{width:44px;height:44px;padding:0;border-radius:50%}
+.big{font-size:18px!important;padding:14px 26px!important;min-height:54px}
+.card2{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;margin:0 0 14px}
+.sm{font-size:18px;margin:0 0 12px;display:flex;gap:8px;align-items:center}
+.hint{font-size:14px;color:var(--mute);margin:-6px 0 12px}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.mini{display:flex;gap:10px;align-items:flex-start}.mini>.ic{width:26px;height:26px;color:var(--orbit);margin-top:2px}.mi{flex:1}
+.mh{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}.mh b{font:700 17px "Space Grotesk",sans-serif}
+.tr{position:relative;height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .7s}.tr .old{background:var(--line2)}.tr .new{background:var(--orbit)}
+.dl{display:inline-flex;gap:4px;align-items:center;font-size:13px;font-weight:600;margin-top:5px}.dl .ic{width:15px;height:15px}.dl.good{color:var(--good)}.dl.bad{color:var(--acc)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;align-items:center}.tag{display:inline-flex;gap:6px;align-items:center;background:var(--soft);border-radius:99px;padding:6px 12px;font-size:14px}
+.me{display:flex;gap:14px;align-items:flex-start;background:var(--good-bg);border-radius:var(--r);padding:16px 18px;margin:0 0 14px}.me .ic.lg{color:var(--good)}
+.me.s2,.me.s3{background:color-mix(in srgb,var(--acc) 12%,transparent)}.me.s2 .ic.lg,.me.s3 .ic.lg{color:var(--acc)}.me.s1{background:light-dark(#fff1d6,#3a2f14)}.me.s1 .ic.lg{color:light-dark(#9a5b00,#ffc36b)}
+.me p{margin:4px 0 0;font-size:17px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+#v-spielen .role{flex-direction:column;gap:4px;padding:12px 8px;border-radius:14px;font-size:13px;border:1.5px solid var(--line);background:var(--good-bg);color:var(--good)}
+#v-spielen .role b{font-size:14px;color:var(--ink)}#v-spielen .role.s1{background:light-dark(#fff1d6,#3a2f14);color:light-dark(#9a5b00,#ffc36b)}#v-spielen .role.s2,#v-spielen .role.s3{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+.gauge{margin:6px 0 18px}.gt{position:relative;height:18px;border-radius:9px;background:var(--soft);margin:36px 0 8px}
+.gt>i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--orbit);transition:width .7s}.gt>i.hot{background:var(--acc)}
+.gl{position:absolute;top:-10px;bottom:-10px;width:3px;background:var(--ink);margin-left:-1px}.gl em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
+.gv{position:absolute;top:24px;transform:translateX(-50%);font-weight:700}.gn{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-top:22px}
+.rc{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);margin:0 0 8px;background:var(--paper)}.rc.on{border-color:var(--orbit);background:var(--soft)}.rc small{display:block;color:var(--mute)}
+.vb{display:grid;grid-template-columns:minmax(0,1fr) 2fr auto;gap:10px;align-items:center;font-size:14px;margin:0 0 8px}.vb .tr .new{background:var(--line2)}.vb.win .tr .new{background:var(--orbit)}
+.endban{display:flex;gap:16px;align-items:flex-start;background:var(--orbit);color:#fff;border-radius:22px;padding:22px;margin:0 0 14px}
+.endban .kick,.endban h2{color:#fff!important}.endban .lead{margin:0;color:#e6e8ff}.endban .ic.lg{color:#ffd66b;width:44px;height:44px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+#v-spielen .seg button{flex-direction:column;gap:0;min-width:96px;border-radius:14px}.seg small{font-size:12px;color:var(--mute)}
+#v-spielen .seg button.on{background:var(--orbit);color:#fff;border-color:transparent}#v-spielen .seg button.on small{color:#dfe2ff}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.svc{display:flex;gap:10px;align-items:center;border-radius:14px;padding:10px 12px;background:var(--good-bg);font-size:14px;line-height:1.3}.svc .ic{width:26px;height:26px;color:var(--good)}
+.svc div{flex:1}.svc span{display:block;color:var(--mute);font-size:13px}.svc em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--good)}
+.svc.s1{background:light-dark(#fff1d6,#3a2f14)}.svc.s1 .ic,.svc.s1 em{color:light-dark(#9a5b00,#ffc36b)}
+.svc.s2,.svc.s3{background:color-mix(in srgb,var(--acc) 12%,transparent)}.svc.s2 .ic,.svc.s3 .ic,.svc.s2 em,.svc.s3 em{color:var(--acc)}
+.path{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:s}
+.path li{flex:1 1 200px;background:var(--soft);border-radius:14px;padding:12px;font-size:14px;position:relative}.path li span{display:block;color:var(--mute);font-size:13px}.path li>b{display:block;margin:2px 0 8px;font-size:15px}
+.ends{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 14px}
+.end{border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:15px;display:flex;gap:8px;align-items:center}.end.on{border:2px solid var(--orbit);background:var(--soft)}.end .ic{color:var(--orbit)}
+.rate{display:flex;gap:10px;flex-wrap:wrap}
+#v-spielen .rate button{flex-direction:column;min-width:120px;padding:14px;border-radius:16px}
+.note2{background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.navrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+dialog{border:0;border-radius:22px;padding:24px;max-width:620px;width:calc(100% - 28px);background:var(--paper);color:var(--ink);max-height:86vh;overflow:auto}
+dialog::backdrop{background:rgba(10,14,40,.55)}dialog h2{font-size:28px;margin:6px 0 14px}
+.ibox{border-radius:16px;background:var(--soft);padding:14px 16px;margin:0 0 10px}.ibox h3{font-size:16px;margin:0 0 8px;display:flex;gap:8px;align-items:center}.ibox p{margin:0 0 6px}
+.ibox.tip{background:light-dark(#fff4cf,#3a3214)}.ibox.tip .ic{color:light-dark(#8a6400,#ffd66b)}
+.say{margin:4px 0;font-size:15px}.say.good{color:var(--good)}.say.bad{color:var(--acc)}
+</style>
+<div class="pv">
+<div id="ptop"></div>
+<div class="a11y" id="a11y" hidden></div>
+<div class="pgrid">
+<div id="play"></div>
+<aside class="world" aria-label="So verändert sich die Welt">
+<div class="wtabs"><button data-a="p" data-p="w" data-w="globe" id="wt-globe" class="on">Globus</button><button data-a="p" data-p="w" data-w="map" id="wt-map">Weltkarte</button></div>
+<div id="wglobe" role="img" aria-label="Drehbarer 3D-Globus mit Satelliten und Weltraumschrott"></div>
+<div id="wmap" hidden><canvas id="mapc" role="img" aria-label="Weltkarte mit betroffenen Regionen"></canvas><div id="mapmk"></div></div>
+<div class="wleg"><span><i style="background:#9fe8ff"></i>Satelliten</span><span><i style="background:#ffa47a"></i>Weltraumschrott</span><span><i style="background:#ff6a3d"></i>betroffene Regionen</span></div>
+<div id="wstat"></div>
+<p class="wnote">Zeigt, was mit hoher Wahrscheinlichkeit passieren kann. Keine exakte Vorhersage.</p>
+</aside>
+</div>
+<div class="sr" aria-live="polite" id="live"></div>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-t"><div id="dlgc"></div></dialog>
+</section>
+<section id="v-editor">
+<div class="ed">
+<div>
+<div class="row" style="margin:0 0 10px">
+<button data-a="add" data-t="situation">+ Situation</button><button data-a="add" data-t="entscheidung">+ Entscheidung</button>
+<button data-a="add" data-t="regel">+ Regel</button><button data-a="add" data-t="ende">+ Ende</button>
+<button class="pri" data-a="conn">Übergang ziehen</button>
+</div>
+<div class="canvas scroll"><svg id="g" width="860" height="640" viewBox="0 0 860 640" role="img" aria-label="Szenario-Graph"></svg></div>
+<div class="legend"><span><i style="background:var(--t-sit)"></i>Situation</span><span><i style="background:var(--t-ent)"></i>Entscheidung (Person wählt)</span><span><i style="background:var(--t-reg)"></i>Regel (automatisch über Kennzahlen)</span><span><i style="background:var(--t-end)"></i>Ende</span><span><b style="color:var(--acc)">!</b> Herkunft fehlt</span></div>
+<p class="lbl" style="margin-top:8px">Knoten ziehen zum Verschieben, anklicken zum Bearbeiten. Beschriftete Pfeile sind Übergänge und lassen sich ebenfalls anklicken. Das Beispiel Weltraumschrott enthält erfundene Beispieldaten.</p>
+</div>
+<aside class="card" id="panel"></aside>
+</div>
+</section>
+
+<section id="v-beitraege" hidden>
+<div class="ed">
+<div id="b-list"></div>
+<form class="card" id="b-form"></form>
+</div>
+</section>
+
+<section id="v-grundlagen" hidden>
+<style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px;margin:0 0 8px;align-items:center}.gm{grid-template-columns:minmax(0,1fr) 80px 130px auto}</style>
+<div class="card" style="margin-bottom:16px" id="s-card"></div>
+<div class="two">
+<div class="card"><h2 style="font-size:20px;margin-bottom:4px">Subjekte</h2><p class="lbl">Handelnde Rollen aus dem Subjektinteraktionsdiagramm (SID)</p><div id="s-subj"></div><button data-a="addS">+ Subjekt</button></div>
+<div class="card"><h2 style="font-size:20px;margin-bottom:4px">Kennzahlen</h2><p class="lbl">Werte von 0 bis 100, die sich durch Übergänge verändern; Startwert hier festlegen</p><div id="s-met"></div><button data-a="addM">+ Kennzahl</button></div>
+</div>
+</section>
+
+<section id="v-simulation" hidden>
+<style>.sim{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}@media(max-width:960px){.sim{grid-template-columns:minmax(0,1fr)}}
+.stage h2{font-size:clamp(24px,2.6vw,32px);margin:4px 0 10px}.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:12px 14px;font-size:15px}
+.optx{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;margin:0 0 8px;color:var(--mute);font-size:14px}
+.bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--orbit);transition:width .4s}
+.kz{margin:0 0 12px}.kz .h{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.orig{border-left:3px solid var(--orbit);padding:2px 0 2px 12px;margin:0 0 10px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mute);font-size:13px}td.n{text-align:right;white-space:nowrap}</style>
+<div class="sim"><div id="sim-main"></div><aside id="sim-side"></aside></div>
+<div id="sim-runs" style="margin-top:16px"></div>
+</section>
+
+<section id="v-pruefung" hidden>
+<style>.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 16px}.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}.kpi b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Space Grotesk",sans-serif;margin-top:4px}</style>
+<div id="p-out"></div>
+</section>
+
+<section id="v-daten" hidden>
+<div class="card">
+<h2 style="font-size:20px;margin-bottom:6px">Szenario sichern und laden</h2>
+<p class="lbl">Das Szenario wird im Browser gespeichert. Zum Sichern den JSON-Text kopieren und als Datei ablegen; zum Laden Text einfügen oder eine .json-Datei wählen.</p>
+<textarea id="d-json" style="min-height:280px;font-family:ui-monospace,monospace;font-size:13px"></textarea>
+<div class="row" style="margin-top:10px">
+<button class="pri" data-a="copy">JSON kopieren</button><button data-a="import">Eingefügten Text laden</button>
+<label class="row" style="gap:6px"><span class="lbl" style="margin:0">Datei:</span><input type="file" id="d-file" accept=".json,application/json" style="width:auto"></label>
+<span id="d-msg" class="lbl" style="margin:0"></span>
+</div>
+<div class="row" style="margin-top:14px" id="d-reset"></div>
+</div>
+</section>
+</main>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script>
+{
+const KEY='szenarienersteller.v4',W=160,H=58,GW=860,GH=640;
+const TY={situation:'Situation',entscheidung:'Entscheidung',regel:'Regel',ende:'Ende'};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const short=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+
+function example(){return{
+name:'Weltraumschrott im Erdorbit',start:'n1',startJahr:2026,weltKennzahl:'risiko',
+introKurz:'Um die Erde kreist immer mehr Weltraumschrott. Du entscheidest, was passiert, und siehst sofort die Folgen.',
+intro:'Rund um die Erde kreisen immer mehr kaputte Satelliten und Trümmerteile. Sie gefährden Satelliten, die wir jeden Tag für Navigation, Wetterbericht und Internet brauchen. In dieser Simulation triffst du die Entscheidungen und siehst sofort, welche Folgen sie mit hoher Wahrscheinlichkeit haben. Alle Wahlmöglichkeiten stammen aus Beiträgen von Bürger:innen, Fachleuten und Betroffenen.',
+metrics:[{id:'kosten',name:'Kosten',start:20,good:'low',icon:'coin',desc:'Was es die Allgemeinheit kostet'},{id:'risiko',name:'Gefahr im Orbit',start:70,good:'low',icon:'satellite',desc:'Wie gefährdet Satelliten sind'},{id:'akzeptanz',name:'Zustimmung',start:50,good:'high',icon:'heart-handshake',desc:'Wie viele Menschen die Lösung mittragen'}],
+services:[
+{id:'wetter',name:'Wetterbericht',icon:'cloud-storm',ab:50,text:'Wettervorhersagen werden ungenauer',regions:[[10,50,16],[-95,40,20],[115,32,16]]},
+{id:'gps',name:'Navigation',icon:'gps',ab:62,text:'Navigation per Satellit fällt zeitweise aus',regions:[]},
+{id:'internet',name:'Internet per Satellit',icon:'wifi-off',ab:72,text:'Abgelegene Regionen verlieren ihr Internet',regions:[[20,2,24],[-60,-12,20],[-100,62,16],[100,62,20],[134,-25,14]]},
+{id:'warnung',name:'Katastrophenwarnung',icon:'bell-ringing',ab:82,text:'Warnungen vor Stürmen und Fluten kommen zu spät',regions:[[85,20,12],[-72,18,9],[122,12,9],[36,-18,8]]}],
+roles:[
+{id:'pendler',name:'Pendler:in',icon:'car',services:['gps','wetter'],texte:{gps:'Dein Navi zeigt öfter falsche Wege oder fällt ganz aus. Staus und Umwege werden häufiger.',wetter:'Glatteis und Unwetter kommen öfter überraschend.'},gut:'Navi und Wetter-App funktionieren wie gewohnt.'},
+{id:'landwirt',name:'Landwirt:in',icon:'tractor',services:['wetter','gps'],texte:{wetter:'Unwetter kommen überraschender. Aussaat und Ernte sind schwerer zu planen.',gps:'Traktoren mit Satelliten-Lenkung arbeiten ungenauer.'},gut:'Wetterdaten und Satelliten-Lenkung bleiben verlässlich.'},
+{id:'schueler',name:'Schüler:in',icon:'school',services:['internet','gps'],texte:{internet:'In abgelegenen Orten bricht das Internet weg, Online-Lernen wird schwierig.',gps:'Apps mit Standort, etwa für Bus und Bahn, funktionieren schlechter.'},gut:'Internet und Apps funktionieren wie gewohnt.'},
+{id:'rettung',name:'Rettungskraft',icon:'ambulance',services:['warnung','gps','wetter'],texte:{warnung:'Warnungen vor Fluten und Stürmen kommen zu spät, Einsätze werden gefährlicher.',gps:'Einsatzorte sind schwerer zu finden, die Anfahrt dauert länger.',wetter:'Unwetter-Einsätze sind schwerer vorzubereiten.'},gut:'Warnsysteme und Navigation im Einsatz bleiben verlässlich.'},
+{id:'firma',name:'Unternehmer:in',icon:'building-store',services:['internet','gps'],texte:{internet:'Filialen auf dem Land verlieren zeitweise die Verbindung.',gps:'Lieferungen verspäten sich, weil die Navigation ausfällt.'},gut:'Lieferungen und Verbindungen laufen wie gewohnt.'}],
+glossar:[
+{wort:'Orbit',text:'Die Umlaufbahn um die Erde. Dort kreisen Satelliten in einigen hundert bis tausenden Kilometern Höhe.'},
+{wort:'Trümmer',text:'Teile von kaputten Satelliten und alten Raketenstufen. Sie fliegen sehr schnell und können bei einem Zusammenstoß Satelliten zerstören.'},
+{wort:'Satelliten',text:'Geräte, die um die Erde kreisen. Sie liefern zum Beispiel Wetterdaten, Navigation und Internet.'},
+{wort:'Verursacher',text:'Wer etwas verursacht, soll auch dafür sorgen, dass es wieder in Ordnung kommt. Hier: Wer Satelliten startet, holt sie am Ende wieder herunter.'},
+{wort:'Mission',text:'Ein geplantes Raumfahrtvorhaben, zum Beispiel ein Flug, um Trümmer einzusammeln.'}],
+subjects:[{id:'s1',name:'Bürger:in',role:'Bringt Anliegen und Problemsichten ein'},{id:'s2',name:'Fachperson Raumfahrt',role:'Bewertet technische Machbarkeit'},{id:'s3',name:'Satellitenbetreiber',role:'Vertritt wirtschaftliche Interessen'},{id:'s4',name:'Moderation',role:'Bündelt Beiträge zu Entscheidungspunkten'},{id:'s5',name:'Behörde',role:'Regelt und genehmigt'}],
+contribs:[
+{id:'b1',text:'Im Orbit wird es eng. Schrott gefährdet Satelliten, die wir für Navigation und Wetter täglich brauchen.',subjectId:'s1',format:'World Café',date:'2026-10-14',tags:'Nachhaltigkeit, Erdorbit'},
+{id:'b2',text:'Aktive Aufräummissionen sind technisch machbar, aber teuer und brauchen mehrere Jahre Vorlauf.',subjectId:'s2',format:'Expert:innen-Interview',date:'2026-10-20',tags:'Technik'},
+{id:'b3',text:'Wer neue Satelliten startet, soll sie am Lebensende selbst aus dem Orbit bringen.',subjectId:'s3',format:'Stakeholder-Workshop',date:'2026-10-27',tags:'Verursacherprinzip'},
+{id:'b4',text:'Öffentliches Geld nur, wenn die Kosten im Rahmen bleiben und klar ist, wer profitiert.',subjectId:'s1',format:'Co-Design-Runde',date:'2026-11-03',tags:'Finanzierung'},
+{id:'b5',text:'Verbindliche Regeln wirken nur mit internationaler Abstimmung; das braucht Zeit.',subjectId:'s5',format:'Stellungnahme',date:'2026-11-10',tags:'Regulierung'}],
+nodes:[
+{id:'n1',type:'situation',title:'Es wird eng im Orbit',text:'Immer mehr Trümmer kreisen um die Erde und gefährden Satelliten.',contribIds:['b1'],subjectId:'s1',reason:'Ausgangslage, wie sie in der Beteiligung beschrieben wurde',x:340,y:20},
+{id:'n2',type:'entscheidung',title:'Was soll passieren?',text:'In der Beteiligung wurden zwei Wege vorgeschlagen.',contribIds:['b2','b3'],subjectId:'s4',reason:'Moderation fasst die Beiträge zu einem Entscheidungspunkt zusammen',x:340,y:120},
+{id:'n3',type:'situation',title:'Die Mission wird geplant',text:'Eine Mission zum Einsammeln großer Trümmer wird vorbereitet.',contribIds:['b2'],subjectId:'s2',reason:'Folge der Option Aufräummission',x:150,y:230},
+{id:'n4',type:'regel',title:'Reicht das Geld?',text:'Die Zustimmung hängt an den Kosten.',contribIds:['b4'],subjectId:'s1',reason:'Bürger:innen knüpfen ihre Zustimmung an eine Kostengrenze',x:150,y:350},
+{id:'n5',type:'ende',title:'Mission gestoppt',text:'Zu teuer: Die Zustimmung bricht ein, der Schrott bleibt oben.',contribIds:['b4'],subjectId:'s1',reason:'Kostengrenze aus Beitrag b4 überschritten',x:20,y:510},
+{id:'n6',type:'ende',title:'Der Orbit wird sauberer',text:'Große Trümmer werden entfernt, Satelliten sind sicherer.',contribIds:['b2'],subjectId:'s2',reason:'Kostengrenze eingehalten',x:260,y:510},
+{id:'n7',type:'situation',title:'Betreiber sind in der Pflicht',text:'Firmen sollen ihre Satelliten am Ende selbst entsorgen.',contribIds:['b3'],subjectId:'s3',reason:'Folge der Option Verursacherprinzip',x:540,y:230},
+{id:'n8',type:'entscheidung',title:'Wie schnell umsetzen?',text:'Die Regel kann sofort kommen oder mit anderen Ländern abgestimmt werden.',contribIds:['b5'],subjectId:'s5',reason:'Behörde weist auf den Zeitbedarf internationaler Regeln hin',x:540,y:350},
+{id:'n9',type:'ende',title:'Schnelle Regel, viel Streit',text:'Die Regel gilt rasch, aber nur in Österreich und unter Protest.',contribIds:['b3'],subjectId:'s3',reason:'Folge der nationalen Umsetzung',x:430,y:510},
+{id:'n10',type:'ende',title:'Gemeinsame Regel für alle',text:'Die Regel kommt später, gilt aber für viele Länder und wird mitgetragen.',contribIds:['b5'],subjectId:'s5',reason:'Folge der internationalen Abstimmung',x:680,y:510}],
+trans:[
+{id:'t1',from:'n1',to:'n2',label:'Weiter',kurz:'',folge:'',jahre:0,wk:'wahrscheinlich',wissen:'',effects:{},contribId:'',subjectId:'',reason:'',cond:null},
+{id:'t2',from:'n2',to:'n3',label:'Trümmer einsammeln',kurz:'Eine Mission holt große Trümmer aus dem Orbit.',folge:'Österreich beteiligt sich mit anderen Ländern an einer Mission, die große Trümmerteile einfängt. Das kostet viel Geld, und Ergebnisse gibt es erst in einigen Jahren.',jahre:3,wk:'sehr wahrscheinlich',wissen:'In Europa werden erste Missionen vorbereitet, die Weltraumschrott gezielt einfangen sollen.',effects:{kosten:40,risiko:-10,akzeptanz:5},contribId:'b2',subjectId:'s2',reason:'Technisch machbarer Weg laut Fachperson',cond:null},
+{id:'t3',from:'n2',to:'n7',label:'Betreiber in die Pflicht',kurz:'Wer Satelliten startet, räumt sie auch wieder weg.',folge:'Firmen, die Satelliten starten, müssen sie am Ende selbst wieder aus dem Orbit holen. Für die Allgemeinheit kostet das wenig, die Betreiber sind aber verärgert.',jahre:2,wk:'wahrscheinlich',wissen:'Schon heute gibt es Richtlinien, nach denen Satelliten nach dem Ende ihrer Arbeit den Orbit verlassen sollen. Sie werden aber nicht immer eingehalten.',effects:{kosten:5,risiko:-5,akzeptanz:-5},contribId:'b3',subjectId:'s3',reason:'Forderung aus dem Stakeholder-Workshop',cond:null},
+{id:'t4',from:'n3',to:'n4',label:'Weiter',kurz:'',folge:'',jahre:1,wk:'wahrscheinlich',wissen:'',effects:{},contribId:'',subjectId:'',reason:'',cond:null},
+{id:'t5',from:'n4',to:'n5',label:'Zu teuer',kurz:'Die Kosten sind über der Grenze. Die Mission wird gestoppt.',folge:'Die Kosten liegen über der Grenze, die Bürger:innen genannt haben. Die Unterstützung bricht weg, und die Mission wird gestoppt. Der Schrott bleibt oben.',jahre:1,wk:'sehr wahrscheinlich',wissen:'Schon ein Teil mit wenigen Zentimetern kann einen Satelliten bei einem Zusammenstoß zerstören, weil es so schnell fliegt.',effects:{akzeptanz:-25},contribId:'b4',subjectId:'s1',reason:'Kostengrenze 55 aus der Co-Design-Runde',cond:{m:'kosten',op:'>',v:55}},
+{id:'t6',from:'n4',to:'n6',label:'Geld reicht',kurz:'Die Mission startet und räumt große Trümmer weg.',folge:'Die Kosten bleiben im Rahmen. Die Mission startet und entfernt große Trümmer, das Risiko für Satelliten sinkt deutlich.',jahre:2,wk:'wahrscheinlich',wissen:'Große Trümmer zuerst zu entfernen bringt am meisten, weil sie bei Zusammenstößen in viele kleine Teile zerbrechen.',effects:{risiko:-35,akzeptanz:10},contribId:'b2',subjectId:'s2',reason:'Mission kann wie geplant starten',cond:null},
+{id:'t7',from:'n7',to:'n8',label:'Weiter',kurz:'',folge:'',jahre:1,wk:'wahrscheinlich',wissen:'',effects:{},contribId:'',subjectId:'',reason:'',cond:null},
+{id:'t8',from:'n8',to:'n9',label:'Sofort allein regeln',kurz:'Schnell, aber nur für Österreich.',folge:'Österreich regelt es sofort allein. Das wirkt schnell, wird aber als Alleingang kritisiert und gilt nur für österreichische Betreiber.',jahre:1,wk:'wahrscheinlich',wissen:'Österreich hat seit 2011 ein eigenes Weltraumgesetz.',effects:{kosten:5,risiko:-10,akzeptanz:-10},contribId:'b3',subjectId:'s3',reason:'Betreiber wünschen rasche Klarheit',cond:null},
+{id:'t9',from:'n8',to:'n10',label:'Mit anderen Ländern',kurz:'Dauert länger, gilt aber für viele.',folge:'Österreich stimmt sich mit anderen Ländern ab. Das dauert länger, die Regel wird aber von vielen mitgetragen und gilt für viel mehr Satelliten.',jahre:4,wk:'möglich',wissen:'Der Weltraum gehört keinem Land allein. Seit 1967 gibt es dafür einen internationalen Weltraumvertrag.',effects:{risiko:-20,akzeptanz:15},contribId:'b5',subjectId:'s5',reason:'Behörde empfiehlt Abstimmung',cond:null}],
+runs:[]}}
+
+const SHARED=['contribs','subjects','roles','services','glossar'];
+const RN=(id,type,title,text,c,s,reason,x,y)=>({id,type,title,text,contribIds:c,subjectId:s,reason,x,y});
+const RT=(id,from,to,label,kurz,folge,jahre,wk,wissen,effects,contribId,subjectId,reason,cond)=>({id,from,to,label,kurz,folge,jahre,wk,wissen,effects,contribId,subjectId,reason,cond:cond||null});
+const W1=(id,from,to)=>RT(id,from,to,'Weiter','','',0,'wahrscheinlich','',{},'','','');
+const RISK={id:'risiko',name:'Gefahr im Orbit',start:70,good:'low',icon:'satellite',desc:'Wie gefährdet Satelliten sind'};
+function roleScenarios(){return[
+{id:'sz-schule',name:'Unsere Klasse und der Orbit',icon:'school',kurz:'Was kannst du in der Schule bewirken?',rollen:['schueler'],start:'a1',startJahr:2026,weltKennzahl:'risiko',
+introKurz:'Du kannst keinen Schrott einsammeln, aber andere aufmerksam machen. Probier aus, was das bringt.',intro:'',
+metrics:[{id:'wissen',name:'Bekanntheit',start:20,good:'high',icon:'bulb',desc:'Wie viele Leute über das Thema Bescheid wissen'},{id:'zeit',name:'Aufwand',start:10,good:'low',icon:'clock',desc:'Wie viel Zeit es dich kostet'},{...RISK}],
+nodes:[RN('a1','situation','Ein Referat steht an','In Physik darfst du ein Thema wählen. Du hast vom Schrott im Orbit gehört.',['b6'],'s6','Anlass aus dem Beitrag einer Lehrkraft',340,20),
+RN('a2','entscheidung','Was machst du daraus?','Du kannst klein anfangen oder die ganze Klasse mitnehmen.',['b6','b11'],'s4','Moderation bündelt Vorschläge von Lehrkraft und Jugendlichen',340,130),
+RN('a3','ende','Die Klasse weiß Bescheid','Dein Referat kommt gut an. Ein paar Leute erzählen es zu Hause weiter.',['b6'],'s6','Folge des Referats',40,270),
+RN('a4','entscheidung','Wie soll das Projekt aussehen?','Ihr habt zwei Ideen.',['b11'],'s7','Vorschläge aus der Jugendwerkstatt',480,270),
+RN('a5','regel','Schafft ihr das neben der Schule?','Ob das Projekt klappt, hängt am Aufwand.',['b6'],'s6','Lehrkraft nennt eine Grenze für den Zeitaufwand',340,400),
+RN('a6','ende','Projekt ausgezeichnet','Eure Idee gewinnt einen Preis. Die Lokalzeitung berichtet.',['b11'],'s7','Aufwand im Rahmen',180,520),
+RN('a7','ende','Zu viel auf einmal','Das Projekt schläft ein, weil neben der Schule die Zeit fehlt.',['b6'],'s6','Aufwand über der Grenze',420,520),
+RN('a8','ende','Eure Stimme wurde gehört','Eine Abgeordnete antwortet und nimmt das Thema mit.',['b11'],'s7','Folge des Briefs',660,400)],
+trans:[W1('ta1','a1','a2'),
+RT('ta2','a2','a3','Nur das Referat halten','Du erklärst das Thema deiner Klasse.','Du hältst ein gutes Referat. Deine Klasse versteht jetzt, warum Schrott im Orbit gefährlich ist.',0,'sehr wahrscheinlich','Schon ein Teil mit wenigen Zentimetern kann einen Satelliten zerstören, weil es so schnell fliegt.',{wissen:15,zeit:5},'b6','s6','Lehrkraft schlägt das Thema für den Unterricht vor'),
+RT('ta3','a2','a4','Klassenprojekt starten','Ihr macht mit der ganzen Klasse etwas daraus.','Du überzeugst deine Klasse, ein gemeinsames Projekt zu starten. Das macht Spaß, kostet aber Zeit.',1,'wahrscheinlich','',{wissen:30,zeit:25},'b11','s7','Jugendliche wollen selbst aktiv werden'),
+RT('ta4','a4','a5','Beim Schulwettbewerb mitmachen','Ihr reicht eine eigene Idee ein.','Ihr entwickelt eine Idee gegen Weltraumschrott und reicht sie bei einem Schulwettbewerb ein.',1,'möglich','In Europa gibt es Schulwettbewerbe, bei denen Jugendliche Mini-Satelliten in der Größe einer Getränkedose bauen.',{wissen:20,zeit:30,risiko:-1},'b11','s7','Idee aus der Jugendwerkstatt'),
+RT('ta5','a4','a8','Brief an die Politik','Ihr fordert Regeln gegen Weltraumschrott.','Ihr schreibt einen Brief an Abgeordnete und fordert Regeln gegen Weltraumschrott. Viele unterschreiben mit.',1,'wahrscheinlich','',{wissen:15,zeit:10,risiko:-3},'b11','s7','Jugendliche wollen gehört werden'),
+RT('ta6','a5','a7','Zu viel Aufwand','Der Aufwand ist zu groß geworden.','Neben Hausübungen und Prüfungen fehlt die Zeit. Das Projekt schläft ein.',0,'wahrscheinlich','',{wissen:-10},'b6','s6','Grenze 60 für den Zeitaufwand',{m:'zeit',op:'>',v:60}),
+RT('ta7','a5','a6','Es klappt','Der Aufwand bleibt machbar.','Ihr teilt die Arbeit gut auf. Das Projekt wird fertig und ausgezeichnet.',0,'möglich','',{wissen:20},'b11','s7','Aufwand im Rahmen')],runs:[]},
+
+{id:'sz-hof',name:'Mein Hof und das Wetter aus dem All',icon:'tractor',kurz:'Wie machst du deinen Hof unabhängiger?',rollen:['landwirt'],start:'h1',startJahr:2026,weltKennzahl:'risiko',
+introKurz:'Wetterdaten und Traktor-Lenkung hängen an Satelliten. Was tust du, wenn sie ausfallen?',intro:'',
+metrics:[{id:'ernte',name:'Ernte-Sicherheit',start:60,good:'high',icon:'tractor',desc:'Wie gut du Aussaat und Ernte planen kannst'},{id:'kosten',name:'Kosten',start:20,good:'low',icon:'coin',desc:'Was es deinen Hof kostet'},{...RISK}],
+nodes:[RN('h1','situation','Die Wetterdaten werden ungenauer','Fachleute warnen: Satelliten für Wetter und Lenkung könnten öfter ausfallen.',['b7'],'s8','Anliegen aus der Landwirtschaft',340,20),
+RN('h2','entscheidung','Wie stellst du dich auf?','Du hast drei Möglichkeiten.',['b7'],'s4','Moderation bündelt Vorschläge aus der Landwirtschaft',340,130),
+RN('h3','ende','Unabhängiger vom All','Deine eigene Wetterstation hilft, wenn Satellitendaten fehlen.',['b7'],'s8','Folge der eigenen Station',40,270),
+RN('h4','entscheidung','Was macht ihr gemeinsam?','Mit den Nachbarhöfen habt ihr zwei Ideen.',['b7','b4'],'s8','Gemeinsame Lösungen aus dem Bürger:innenrat',340,270),
+RN('h5','ende','Starke Gemeinschaft','Euer gemeinsames Messnetz hilft allen Höfen in der Gegend.',['b7'],'s8','Folge des Messnetzes',200,400),
+RN('h6','ende','Eure Stimme zählt','Die Landwirtschaftskammer setzt sich für den Schutz von Satelliten ein.',['b1'],'s8','Folge der Forderung',480,400),
+RN('h7','ende','Vom Unwetter überrascht','Ein Hagel kommt ohne Vorwarnung, ein Teil der Ernte ist verloren.',['b7'],'s8','Folge des Abwartens',640,270)],
+trans:[W1('th1','h1','h2'),
+RT('th2','h2','h3','Eigene Wetterstation','Du misst das Wetter direkt am Hof.','Du kaufst eine Wetterstation für den Hof. Sie misst Regen, Wind und Temperatur vor Ort, auch wenn Satelliten ausfallen.',1,'sehr wahrscheinlich','Wetterstationen am Boden ergänzen Satelliten. Für eine gute Vorhersage braucht es aber beides.',{ernte:15,kosten:20},'b7','s8','Wunsch nach verlässlichen Daten vom eigenen Hof'),
+RT('th3','h2','h4','Mit Nachbarhöfen zusammentun','Ihr teilt Geräte und Daten.','Du schließt dich mit Nachbarhöfen zusammen. Gemeinsam ist vieles günstiger.',1,'wahrscheinlich','',{ernte:10,kosten:5},'b7','s8','Idee aus dem Bürger:innenrat'),
+RT('th4','h2','h7','Abwarten','Du änderst vorerst nichts.','Du wartest ab. Solange die Satelliten laufen, geht alles gut. Bei Ausfällen fehlt dir aber die Warnung.',2,'wahrscheinlich','',{ernte:-20},'b7','s8','Risiko, wenn nichts getan wird'),
+RT('th5','h4','h5','Gemeinsames Messnetz','Mehrere Höfe teilen ihre Wetterdaten.','Ihr baut auf mehreren Höfen Messstationen auf und teilt die Daten. So seht ihr Unwetter früher kommen.',1,'wahrscheinlich','',{ernte:15,kosten:10},'b7','s8','Daten teilen statt allein messen'),
+RT('th6','h4','h6','Regeln fordern','Ihr fordert Schutz für die Satelliten, die ihr braucht.','Ihr wendet euch über die Landwirtschaftskammer an die Politik und fordert Regeln gegen Weltraumschrott.',2,'möglich','',{ernte:5,risiko:-4},'b1','s8','Anliegen aus dem World Café')],runs:[]},
+
+{id:'sz-weg',name:'Unterwegs, wenn das Navi spinnt',icon:'car',kurz:'Wie kommst du trotzdem gut an?',rollen:['pendler'],start:'p1',startJahr:2026,weltKennzahl:'risiko',
+introKurz:'Dein Navi zeigt immer öfter falsche Wege. Was machst du?',intro:'',
+metrics:[{id:'zeit',name:'Zeit im Verkehr',start:40,good:'low',icon:'clock',desc:'Wie lange du jeden Tag unterwegs bist'},{id:'kosten',name:'Kosten',start:20,good:'low',icon:'coin',desc:'Was dich der Weg kostet'},{...RISK}],
+nodes:[RN('p1','situation','Das Navi spinnt','Gestörte Satellitensignale führen dich immer öfter in die Irre.',['b8'],'s1','Erfahrung aus dem World Café',340,20),
+RN('p2','entscheidung','Was tust du?','Du hast drei Möglichkeiten.',['b8'],'s4','Moderation bündelt Vorschläge',340,130),
+RN('p3','ende','Entspannt ankommen','Mit Bus und Bahn kommst du an, egal was das Navi macht.',['b8'],'s1','Folge des Umstiegs',40,270),
+RN('p4','ende','Gut vorbereitet','Mit Offline-Karten und Ausweichrouten findest du immer hin.',['b8'],'s1','Folge der Vorbereitung',340,270),
+RN('p5','regel','Wie oft fällt das Navi aus?','Das hängt davon ab, wie voll der Orbit ist.',['b1'],'s1','Ausfälle hängen an der Gefahr im Orbit',640,270),
+RN('p6','ende','Ständig im Stau','Falsche Wege und Umwege kosten dich jede Woche Stunden.',['b8'],'s1','Viele Ausfälle',520,400),
+RN('p7','ende','Geht gerade noch','Ab und zu ein Umweg, sonst läuft es.',['b8'],'s1','Wenige Ausfälle',760,400)],
+trans:[W1('tp1','p1','p2'),
+RT('tp2','p2','p3','Öffis statt Auto','Bus und Bahn brauchen kein Navi.','Du steigst auf Bus und Bahn um. Die fahren feste Strecken und brauchen keine Satellitennavigation.',0,'sehr wahrscheinlich','Züge fahren nach festen Fahrplänen. Für die Sicherheit auf der Strecke nutzen sie eigene Signale am Boden.',{zeit:-5,kosten:-5},'b8','s1','Vorschlag aus dem World Café'),
+RT('tp3','p2','p4','Offline-Karten und Plan B','Du lädst Karten herunter und kennst Ausweichrouten.','Du lädst Karten aufs Handy und merkst dir Ausweichrouten. Fällt das Signal aus, weißt du trotzdem weiter.',0,'sehr wahrscheinlich','Offline-Karten zeigen den Weg, auch ohne Internet. Deinen genauen Standort brauchen sie aber trotzdem vom Satelliten.',{zeit:-10},'b8','s1','Praktischer Tipp aus der Beteiligung'),
+RT('tp4','p2','p5','Weiter wie bisher','Du verlässt dich weiter aufs Navi.','Du fährst weiter mit Navi. Wie gut das klappt, hängt davon ab, wie oft es ausfällt.',2,'wahrscheinlich','',{zeit:10,kosten:5},'b8','s1','Ausgangslage ohne Änderung'),
+RT('tp5','p5','p6','Oft gestört','Bei so viel Schrott fällt das Navi oft aus.','Weil die Gefahr im Orbit hoch ist, fallen Signale oft aus. Du stehst häufiger im Stau.',1,'wahrscheinlich','',{zeit:20,kosten:5},'b1','s1','Grenze 65 für die Gefahr im Orbit',{m:'risiko',op:'>',v:65}),
+RT('tp6','p5','p7','Selten gestört','Das Navi fällt nur selten aus.','Die Gefahr im Orbit ist noch überschaubar. Ab und zu gibt es einen Umweg.',1,'möglich','',{zeit:5},'b8','s1','Gefahr im Rahmen')],runs:[]},
+
+{id:'sz-warn',name:'Wenn die Warnung zu spät kommt',icon:'ambulance',kurz:'Wie warnt ihr die Menschen rechtzeitig?',rollen:['rettung'],start:'r1',startJahr:2026,weltKennzahl:'risiko',
+introKurz:'Ein Unwetter zieht auf. Die Daten aus dem All sind lückenhaft. Wie bereitet ihr euch vor?',intro:'',
+metrics:[{id:'schutz',name:'Schutz der Menschen',start:60,good:'high',icon:'shield-check',desc:'Wie gut die Bevölkerung geschützt ist'},{id:'zeit',name:'Einsatzdauer',start:30,good:'low',icon:'clock',desc:'Wie lange Einsätze dauern'},{...RISK}],
+nodes:[RN('r1','situation','Ein Unwetter zieht auf','Satellitendaten für Warnungen sind lückenhaft. Ihr müsst planen.',['b9'],'s9','Anliegen der Einsatzorganisationen',340,20),
+RN('r2','entscheidung','Wie bereitet ihr euch vor?','Drei Wege stehen zur Wahl.',['b9'],'s4','Moderation bündelt Vorschläge',340,130),
+RN('r3','ende','Rechtzeitig gewarnt','Sirenen und Funk erreichen alle, auch ohne Satellit.',['b9'],'s9','Folge der Übung',40,270),
+RN('r4','ende','Viele Augen vor Ort','Freiwillige melden Pegel und Wetter, ihr seid früh gewarnt.',['b9'],'s9','Folge des Beobachtungsnetzes',340,270),
+RN('r5','regel','Kommt die Warnung an?','Das hängt davon ab, ob die Satelliten laufen.',['b1'],'s9','Warnung hängt an der Gefahr im Orbit',640,270),
+RN('r6','ende','Warnung zu spät','Die Satellitenwarnung kommt zu spät, viele werden überrascht.',['b9'],'s9','Satellit fällt aus',520,400),
+RN('r7','ende','Warnung kommt an','Diesmal klappt es, aber ihr seid abhängig vom All.',['b9'],'s9','Satellit läuft',760,400)],
+trans:[W1('tr1','r1','r2'),
+RT('tr2','r2','r3','Sirenen und Funk üben','Warnen ohne Satellit, mit Technik, die verlässlich ist.','Ihr übt mit Sirenen und Funk. Diese Technik funktioniert auch, wenn Satelliten ausfallen.',0,'sehr wahrscheinlich','In Österreich werden die Sirenen einmal im Jahr beim Zivilschutz-Probealarm getestet.',{schutz:15,zeit:-5},'b9','s9','Vorschlag der Einsatzorganisationen'),
+RT('tr3','r2','r4','Freiwillige als Beobachter','Menschen vor Ort melden Pegel und Wetter.','Ihr baut ein Netz aus Freiwilligen auf, die Pegelstände und Wetter melden.',1,'wahrscheinlich','',{schutz:10,zeit:5},'b9','s9','Idee aus dem Bürger:innenrat'),
+RT('tr4','r2','r5','Auf den Satelliten verlassen','Ihr vertraut weiter auf Satellitenwarnungen.','Ihr verlasst euch weiter auf Warnungen aus Satellitendaten. Ob das gut geht, hängt am Orbit.',0,'wahrscheinlich','',{},'b9','s9','Ausgangslage ohne Änderung'),
+RT('tr5','r5','r6','Satellit gestört','Die Daten fehlen, die Warnung kommt spät.','Weil die Gefahr im Orbit hoch ist, fehlen Daten. Die Warnung kommt zu spät.',0,'wahrscheinlich','',{schutz:-25,zeit:20},'b1','s9','Grenze 65 für die Gefahr im Orbit',{m:'risiko',op:'>',v:65}),
+RT('tr6','r5','r7','Satellit läuft','Die Warnung kommt rechtzeitig.','Die Satelliten liefern Daten, die Warnung kommt rechtzeitig.',0,'möglich','',{schutz:5},'b9','s9','Gefahr im Rahmen')],runs:[]},
+
+{id:'sz-firma',name:'Mein Betrieb braucht Verbindung',icon:'building-store',kurz:'Wie sicherst du deinen Betrieb ab?',rollen:['firma'],start:'f1',startJahr:2026,weltKennzahl:'risiko',
+introKurz:'Deine Filiale auf dem Land hängt am Satelliteninternet. Was tust du?',intro:'',
+metrics:[{id:'betrieb',name:'Betrieb läuft',start:70,good:'high',icon:'building-store',desc:'Wie zuverlässig dein Betrieb arbeiten kann'},{id:'kosten',name:'Kosten',start:20,good:'low',icon:'coin',desc:'Was es deinen Betrieb kostet'},{...RISK}],
+nodes:[RN('f1','situation','Das Satelliteninternet wackelt','Immer öfter bricht die Verbindung in deiner Filiale ab.',['b10'],'s3','Erfahrung von Betrieben auf dem Land',340,20),
+RN('f2','entscheidung','Wie sicherst du dich ab?','Drei Wege stehen zur Wahl.',['b10'],'s4','Moderation bündelt Vorschläge',340,130),
+RN('f3','ende','Doppelt abgesichert','Fällt eine Leitung aus, läuft die andere weiter.',['b10'],'s3','Folge der zweiten Leitung',40,270),
+RN('f4','ende','Teil der Lösung','Dein Anbieter räumt seine Satelliten am Ende weg. Das spricht sich herum.',['b3'],'s3','Folge der Anbieterwahl',340,270),
+RN('f5','regel','Hält die Verbindung?','Das hängt davon ab, wie voll der Orbit ist.',['b1'],'s3','Verbindung hängt an der Gefahr im Orbit',640,270),
+RN('f6','ende','Ausfall im Weihnachtsgeschäft','Ausgerechnet im Dezember fällt die Kasse stundenlang aus.',['b10'],'s3','Verbindung bricht ab',520,400),
+RN('f7','ende','Glück gehabt','Die Verbindung hält, aber das Risiko bleibt.',['b10'],'s3','Verbindung hält',760,400)],
+trans:[W1('tf1','f1','f2'),
+RT('tf2','f2','f3','Zweite Leitung','Du sicherst dich zusätzlich über Mobilfunk ab.','Du lässt eine zweite Verbindung über Mobilfunk einrichten. Das kostet, aber dein Betrieb läuft weiter.',0,'sehr wahrscheinlich','',{betrieb:15,kosten:15},'b10','s3','Vorschlag aus dem Stakeholder-Workshop'),
+RT('tf3','f2','f4','Nachhaltigen Anbieter wählen','Dein Anbieter entsorgt seine Satelliten am Ende selbst.','Du wechselst zu einem Anbieter, der seine Satelliten am Ende ihrer Arbeit wieder aus dem Orbit holt.',1,'wahrscheinlich','Wenn viele Kund:innen darauf achten, lohnt es sich für Anbieter, sauber zu arbeiten.',{betrieb:5,kosten:10,risiko:-3},'b3','s3','Verursacherprinzip aus dem Stakeholder-Workshop'),
+RT('tf4','f2','f5','Nichts ändern','Du bleibst beim jetzigen Anschluss.','Du bleibst bei deinem Anschluss. Ob das gut geht, hängt am Orbit.',1,'wahrscheinlich','',{},'b10','s3','Ausgangslage ohne Änderung'),
+RT('tf5','f5','f6','Verbindung bricht ab','Bei so viel Schrott fällt die Verbindung aus.','Weil die Gefahr im Orbit hoch ist, fällt die Verbindung im wichtigsten Monat aus.',0,'wahrscheinlich','',{betrieb:-25},'b1','s3','Grenze 65 für die Gefahr im Orbit',{m:'risiko',op:'>',v:65}),
+RT('tf6','f5','f7','Verbindung hält','Die Verbindung hält diesmal.','Die Gefahr im Orbit ist überschaubar, die Verbindung hält.',0,'möglich','',{betrieb:5},'b10','s3','Gefahr im Rahmen')],runs:[]}]}
+const EXTRA_SUBJ=[{id:'s6',name:'Lehrkraft',role:'Bringt Schule und Unterricht ein'},{id:'s7',name:'Jugendliche',role:'Bringen Sicht der jungen Generation ein'},{id:'s8',name:'Landwirtschaft',role:'Vertritt Höfe und Ernte'},{id:'s9',name:'Einsatzorganisation',role:'Vertritt Rettung und Katastrophenschutz'}];
+const EXTRA_CONTRIBS=[
+{id:'b6',text:'Schulen sollten Weltraum und Nachhaltigkeit im Unterricht aufgreifen, damit Jugendliche mitreden können.',subjectId:'s6',format:'Co-Design-Runde',date:'2026-11-05',tags:'Bildung'},
+{id:'b7',text:'Wir brauchen verlässliche Wetterdaten für die Ernte, auch wenn Satelliten einmal ausfallen.',subjectId:'s8',format:'Bürger:innenrat',date:'2026-11-12',tags:'Landwirtschaft'},
+{id:'b8',text:'Wenn das Navi ausfällt, brauchen wir gute Öffis und Ausweichrouten als Alternative.',subjectId:'s1',format:'World Café',date:'2026-10-14',tags:'Mobilität'},
+{id:'b9',text:'Warnungen vor Unwettern müssen auch ohne Satelliten funktionieren, zum Beispiel über Sirenen.',subjectId:'s9',format:'Expert:innen-Interview',date:'2026-11-18',tags:'Katastrophenschutz'},
+{id:'b10',text:'Betriebe auf dem Land brauchen eine Verbindung, die nicht nur an einem Satelliten hängt.',subjectId:'s3',format:'Stakeholder-Workshop',date:'2026-10-27',tags:'Wirtschaft'},
+{id:'b11',text:'Wir Jugendlichen wollen nicht nur zuhören, sondern selbst Projekte starten und gehört werden.',subjectId:'s7',format:'Jugendwerkstatt',date:'2026-11-20',tags:'Jugend'}];
+function exampleLib(){const g=example(),lib={titel:'Unser Orbit, unsere Entscheidungen',introKurz:'Um die Erde kreist immer mehr Weltraumschrott. Probier aus, was du selbst tun kannst und was die Gesellschaft tun könnte.',active:'sz-gesellschaft',scenarios:[]};
+SHARED.forEach(k=>{lib[k]=g[k];delete g[k]});Object.assign(g,{id:'sz-gesellschaft',icon:'world',kurz:'Was soll Österreich gegen den Schrott tun?',rollen:[]});
+lib.subjects.push(...EXTRA_SUBJ.map(x=>({...x})));lib.contribs.push(...EXTRA_CONTRIBS.map(x=>({...x})));lib.scenarios=[g,...roleScenarios()];return lib}
+function emptyScenario(){return{id:uid('sz'),name:'Neues Szenario',icon:'planet',kurz:'',rollen:[],start:'',startJahr:2026,weltKennzahl:'risiko',intro:'',introKurz:'',metrics:[{id:'kosten',name:'Kosten',start:30,good:'low',icon:'coin',desc:''},{...RISK},{id:'akzeptanz',name:'Zustimmung',start:50,good:'high',icon:'heart-handshake',desc:''}],nodes:[],trans:[],runs:[]}}
+function fromSingle(o){const lib=exampleLib(),sc={...o};SHARED.forEach(k=>{if(Array.isArray(o[k]))lib[k]=o[k];delete sc[k]});sc.id=sc.id||uid('sz');sc.rollen=sc.rollen||[];lib.scenarios=[sc];lib.active=sc.id;return lib}
+let L;try{L=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!L||!Array.isArray(L.scenarios)||!L.scenarios.length){let o=null;try{o=JSON.parse(localStorage.getItem('szenarienersteller.v3'))}catch(e){}
+L=o&&Array.isArray(o.nodes)&&o.name!=='Weltraumschrott im Erdorbit'?fromSingle(o):exampleLib()}
+{const E=exampleLib();SHARED.forEach(k=>{if(!Array.isArray(L[k]))L[k]=E[k]});L.titel=L.titel||E.titel;L.introKurz=L.introKurz||E.introKurz}
+function link(){L.scenarios.forEach(sc=>SHARED.forEach(k=>{sc[k]=L[k]}))}
+let S;
+function fix(){S.intro=S.intro||'';S.introKurz=S.introKurz||'';S.kurz=S.kurz||'';S.icon=S.icon||'planet';S.rollen=S.rollen||[];S.startJahr=S.startJahr||2026;S.runs=S.runs||[];
+S.metrics.forEach(m=>{m.good=m.good||(/kost|risik|gefahr|aufwand|zeit/i.test(m.name)?'low':'high');m.desc=m.desc||'';m.icon=m.icon||(/kost/i.test(m.name)?'coin':/risik|gefahr/i.test(m.name)?'satellite':/akzept|zustimm/i.test(m.name)?'heart-handshake':'adjustments')});
+S.trans.forEach(t=>{t.folge=t.folge||'';t.kurz=t.kurz||'';t.wissen=t.wissen||'';t.wk=t.wk||'wahrscheinlich';if(t.jahre===undefined)t.jahre=1})}
+function activate(id){link();S=L.scenarios.find(x=>x.id===id)||L.scenarios[0];L.active=S.id;fix()}
+activate(L.active);
+const libJSON=sp=>JSON.stringify({...L,scenarios:L.scenarios.map(sc=>{const o={...sc};SHARED.forEach(k=>delete o[k]);return o})},null,sp);
+const ui={play:null,view:'spielen',sel:null,conn:null,hlB:null,editB:null,sim:null,simStart:null,reset:false};
+function save(){SHARED.forEach(k=>{if(S[k]!==L[k])L[k]=S[k]});link();try{localStorage.setItem(KEY,libJSON())}catch(e){}}
+const node=id=>S.nodes.find(n=>n.id===id),subj=id=>S.subjects.find(s=>s.id===id),cb=id=>S.contribs.find(c=>c.id===id),met=id=>S.metrics.find(m=>m.id===id);
+const outT=id=>S.trans.filter(t=>t.from===id);
+const subjName=id=>subj(id)?.name||'—';
+const condOk=(c,v)=>{if(!c||!c.m||!met(c.m))return true;const a=v[c.m],b=Number(c.v);return c.op==='>'?a>b:c.op==='<'?a<b:c.op==='>='?a>=b:a<=b};
+const condTxt=c=>c&&c.m&&met(c.m)?`${met(c.m).name} ${c.op} ${c.v}`:'';
+const needsTrace=t=>{const f=node(t.from);return f&&(f.type==='entscheidung'||f.type==='regel'||Object.values(t.effects||{}).some(x=>x))};
+const traced=o=>!!(((o.contribIds&&o.contribIds.length)||o.contribId)&&o.subjectId&&String(o.reason||'').trim());
+
+/* ---------- Graph ---------- */
+const svg=$('#g');
+function drawGraph(){
+let h='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+const lab=[];
+for(const t of S.trans){const a=node(t.from),b=node(t.to);if(!a||!b)continue;
+const ax=a.x+W/2,ay=a.y+H/2,bx=b.x+W/2,by=b.y+H/2,dx=bx-ax,dy=by-ay;
+const k=Math.min(W/2/Math.max(Math.abs(dx),.001),H/2/Math.max(Math.abs(dy),.001));
+const sx=ax+dx*k,sy=ay+dy*k,ex=bx-dx*k,ey=by-dy*k;
+const on=ui.sel&&ui.sel.k==='t'&&ui.sel.id===t.id;
+h+=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="currentColor" stroke-width="${on?2.5:1.4}" marker-end="url(#ar)" style="color:${on?'var(--acc)':'var(--mute)'}"/>`;
+const lx=sx+(ex-sx)*.62,ly=sy+(ey-sy)*.62;const txt=short(t.label||'Weiter',24)+(t.cond&&t.cond.m?' ⟨'+condTxt(t.cond)+'⟩':''),w=Math.min(260,txt.length*6.3+18);
+lab.push(`<g class="tl${on?' sel':''}${ui.hlB&&t.contribId===ui.hlB?' hl':''}" data-t="${t.id}"><rect x="${lx-w/2}" y="${ly-11}" width="${w}" height="22" rx="11"/><text x="${lx}" y="${ly+4}" text-anchor="middle">${esc(txt)}</text></g>`)}
+for(const n of S.nodes){const on=ui.sel&&ui.sel.k==='n'&&ui.sel.id===n.id,hl=ui.hlB&&(n.contribIds||[]).includes(ui.hlB);
+h+=`<g class="nd${on?' sel':''}${hl?' hl':''}" data-n="${n.id}"><rect class="b n-${n.type}" x="${n.x}" y="${n.y}" width="${W}" height="${H}" rx="9"/>
+<text class="ty i-${n.type}" x="${n.x+12}" y="${n.y+20}">${TY[n.type]}${S.start===n.id?' · Start':''}</text>
+<text class="ti i-${n.type}" x="${n.x+12}" y="${n.y+41}">${esc(short(n.title||'Ohne Titel',22))}</text>
+${traced(n)?'':`<circle cx="${n.x+W-12}" cy="${n.y+12}" r="8" fill="var(--acc)"/><text x="${n.x+W-12}" y="${n.y+16}" text-anchor="middle" fill="#fff" style="font-size:11px;font-weight:700">!</text>`}</g>`}
+svg.innerHTML=h+lab.join('')}
+let drag=null;
+const pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+svg.addEventListener('pointerdown',e=>{const tl=e.target.closest('.tl'),g=e.target.closest('.nd');
+if(tl){ui.sel={k:'t',id:tl.dataset.t};ui.conn=null;drawGraph();panel();return}
+if(!g){if(!ui.conn){ui.sel=null;drawGraph();panel()}return}
+const n=node(g.dataset.n),p=pt(e);drag={n,ox:p.x-n.x,oy:p.y-n.y,sx:p.x,sy:p.y,moved:false};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);if(Math.hypot(p.x-drag.sx,p.y-drag.sy)>4)drag.moved=true;
+if(drag.moved){drag.n.x=Math.round(clamp(p.x-drag.ox,0,GW-W));drag.n.y=Math.round(clamp(p.y-drag.oy,0,GH-H));drawGraph()}});
+svg.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;if(d.moved){save();return}clickNode(d.n.id)});
+function clickNode(id){
+if(ui.conn==='wait'){ui.conn=id}
+else if(ui.conn&&ui.conn!==id){const f=node(ui.conn);const t={id:uid('t'),from:ui.conn,to:id,label:f.type==='entscheidung'?'Neue Option':'Weiter',effects:{},contribId:'',subjectId:'',reason:'',cond:null};
+S.trans.push(t);ui.sel={k:'t',id:t.id};ui.conn=null;save()}
+else{ui.sel={k:'n',id};ui.conn=null}
+drawGraph();panel()}
+
+/* ---------- Eigenschaften ---------- */
+const P=$('#panel');
+const opts=(arr,val,empty)=>(empty?`<option value="">${empty}</option>`:'')+arr.map(x=>`<option value="${esc(x.id)}"${x.id===val?' selected':''}>${esc(x.name||x.title||x.id)}</option>`).join('');
+const fld=(lab,inner)=>`<label class="field" style="display:block"><span>${lab}</span>${inner}</label>`;
+function panel(){
+let h='';
+if(ui.conn){h=`<h2 style="font-size:20px;margin-bottom:10px">Übergang ziehen</h2><div class="note">${ui.conn==='wait'?'Klicke zuerst den Knoten, von dem der Übergang ausgeht.':'Von „'+esc(node(ui.conn).title)+'“. Jetzt den Zielknoten anklicken.'}</div><button data-a="cancel">Abbrechen</button>`}
+else if(!ui.sel){const miss=S.nodes.filter(n=>!traced(n)).length+S.trans.filter(t=>needsTrace(t)&&!traced(t)).length;
+h=`<h2 style="font-size:20px;margin-bottom:8px">So entsteht ein Szenario</h2>
+<ol style="padding-left:20px;margin:0 0 12px;font-size:14px"><li>Beiträge unter <b>Beiträge</b> erfassen</li><li>Knoten oben hinzufügen und benennen</li><li>Mit <b>Übergang ziehen</b> verbinden; bei Entscheidungen sind das die Optionen</li><li>Jedem Element Beitrag, Subjekt und Begründung zuordnen</li><li>Unter <b>Simulation</b> durchspielen</li></ol>
+<div class="note">${S.nodes.length} Knoten, ${S.trans.length} Übergänge. ${miss?miss+' Elemente ohne vollständige Herkunft.':'Alle Elemente sind rückführbar.'}</div>`}
+else if(ui.sel.k==='n'){const n=node(ui.sel.id);if(!n){ui.sel=null;return panel()}
+h=`<p class="lbl">${TY[n.type]}${S.start===n.id?' · Startknoten':''}</p>
+${fld('Titel',`<input data-f="title" value="${esc(n.title)}">`)}
+${fld('Typ',`<select data-f="type">${Object.keys(TY).map(k=>`<option value="${k}"${k===n.type?' selected':''}>${TY[k]}</option>`).join('')}</select>`)}
+${fld('Beschreibung im Szenario',`<textarea data-f="text">${esc(n.text)}</textarea>`)}
+<h3 style="font-size:16px;margin:16px 0 8px">Herkunft</h3>
+<div class="field"><span style="font-size:13px;color:var(--mute)">Beiträge</span>${S.contribs.map(c=>`<label class="row" style="gap:8px;font-size:14px;margin:4px 0;align-items:flex-start"><input type="checkbox" data-c="${esc(c.id)}" style="width:auto;margin-top:4px"${(n.contribIds||[]).includes(c.id)?' checked':''}><span>${esc(c.id)}: ${esc(short(c.text,70))}</span></label>`).join('')||'<p class="lbl">Noch keine Beiträge erfasst.</p>'}</div>
+${fld('Verantwortliches Subjekt',`<select data-f="subjectId">${opts(S.subjects,n.subjectId,'– wählen –')}</select>`)}
+${fld('Begründung',`<textarea data-f="reason">${esc(n.reason)}</textarea>`)}
+${n.type==='regel'?'<div class="note">Regel: Die Simulation nimmt automatisch den ersten ausgehenden Übergang, dessen Bedingung erfüllt ist. Ein Übergang ohne Bedingung gilt als „sonst“ und sollte zuletzt stehen.</div>':''}
+<h3 style="font-size:16px;margin:16px 0 8px">Ausgehende Übergänge</h3>
+${outT(n.id).map(t=>`<button class="list-t" data-a="selT" data-id="${t.id}">${esc(t.label||'Weiter')} → ${esc(node(t.to)?.title)}${t.cond&&t.cond.m?' ⟨'+esc(condTxt(t.cond))+'⟩':''}</button>`).join('')||'<p class="lbl">Keine</p>'}
+<div class="row" style="margin-top:12px"><button class="pri" data-a="connFrom">Übergang ab hier</button>${S.start===n.id?'':'<button data-a="start">Als Start setzen</button>'}<button class="danger" data-a="delN">Löschen</button></div>`}
+else{const t=S.trans.find(x=>x.id===ui.sel.id);if(!t){ui.sel=null;return panel()}const f=node(t.from);const c=t.cond||{};
+h=`<p class="lbl">Übergang von „${esc(f?.title)}“</p>
+${fld(f?.type==='entscheidung'?'Beschriftung der Option':'Beschriftung',`<input data-f="label" value="${esc(t.label)}">`)}
+${fld('Kurz für Mitspielende (ein Satz)',`<input data-f="kurz" value="${esc(t.kurz)}" placeholder="Eine Mission holt große Trümmer aus dem Orbit.">`)}
+${fld('Was passiert genau? (Infobox)',`<textarea data-f="folge">${esc(t.folge)}</textarea>`)}
+<div class="row" style="flex-wrap:nowrap"><label class="field" style="flex:1"><span>Dauer in Jahren</span><input type="number" min="0" step="1" data-f="jahre" value="${esc(t.jahre??1)}"></label><label class="field" style="flex:1.4"><span>Wahrscheinlichkeit</span><select data-f="wk">${['sehr wahrscheinlich','wahrscheinlich','möglich'].map(w=>`<option${w===(t.wk||'wahrscheinlich')?' selected':''}>${w}</option>`).join('')}</select></label></div>
+${fld('Wusstest du? (Infobox)',`<textarea data-f="wissen">${esc(t.wissen)}</textarea>`)}
+${fld('Ziel',`<select data-f="to">${opts(S.nodes.filter(x=>x.id!==t.from),t.to)}</select>`)}
+<h3 style="font-size:16px;margin:16px 0 8px">Wirkung auf Kennzahlen</h3>
+${S.metrics.map(m=>`<label class="row" style="margin:0 0 6px;flex-wrap:nowrap"><span style="flex:1;font-size:14px">${esc(m.name)}</span><input type="number" step="1" data-e="${esc(m.id)}" value="${t.effects?.[m.id]||0}" style="width:90px"></label>`).join('')}
+<h3 style="font-size:16px;margin:16px 0 8px">Bedingung</h3>
+<div class="row" style="flex-wrap:nowrap"><select data-cond="m" style="flex:1.4">${opts(S.metrics,c.m,'keine')}</select><select data-cond="op" style="width:72px">${['>','<','>=','<='].map(o=>`<option${o===c.op?' selected':''}>${o}</option>`).join('')}</select><input type="number" data-cond="v" value="${esc(c.v??50)}" style="width:80px"></div>
+<p class="lbl" style="margin-top:4px">Ist die Bedingung nicht erfüllt, steht die Option in der Simulation nicht zur Wahl.</p>
+<h3 style="font-size:16px;margin:16px 0 8px">Herkunft</h3>
+${fld('Beitrag',`<select data-f="contribId">${opts(S.contribs.map(x=>({id:x.id,name:x.id+': '+short(x.text,50)})),t.contribId,'– keiner –')}</select>`)}
+${fld('Subjekt',`<select data-f="subjectId">${opts(S.subjects,t.subjectId,'– wählen –')}</select>`)}
+${fld('Begründung',`<textarea data-f="reason">${esc(t.reason)}</textarea>`)}
+<div class="row"><button data-a="up">Früher prüfen</button><button data-a="selN" data-id="${t.from}">Zum Ausgangsknoten</button><button class="danger" data-a="delT">Löschen</button></div>`}
+P.innerHTML=h}
+const selObj=()=>ui.sel?(ui.sel.k==='n'?node(ui.sel.id):S.trans.find(t=>t.id===ui.sel.id)):null;
+P.addEventListener('input',e=>{const el=e.target,o=selObj();if(!o)return;
+if(el.dataset.f)o[el.dataset.f]=el.value;
+else if(el.dataset.e){o.effects=o.effects||{};o.effects[el.dataset.e]=Math.round(Number(el.value)||0)}
+else if(el.dataset.c){const s=new Set(o.contribIds||[]);el.checked?s.add(el.dataset.c):s.delete(el.dataset.c);o.contribIds=[...s]}
+else if(el.dataset.cond){const c=o.cond||{m:'',op:'>',v:50};c[el.dataset.cond]=el.dataset.cond==='v'?Number(el.value):el.value;o.cond=c.m?c:null}
+save();drawGraph();if(el.dataset.f==='type')panel()});
+
+/* ---------- Beiträge ---------- */
+function beitraege(){
+const used=id=>L.scenarios.flatMap(sc=>[...sc.nodes.filter(n=>(n.contribIds||[]).includes(id)).map(n=>n.title),...sc.trans.filter(t=>t.contribId===id).map(t=>t.label)].map(x=>x+(L.scenarios.length>1?' ('+sc.name+')':'')));
+$('#b-list').innerHTML=`<h2 style="font-size:22px;margin:0 0 12px">${S.contribs.length} Beiträge aus der Beteiligung</h2>`+S.contribs.map(c=>{const u=used(c.id);return`<div class="card" style="margin:0 0 10px">
+<div class="row" style="justify-content:space-between"><b>${esc(c.id)} · ${esc(subjName(c.subjectId))}</b><span class="lbl" style="margin:0">${esc(c.format)}${c.date?' · '+esc(c.date):''}</span></div>
+<p style="margin:6px 0">${esc(c.text)}</p>
+<div>${String(c.tags||'').split(',').filter(x=>x.trim()).map(x=>`<span class="chip">${esc(x.trim())}</span>`).join('')}</div>
+<p class="lbl" style="margin:8px 0">${u.length?'Verwendet in: '+u.map(esc).join(', '):'<span style="color:var(--acc)">Noch in keinem Szenario-Element verwendet</span>'}</p>
+<div class="row"><button data-a="showB" data-id="${esc(c.id)}">Im Graph zeigen</button><button data-a="editB" data-id="${esc(c.id)}">Bearbeiten</button><button class="danger" data-a="delB" data-id="${esc(c.id)}">Löschen</button></div></div>`}).join('');
+const c=ui.editB?cb(ui.editB):{text:'',subjectId:'',format:'',date:'',tags:''};
+$('#b-form').innerHTML=`<h2 style="font-size:20px;margin-bottom:12px">${ui.editB?'Beitrag '+esc(ui.editB)+' bearbeiten':'Neuer Beitrag'}</h2>
+${fld('Inhalt',`<textarea name="text" required>${esc(c.text)}</textarea>`)}
+${fld('Von Subjekt',`<select name="subjectId">${opts(S.subjects,c.subjectId,'– wählen –')}</select>`)}
+${fld('Beteiligungsformat',`<input name="format" value="${esc(c.format)}" placeholder="World Café">`)}
+${fld('Datum',`<input type="date" name="date" value="${esc(c.date)}">`)}
+${fld('Schlagworte, mit Komma getrennt',`<input name="tags" value="${esc(c.tags)}" placeholder="Nachhaltigkeit, Erdorbit">`)}
+<p id="b-err" class="lbl" style="color:var(--acc)"></p>
+<div class="row"><button class="pri" type="submit">${ui.editB?'Speichern':'Beitrag hinzufügen'}</button>${ui.editB?'<button type="button" data-a="cancelB">Abbrechen</button>':''}</div>`}
+$('#b-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),d=Object.fromEntries(f);
+if(!String(d.text).trim()){$('#b-err').textContent='Bitte den Inhalt des Beitrags eintragen.';return}
+if(ui.editB)Object.assign(cb(ui.editB),d);else{let i=S.contribs.length+1;while(cb('b'+i))i++;S.contribs.push({id:'b'+i,...d})}
+ui.editB=null;save();beitraege()});
+
+/* ---------- Grundlagen ---------- */
+function grundlagen(){
+const ICONS=['world','planet','school','tractor','car','ambulance','building-store','users','rocket','recycle'];
+$('#s-card').innerHTML=`<h2 style="font-size:20px;margin-bottom:12px">Szenario: ${esc(S.name)}</h2><div class="two" style="gap:12px">
+<label class="field" style="display:block"><span>Name des Szenarios</span><input id="s-name" value="${esc(S.name)}"></label>
+<label class="field" style="display:block"><span>Kurzbeschreibung auf der Auswahlkarte</span><input id="s-kurz" value="${esc(S.kurz)}" placeholder="Was kannst du in der Schule bewirken?"></label>
+<label class="field" style="display:block"><span>Einleitung beim ersten Schritt (ein Satz)</span><input id="s-introKurz" value="${esc(S.introKurz)}"></label>
+<div class="row" style="flex-wrap:nowrap;align-items:flex-end"><label class="field" style="flex:1"><span>Symbol</span><select id="s-icon">${ICONS.map(i=>`<option${i===S.icon?' selected':''}>${i}</option>`).join('')}</select></label><label class="field" style="flex:1"><span>Startjahr</span><input type="number" id="s-jahr" value="${esc(S.startJahr)}"></label><label class="field" style="flex:1.4"><span>Kennzahl für Globus</span><select id="s-welt">${S.metrics.map(m=>`<option value="${esc(m.id)}"${m.id===S.weltKennzahl?' selected':''}>${esc(m.name)}</option>`).join('')}</select></label></div></div>
+<div class="field"><span style="font-size:13px;color:var(--mute)">Für welche Rollen? (keine Auswahl heißt: für alle und für Gruppen)</span><div class="row" style="margin-top:6px">${(S.roles||[]).map(r=>`<label class="row" style="gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px"><input type="checkbox" data-rolle="${esc(r.id)}" style="width:auto"${(S.rollen||[]).includes(r.id)?' checked':''}>${esc(r.name)}</label>`).join('')}</div></div>
+<div class="row">${L.scenarios.length>1?(ui.delSc?`<span>Szenario „${esc(S.name)}“ wirklich löschen?</span><button class="danger" data-a="delScYes">Ja, löschen</button><button data-a="delScNo">Abbrechen</button>`:'<button class="danger" data-a="delSc">Szenario löschen</button>'):''}</div>`;
+$('#s-subj').innerHTML=S.subjects.map(s=>`<div class="gr"><input data-s="name" data-id="${esc(s.id)}" value="${esc(s.name)}" aria-label="Name"><input data-s="role" data-id="${esc(s.id)}" value="${esc(s.role)}" placeholder="Rolle im Prozess" aria-label="Rolle"><button class="danger" data-a="delS" data-id="${esc(s.id)}" aria-label="Subjekt löschen">✕</button></div>`).join('');
+$('#s-met').innerHTML=S.metrics.map(m=>`<div class="gr gm"><input data-m="name" data-id="${esc(m.id)}" value="${esc(m.name)}" aria-label="Name"><input type="number" min="0" max="100" data-m="start" data-id="${esc(m.id)}" value="${m.start}" aria-label="Startwert"><select data-m="good" data-id="${esc(m.id)}" aria-label="Besser wenn"><option value="high"${m.good==='high'?' selected':''}>höher ist besser</option><option value="low"${m.good==='low'?' selected':''}>niedriger ist besser</option></select><button class="danger" data-a="delM" data-id="${esc(m.id)}" aria-label="Kennzahl löschen">✕</button></div>`).join('')}
+$('#v-grundlagen').addEventListener('input',e=>{const el=e.target;
+if(el.id==='s-name'){S.name=el.value;head()}else if(['s-kurz','s-introKurz','s-icon'].includes(el.id))S[el.id.slice(2)]=el.value;else if(el.id==='s-jahr')S.startJahr=Math.round(Number(el.value)||2026);else if(el.id==='s-welt')S.weltKennzahl=el.value;
+else if(el.dataset.rolle){const r=new Set(S.rollen||[]);el.checked?r.add(el.dataset.rolle):r.delete(el.dataset.rolle);S.rollen=[...r]}
+else if(el.dataset.s)subj(el.dataset.id)[el.dataset.s]=el.value;
+else if(el.dataset.m){const m=met(el.dataset.id);m[el.dataset.m]=el.dataset.m==='start'?clamp(Math.round(Number(el.value)||0),0,100):el.value}
+save()});
+
+/* ---------- Simulation ---------- */
+function startVals(){const v={};for(const m of S.metrics)v[m.id]=ui.simStart?.[m.id]??m.start;return v}
+function simNew(){ui.sim={cur:S.start&&node(S.start)?S.start:S.nodes[0]?.id,vals:startVals(),start:startVals(),hist:[],saved:false}}
+function origin(o,head){if(!o)return'';const ids=o.contribIds||(o.contribId?[o.contribId]:[]);
+return`<div class="orig"><p class="lbl" style="margin:0 0 2px">${head}</p>${ids.length?ids.map(id=>{const c=cb(id);return c?`<p style="margin:0 0 4px"><b>${esc(c.id)}</b> (${esc(subjName(c.subjectId))}, ${esc(c.format)}): ${esc(c.text)}</p>`:''}).join(''):'<p style="margin:0 0 4px;color:var(--acc)">Kein Beitrag zugeordnet</p>'}
+<p style="margin:0;color:var(--mute)">Subjekt: ${esc(subjName(o.subjectId))}${o.reason?' · Begründung: '+esc(o.reason):''}</p></div>`}
+function bars(v,s){return S.metrics.map(m=>{const d=Math.round(v[m.id]-s[m.id]);return`<div class="kz"><div class="h"><span>${esc(m.name)}</span><span>${Math.round(v[m.id])}${d?` <span style="color:var(--mute)">(${d>0?'+':''}${d})</span>`:''}</span></div><div class="bar"><i style="width:${v[m.id]}%"></i></div></div>`}).join('')}
+function simulation(){
+if(!S.nodes.length){$('#sim-main').innerHTML='<div class="card">Lege zuerst im Editor Knoten an.</div>';$('#sim-side').innerHTML='';$('#sim-runs').innerHTML='';return}
+if(!ui.sim)simNew();const sm=ui.sim,n=node(sm.cur);let h='';
+const last=sm.hist[sm.hist.length-1],lt=last&&S.trans.find(t=>t.id===last.t);
+h+=`<div class="card stage"><p class="lbl">Schritt ${sm.hist.length+1} · ${TY[n.type]}</p><h2>${esc(n.title)}</h2><p style="margin:0 0 16px">${esc(n.text)}</p>`;
+const out=outT(n.id);
+if(n.type==='ende'){h+=`<div class="note">Ende des Szenarios erreicht.</div>`}
+else if(!out.length){h+=`<div class="note" style="color:var(--acc)">Hier geht es nicht weiter: Der Knoten hat keinen ausgehenden Übergang. Im Editor ergänzen.</div>`}
+else if(n.type==='regel'){const hit=out.find(t=>condOk(t.cond,sm.vals));
+h+=`<div class="note">Regel prüft die Übergänge der Reihe nach:<br>${out.map(t=>`${condOk(t.cond,sm.vals)?'✓':'✗'} ${esc(t.label)} ${t.cond&&t.cond.m?'('+esc(condTxt(t.cond))+')':'(sonst)'}`).join('<br>')}</div>`+
+(hit?`<button class="opt pri" data-a="choose" data-id="${hit.id}">Regel anwenden: ${esc(hit.label)}</button>`:'<div class="note" style="color:var(--acc)">Keine Bedingung erfüllt. Im Editor einen Übergang ohne Bedingung als „sonst“ ergänzen.</div>')}
+else{h+=out.map(t=>condOk(t.cond,sm.vals)?`<button class="opt${out.length===1?' pri':''}" data-a="choose" data-id="${t.id}">${esc(t.label||'Weiter')}</button>`:`<div class="optx">${esc(t.label)} · nicht verfügbar, Bedingung ${esc(condTxt(t.cond))} nicht erfüllt</div>`).join('')}
+h+=`<div class="row" style="margin-top:8px">${sm.hist.length?'<button data-a="back">Schritt zurück</button>':''}<button data-a="restart">Neu starten</button></div></div>`;
+h+=`<div class="card" style="margin-top:16px"><h3 style="font-size:17px;margin-bottom:10px">Woher kommt das?</h3>${lt?origin(lt,'Letzte Wahl: '+esc(lt.label)):''}${origin(n,'Aktueller Knoten: '+esc(n.title))}</div>`;
+if(n.type==='ende'){h+=`<div class="card" style="margin-top:16px"><h3 style="font-size:17px;margin-bottom:10px">Auswertung des Durchlaufs</h3><div class="scroll"><table><thead><tr><th>Schritt</th><th>Von</th><th>Wahl</th><th>Beitrag</th><th>Subjekt</th><th>Begründung</th></tr></thead><tbody>
+${sm.hist.map((x,i)=>{const t=S.trans.find(y=>y.id===x.t);return`<tr><td class="n">${i+1}</td><td>${esc(node(x.from)?.title)}</td><td>${esc(t?.label)}</td><td>${esc(t?.contribId||'—')}</td><td>${esc(subjName(t?.subjectId))}</td><td>${esc(t?.reason||'—')}</td></tr>`}).join('')}</tbody></table></div>
+<div class="row" style="margin-top:12px">${sm.saved?'<span class="lbl" style="margin:0">Durchlauf gespeichert</span>':'<button class="pri" data-a="saveRun">Durchlauf zum Vergleich speichern</button>'}</div></div>`}
+$('#sim-main').innerHTML=h;
+$('#sim-side').innerHTML=`<div class="card"><h3 style="font-size:17px;margin-bottom:12px">Kennzahlen</h3>${bars(sm.vals,sm.start)}</div>
+<div class="card" style="margin-top:16px"><h3 style="font-size:17px;margin-bottom:4px">Startwerte</h3><p class="lbl">Ändern startet die Simulation neu. So lässt sich prüfen, wie Regeln auf andere Ausgangslagen reagieren.</p>
+${S.metrics.map(m=>`<label class="field" style="display:block"><span>${esc(m.name)}: <b id="sv-${esc(m.id)}">${sm.start[m.id]}</b></span><input type="range" min="0" max="100" step="1" data-sv="${esc(m.id)}" value="${sm.start[m.id]}" style="padding:0"></label>`).join('')}</div>
+<div class="card" style="margin-top:16px"><h3 style="font-size:17px;margin-bottom:8px">Bisheriger Pfad</h3>${sm.hist.length?'<ol style="padding-left:20px;margin:0;font-size:14px">'+sm.hist.map(x=>`<li>${esc(node(x.from)?.title)} → ${esc(S.trans.find(t=>t.id===x.t)?.label)}</li>`).join('')+'</ol>':'<p class="lbl">Noch keine Wahl getroffen</p>'}</div>`;
+$('#sim-runs').innerHTML=S.runs.length?`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="font-size:17px">Durchläufe vergleichen</h3><button data-a="clearRuns">Liste leeren</button></div><div class="scroll"><table><thead><tr><th>Nr</th><th>Ende</th><th>Pfad</th>${S.metrics.map(m=>`<th style="text-align:right">${esc(m.name)}</th>`).join('')}</tr></thead><tbody>
+${S.runs.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.end)}</td><td>${r.path.map(esc).join(' → ')}</td>${S.metrics.map(m=>`<td class="n">${r.vals[m.id]??'—'}${r.start[m.id]!==undefined&&r.start[m.id]!==m.start?` <span class="lbl">(Start ${r.start[m.id]})</span>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`:''}
+$('#v-simulation').addEventListener('input',e=>{const id=e.target.dataset.sv;if(!id)return;ui.simStart=ui.simStart||{};ui.simStart[id]=Number(e.target.value);simNew();simulation()});
+function choose(id){const t=S.trans.find(x=>x.id===id),sm=ui.sim;const v={...sm.vals};
+for(const m of S.metrics)v[m.id]=clamp(v[m.id]+(Number(t.effects?.[m.id])||0),0,100);
+sm.hist.push({from:sm.cur,t:id,prev:sm.vals});sm.vals=v;sm.cur=t.to;sm.saved=false;simulation()}
+
+/* ---------- Nachvollziehbarkeit ---------- */
+function pruefung(){
+const els=[...S.nodes.map(n=>({k:'n',o:n,name:TY[n.type]+' „'+n.title+'“'})),...S.trans.filter(needsTrace).map(t=>({k:'t',o:t,name:'Übergang „'+t.label+'“'}))];
+const ok=els.filter(x=>traced(x.o)).length,pct=els.length?Math.round(ok/els.length*100):0;
+const usedB=new Set([...S.nodes.flatMap(n=>n.contribIds||[]),...S.trans.map(t=>t.contribId).filter(Boolean)]);
+let paths=0;const walk=(id,seen)=>{if(paths>999)return;const n=node(id);if(!n)return;if(n.type==='ende'){paths++;return}if(seen.has(id))return;seen.add(id);for(const t of outT(id))walk(t.to,seen);seen.delete(id)};
+if(S.start)walk(S.start,new Set());
+const dead=S.nodes.filter(n=>n.type!=='ende'&&!outT(n.id).length);
+const reach=new Set();const q=[S.start];while(q.length){const id=q.pop();if(!id||reach.has(id))continue;reach.add(id);outT(id).forEach(t=>q.push(t.to))}
+const unreach=S.nodes.filter(n=>!reach.has(n.id));
+const kpi=(l,v,s)=>`<div class="kpi"><span class="lbl">${l}</span><b>${v}</b>${s?`<span class="lbl">${s}</span>`:''}</div>`;
+let h=`<h2 style="font-size:clamp(24px,2.6vw,32px);margin:0 0 6px">${pct}% der Szenarioentscheidungen sind auf ihren Ursprung rückführbar</h2>
+<p class="lbl" style="margin:0 0 16px">Rückführbar heißt: Beitrag, Subjekt und Begründung sind eingetragen. Geprüft werden alle Knoten sowie alle Übergänge, die eine Wahl, eine Regel oder eine Kennzahlwirkung enthalten.</p>
+<div class="kpis">${kpi('Rückführbare Elemente',ok+' von '+els.length)}${kpi('Genutzte Beiträge',usedB.size+' von '+S.contribs.length)}${kpi('Entscheidungspunkte',S.nodes.filter(n=>n.type==='entscheidung').length,S.nodes.filter(n=>n.type==='regel').length+' Regeln')}${kpi('Mögliche Pfade bis zum Ende',paths>999?'über 999':paths)}${kpi('Sackgassen',dead.length)}${kpi('Nicht erreichbare Knoten',unreach.length)}</div>`;
+const gaps=els.filter(x=>!traced(x.o));
+h+=`<div class="two" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px"><div class="card"><h3 style="font-size:17px;margin-bottom:10px">Fehlende Herkunft</h3>${gaps.length?gaps.map(x=>{const miss=[!((x.o.contribIds&&x.o.contribIds.length)||x.o.contribId)&&'Beitrag',!x.o.subjectId&&'Subjekt',!String(x.o.reason||'').trim()&&'Begründung'].filter(Boolean);return`<button class="list-t" data-a="goto" data-k="${x.k}" data-id="${x.o.id}">${esc(x.name)} <span class="chip warn">fehlt: ${miss.join(', ')}</span></button>`}).join(''):'<p>Alles vollständig.</p>'}</div>
+<div class="card"><h3 style="font-size:17px;margin-bottom:10px">Struktur</h3>${dead.length||unreach.length?[...dead.map(n=>({n,t:'Sackgasse'})),...unreach.map(n=>({n,t:'nicht erreichbar'}))].map(x=>`<button class="list-t" data-a="goto" data-k="n" data-id="${x.n.id}">${esc(x.n.title)} <span class="chip warn">${x.t}</span></button>`).join(''):'<p>Jeder Knoten ist erreichbar und führt weiter.</p>'}
+<h3 style="font-size:17px;margin:16px 0 10px">Beiträge je Subjekt</h3>${S.subjects.map(s=>`<p style="margin:0 0 4px;font-size:14px">${esc(s.name)}: ${S.contribs.filter(c=>c.subjectId===s.id).length} Beiträge, ${[...S.nodes,...S.trans].filter(o=>o.subjectId===s.id).length} verantwortete Elemente</p>`).join('')}</div></div>`;
+$('#p-out').innerHTML=h}
+
+/* ---------- Mitspielen ---------- */
+const better=(m,d)=>(m.good==='low'?-d:d)>0;
+const strength=d=>{const a=Math.abs(d);return a>15?'stark':a>5?'spürbar':'leicht'};
+const arrows=d=>(d>0?'↑':'↓').repeat(Math.abs(d)>15?3:Math.abs(d)>5?2:1);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ic=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${esc(n)}"/></svg>`;
+const WK={'sehr wahrscheinlich':3,'wahrscheinlich':2,'möglich':1};
+const wkBadge=w=>{w=w||'wahrscheinlich';const n=WK[w]||2;return`<span class="wk" title="Wie wahrscheinlich diese Folge ist">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}<span>${esc(w)}</span></span>`};
+const AVC=['#5a63e0','#1f9e75','#d8742a','#c24a7a','#3a8bd4','#7a5ac8'];
+const PREF_KEY='szen.prefs';let pref={};try{pref=JSON.parse(localStorage.getItem(PREF_KEY))||{}}catch(e){}
+function applyPref(){const r=document.documentElement;['big','contrast','less','still'].forEach(k=>r.classList.toggle('p-'+k,!!pref[k]))}
+applyPref();
+const riskId=()=>met(S.weltKennzahl)?S.weltKennzahl:(S.metrics.find(m=>m.good==='low')||S.metrics[0])?.id;
+const proj=(r,n)=>clamp(r+(r>=60?1:r>=50?.3:-.6)*n,0,100);
+const svcState=(s,r)=>{const d=r-s.ab;return d>=15?3:d>=5?2:d>=0?1:0};
+const SST=['läuft normal','vielleicht gestört','wahrscheinlich gestört','sehr wahrscheinlich gestört'];
+const lvl=r=>r<30?'wenig':r<50?'mittel':r<70?'viel':'sehr viel';
+const trn=id=>S.trans.find(t=>t.id===id);
+function gl(text){let h=esc(text);for(const g of S.glossar||[]){const w=esc(g.wort);if(!w)continue;let i=-1,from=0;
+while((i=h.indexOf(w,from))>=0){if(h.lastIndexOf('<button',i)>h.lastIndexOf('</button>',i)||h.lastIndexOf('<',i)>h.lastIndexOf('>',i)){from=i+w.length;continue}break}
+if(i<0)continue;h=h.slice(0,i)+`<button class="term" data-a="p" data-p="gl" data-g="${w}">${w}</button>`+h.slice(i+w.length)}return h}
+function chips(eff){const h=S.metrics.map(m=>{const d=Math.round(Number(eff?.[m.id])||0);if(!d)return'';const g=better(m,d);
+return`<span class="ef ${g?'good':'bad'}">${ic(m.icon||'adjustments')}${esc(m.name)} <b aria-hidden="true">${arrows(d)}</b><span class="sr">${d>0?'steigt':'sinkt'} ${strength(d)}, das ist ${g?'besser':'schlechter'}</span></span>`}).join('');
+return h||`<span class="ef">${ic('minus')}keine direkte Wirkung</span>`}
+function waage(eff){let pro=0,con=0;for(const m of S.metrics){const d=Number(eff?.[m.id])||0;if(!d)continue;if(better(m,d))pro+=Math.abs(d);else con+=Math.abs(d)}
+if(!pro&&!con)return'';const a=clamp((con-pro)/(pro+con)*16,-16,16);
+return`<div class="waage" role="img" aria-label="Waage: ${pro>con?'die Vorteile überwiegen':con>pro?'die Nachteile überwiegen':'Vor- und Nachteile sind ausgeglichen'}"><span class="wl good">Vorteile</span><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M100 24 L86 66 L114 66 Z" fill="var(--line2)"/><g transform="rotate(${a} 100 24)"><line x1="28" y1="24" x2="172" y2="24" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="24" r="5" fill="var(--ink)"/><line x1="40" y1="24" x2="40" y2="40" stroke="var(--mute)" stroke-width="2"/><line x1="160" y1="24" x2="160" y2="40" stroke="var(--mute)" stroke-width="2"/><g transform="rotate(${-a} 40 40)"><path d="M16 40 h48 a24 13 0 0 1 -48 0z" fill="var(--good)"/></g><g transform="rotate(${-a} 160 40)"><path d="M136 40 h48 a24 13 0 0 1 -48 0z" fill="var(--acc)"/></g></g></svg><span class="wl bad">Nachteile</span></div>`}
+function quote(id,full){const c=cb(id);if(!c)return'';const s=subj(c.subjectId);const k=Math.max(0,S.subjects.indexOf(s));
+return`<figure class="qt"><span class="av" style="background:${AVC[k%AVC.length]}" aria-hidden="true">${esc((s?.name||'?').slice(0,1))}</span><div><blockquote>„${esc(full?c.text:short(c.text,105))}“</blockquote><figcaption>${esc(s?.name||'Beteiligung')} · ${esc(c.format||'Beteiligung')}</figcaption></div></figure>`}
+function mini(from,to){return`<div class="minis">${S.metrics.map(m=>{const a=Math.round(from[m.id]),b=Math.round(to[m.id]),d=b-a,g=better(m,d);
+return`<div class="mini">${ic(m.icon||'adjustments')}<div class="mi"><div class="mh"><span>${esc(m.name)}</span><b>${b}</b></div><div class="tr"><i class="old" style="width:${Math.max(a,b)}%"></i><i class="new" style="width:${b}%"></i></div>${d?`<span class="dl ${g?'good':'bad'}">${ic(g?'check':'alert-triangle')}${d>0?'+':''}${d} · ${g?'besser':'schlechter'}</span>`:''}</div></div>`}).join('')}</div>`}
+const vals0=()=>Object.fromEntries(S.metrics.map(m=>[m.id,m.start]));
+function pNew(keep){const o=ui.play;ui.play={phase:'start',mode:null,role:null,cur:S.start&&node(S.start)?S.start:S.nodes[0]?.id,vals:vals0(),start:vals0(),hist:[],votes:{},tie:null,err:'',preview:0,run:false,rated:''};
+if(keep&&o&&o.mode){ui.play.mode=o.mode;ui.play.role=o.role;ui.play.phase='step'}}
+const pYear=()=>(Number(S.startJahr)||2026)+ui.play.hist.reduce((s,x)=>s+(Number(trn(x.t)?.jahre)||0),0);
+const showsFolge=t=>!!(t.folge||t.kurz||Object.values(t.effects||{}).some(x=>Number(x))||['entscheidung','regel'].includes(node(t.from)?.type));
+const roleState=(ro,r)=>Math.max(0,...(ro.services||[]).map(id=>{const s=(S.services||[]).find(x=>x.id===id);return s?svcState(s,r):0}));
+
+/* Kopfleiste mit Jahr */
+function topbar(){const p=ui.play,y0=Number(S.startJahr)||2026,span=30,y=pYear(),yp=y+(p.phase==='ende'?p.preview:0),pc=v=>clamp((v-y0)/span*100,0,100);
+let acc=y0;const dots=p.hist.map(x=>{acc+=Number(trn(x.t)?.jahre)||0;return`<i class="yd" style="left:${pc(acc)}%"></i>`}).join('');
+const ticks=[];for(let k=0;k<=span;k+=5)ticks.push(y0+k);const ro=(S.roles||[]).find(r=>r.id===p.role);
+$('#ptop').innerHTML=`<div class="ybar" role="img" aria-label="Zeitleiste: Wir sind im Jahr ${yp}"><span class="ylab">${ic('calendar')}<span>Jahr</span></span><div class="yw"><div class="ytrack"><i class="yfill" style="width:${pc(y)}%"></i>${yp>y?`<i class="yprev" style="left:${pc(y)}%;width:${pc(yp)-pc(y)}%"></i>`:''}<i class="yd" style="left:0"></i>${dots}<span class="ynow" style="left:${clamp(pc(yp),4,96)}%">${yp}</span></div><div class="yticks">${ticks.map(v=>`<span style="left:${pc(v)}%">${v}</span>`).join('')}</div></div></div>
+<div class="ptools">${p.mode?`<span class="chip2">${ic(p.mode==='solo'?'user':'users-group')}${p.mode==='solo'?'Allein':'Gruppe'}</span>`:''}${ro?`<span class="chip2">${ic(ro.icon)}${esc(ro.name)}</span>`:''}
+<button data-a="p" data-p="speak">${ic('volume')}<span>Vorlesen</span></button><button data-a="p" data-p="a11y" aria-expanded="${!!ui.a11y}">${ic('accessible')}<span>Ansicht</span></button>${p.phase!=='start'?`<button data-a="p" data-p="new">${ic('refresh')}<span>Neu</span></button>`:''}</div>`}
+function a11yPanel(){const el=$('#a11y');el.hidden=!ui.a11y;if(!ui.a11y)return;
+el.innerHTML=[['big','text-size','Große Schrift'],['contrast','contrast','Starker Kontrast'],['less','eye-off','Weniger Text'],['still','player-play','Bewegung aus']].map(([k,i,l])=>`<label class="tog"><input type="checkbox" data-pref="${k}"${pref[k]?' checked':''}>${ic(i)}<span>${l}</span></label>`).join('')}
+$('#a11y').addEventListener('change',e=>{const k=e.target.dataset.pref;if(!k)return;pref[k]=e.target.checked;try{localStorage.setItem(PREF_KEY,JSON.stringify(pref))}catch(x){}applyPref();worldRender()});
+
+/* Welt: Globus und Karte */
+const WD={mode:'globe'},GL={};let LAND=null;
+try{fetch('lib/land-110m.json').then(r=>r.json()).then(t=>{LAND=topojson.feature(t,t.objects.land);GL.key='';worldRender()}).catch(()=>{})}catch(e){}
+function paintMap(ctx,W,H,st){ctx.fillStyle='#1d4ea0';ctx.fillRect(0,0,W,H);if(typeof d3==='undefined')return;
+const pr=d3.geoEquirectangular().fitSize([W,H],{type:'Sphere'}),path=d3.geoPath(pr,ctx);
+ctx.beginPath();path(d3.geoGraticule10());ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=Math.max(.6,W/1600);ctx.stroke();
+if(LAND){ctx.beginPath();path(LAND);ctx.fillStyle='#8fd6a4';ctx.fill();ctx.strokeStyle='rgba(20,70,45,.45)';ctx.lineWidth=Math.max(.6,W/1400);ctx.stroke()}
+(S.services||[]).forEach((s,i)=>{const k=st[i];if(!k)return;const a=[0,.35,.5,.66][k];
+if(!s.regions||!s.regions.length){ctx.fillStyle=`rgba(255,140,70,${a*.28})`;ctx.fillRect(0,0,W,H);return}
+for(const[lon,lat,rad]of s.regions){const[x,y]=pr([lon,lat]),R=rad/360*W,g=ctx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,`rgba(255,80,40,${a})`);g.addColorStop(1,'rgba(255,80,40,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill()}})}
+function globeInit(){if(GL.tried)return;GL.tried=true;const host=$('#wglobe');
+try{if(typeof THREE==='undefined')throw new Error('kein 3D');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));host.appendChild(R.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.set(0,.5,3.7);
+sc.add(new THREE.AmbientLight(0xffffff,.7));const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(3,2,4);sc.add(dl);
+const cv=document.createElement('canvas');cv.width=2048;cv.height=1024;const tex=new THREE.CanvasTexture(cv);
+const grp=new THREE.Group();grp.add(new THREE.Mesh(new THREE.SphereGeometry(1,64,48),new THREE.MeshPhongMaterial({map:tex,shininess:6})));sc.add(grp);
+const atm=new THREE.Mesh(new THREE.SphereGeometry(1.09,48,32),new THREE.MeshBasicMaterial({color:0x7fb2ff,transparent:true,opacity:.14,side:THREE.BackSide}));sc.add(atm);
+const shell=(n,a,b)=>{const p=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*2-1,th=Math.random()*Math.PI*2,rr=a+Math.pow(Math.random(),1.5)*b,s=Math.sqrt(1-u*u);p[i*3]=rr*s*Math.cos(th);p[i*3+1]=rr*u*.9;p[i*3+2]=rr*s*Math.sin(th)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));return g};
+const dg=shell(1800,1.1,.55),sg=shell(90,1.16,.3),orb=new THREE.Group();
+orb.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0xffa47a,size:.022})));orb.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0x9fe8ff,size:.055})));sc.add(orb);
+const ctl=THREE.OrbitControls?new THREE.OrbitControls(cam,R.domElement):null;if(ctl){ctl.enableZoom=false;ctl.enablePan=false;ctl.enableDamping=true;ctl.rotateSpeed=.6}
+Object.assign(GL,{ok:true,R,sc,cam,tex,cv,grp,orb,dg,sg,atm,ctl,cur:600,target:600,scur:90,starget:90});
+const fit=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const roG=new ResizeObserver(fit);roG.observe(host);fit();
+const loop=()=>{GL.raf=requestAnimationFrame(loop);if($('#v-spielen').hidden||WD.mode!=='globe')return;
+const still=pref.still||matchMedia('(prefers-reduced-motion: reduce)').matches,k=still?1:.05;
+if(!still){grp.rotation.y+=.0016;orb.rotation.y+=.0025}GL.cur+=(GL.target-GL.cur)*k;GL.scur+=(GL.starget-GL.scur)*k;
+dg.setDrawRange(0,Math.round(GL.cur));sg.setDrawRange(0,Math.round(GL.scur));if(ctl)ctl.update();R.render(sc,cam)};loop();
+}catch(e){GL.ok=false;WD.mode='map';$('#wt-globe').hidden=true}}
+function mapDraw(st){const c=$('#mapc'),w=$('#wmap').clientWidth||360,h=Math.round(w/2),dpr=Math.min(2,window.devicePixelRatio||1);
+c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+try{paintMap(ctx,w,h,st)}catch(e){}
+const glob=[],mk=[];(S.services||[]).forEach((s,i)=>{if(!st[i])return;if(!s.regions||!s.regions.length)glob.push(`<span class="mk glob s${st[i]}">${ic(s.icon)}${esc(s.name)}: weltweit</span>`);
+else s.regions.forEach(([lon,lat])=>mk.push(`<span class="mk s${st[i]}" style="left:${(lon+180)/360*100}%;top:${(90-lat)/180*h}px" title="${esc(s.name)}">${ic(s.icon)}</span>`))});
+$('#mapmk').innerHTML=mk.join('')+(glob.length?`<div style="margin-top:${h+6}px;position:absolute;top:0;left:0">${glob.join('')}</div>`:'');
+$('#wmap').style.minHeight=(h+(glob.length?44:4))+'px'}
+new ResizeObserver(()=>{if(WD.mode==='map'&&!$('#v-spielen').hidden)worldRender()}).observe($('#wmap'));
+function worldRender(){if(!ui.play)return;const p=ui.play,n=p.phase==='ende'?p.preview:0,r=proj(p.vals[riskId()]??50,n),sv=S.services||[],st=sv.map(s=>svcState(s,r));
+globeInit();$('#wglobe').hidden=WD.mode!=='globe';$('#wmap').hidden=WD.mode!=='map';$('#wt-globe').classList.toggle('on',WD.mode==='globe');$('#wt-map').classList.toggle('on',WD.mode==='map');
+if(GL.ok){GL.target=150+r*16;GL.starget=Math.round(90*(1-r/115));const key=st.join('')+(LAND?'L':'');if(GL.key!==key){GL.key=key;paintMap(GL.cv.getContext('2d'),2048,1024,st);GL.tex.needsUpdate=true}
+GL.atm.material.color.set(st.some(x=>x>=2)?0xff9a70:0x7fb2ff)}
+if(WD.mode==='map')mapDraw(st);
+$('#wstat').innerHTML=`<div class="deb"><span>${ic('satellite')} Weltraumschrott ${p.phase==='ende'&&n?'in '+n+' Jahren':''}</span><b>${lvl(r)}</b></div><div class="wtr"><i style="width:${Math.max(4,r)}%"></i></div>
+<div class="wsv">${sv.map((s,i)=>`<div class="ws s${st[i]}">${ic(st[i]?s.icon:'check')}<div>${esc(s.name)}<em>${SST[st[i]]}</em></div></div>`).join('')}</div>`}
+
+/* Infoboxen */
+const dlg=$('#dlg');
+function openDlg(html){$('#dlgc').innerHTML=html+`<div class="navrow"><button class="pri" data-a="p" data-p="close">${ic('check')}Verstanden</button></div>`;
+if(dlg.showModal){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}else dlg.setAttribute('open','');setTimeout(()=>$('#dlgc button.pri')?.focus(),30)}
+function closeDlg(){if(dlg.close)try{dlg.close()}catch(e){}dlg.removeAttribute('open')}
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
+function infoTrans(t){const p=ui.play,r=p.vals[riskId()],v={...p.vals};for(const m of S.metrics)v[m.id]=clamp(v[m.id]+(Number(t.effects?.[m.id])||0),0,100);
+const st0=(S.services||[]).map(s=>svcState(s,r)),st1=(S.services||[]).map(s=>svcState(s,v[riskId()]));
+const ch=(S.services||[]).map((s,i)=>st1[i]!==st0[i]?`<span class="ef ${st1[i]<st0[i]?'good':'bad'}">${ic(s.icon)}${esc(s.name)}: ${SST[st1[i]]}</span>`:'').join('');
+return`<span class="kick">${ic('info-circle')} Infobox</span><h2 id="dlg-t">${esc(t.label)}</h2>
+<div class="ibox"><h3>${ic('player-play')} Was passiert genau?</h3><p>${gl(t.folge||t.kurz||node(t.to)?.text||'')}</p>${t.jahre?`<p class="hint" style="margin:6px 0 0">${ic('hourglass')} Dauert etwa ${esc(t.jahre)} ${Number(t.jahre)===1?'Jahr':'Jahre'}</p>`:''}</div>
+<div class="ibox"><h3>${ic('sparkles')} Mögliche Folgen ${wkBadge(t.wk)}</h3><div class="effs">${chips(t.effects)}</div>
+${S.metrics.map(m=>{const d=Math.round(Number(t.effects?.[m.id])||0);return d?`<p class="say ${better(m,d)?'good':'bad'}">${esc(m.name)} ${d>0?'steigt':'sinkt'} ${strength(d)}: ${better(m,d)?'das ist besser':'das ist schlechter'}.</p>`:''}).join('')}
+${ch?`<p style="margin:10px 0 6px;font-weight:600">Auf der Erde:</p><div class="effs">${ch}</div>`:''}</div>
+${t.contribId||t.reason?`<div class="ibox"><h3>${ic('quote')} Woher kommt die Idee?</h3>${quote(t.contribId,true)}${t.reason?`<p class="hint" style="margin:8px 0 0">${esc(t.reason)}</p>`:''}</div>`:''}
+${t.wissen?`<div class="ibox tip"><h3>${ic('bulb')} Wusstest du?</h3><p>${gl(t.wissen)}</p></div>`:''}`}
+function infoRole(ro,r){const st=roleState(ro,r);const hits=(ro.services||[]).map(id=>(S.services||[]).find(s=>s.id===id)).filter(Boolean).map(s=>({s,k:svcState(s,r)}));
+return`<span class="kick">${ic(ro.icon)} Rolle</span><h2 id="dlg-t">${esc(ro.name)}</h2>${hits.filter(x=>x.k).map(x=>`<div class="ibox"><h3>${ic(x.s.icon)} ${esc(x.s.name)}: ${SST[x.k]}</h3><p>${esc(ro.texte?.[x.s.id]||x.s.text)}</p></div>`).join('')||`<div class="ibox"><h3>${ic('check')} Kaum betroffen</h3><p>${esc(ro.gut||'Im Alltag ändert sich wenig.')}</p></div>`}`}
+function impact(vals,n){const p=ui.play,r=proj(vals[riskId()],n);
+if(p.mode==='solo'){const ro=(S.roles||[]).find(x=>x.id===p.role);if(!ro)return'';
+const hits=(ro.services||[]).map(id=>(S.services||[]).find(s=>s.id===id)).filter(Boolean).map(s=>({s,k:svcState(s,r)})).filter(x=>x.k).sort((a,b)=>b.k-a.k);const w=hits[0];
+return`<div class="me s${w?w.k:0}">${ic(ro.icon,'lg')}<div><span class="kick" style="color:inherit">Für dich als ${esc(ro.name)}${n?' in '+n+' Jahren':''}</span><p>${esc(w?(ro.texte?.[w.s.id]||w.s.text):(ro.gut||'Im Alltag ändert sich für dich wenig.'))}</p>${hits.length>1?`<p class="hint" style="margin:6px 0 0">Außerdem: ${hits.slice(1).map(x=>esc(x.s.name)+' '+SST[x.k]).join(', ')}</p>`:''}</div></div>`}
+return`<div class="card2"><h3 class="sm">${ic('users')} Für wen ändert sich was?</h3><div class="roles">${(S.roles||[]).map(ro=>{const k=roleState(ro,r);return`<button class="role s${k}" data-a="p" data-p="roleinfo" data-id="${esc(ro.id)}" data-n="${n}">${ic(k?'alert-triangle':'check')}<b>${esc(ro.name)}</b><span>${k>=2?'stark betroffen':k?'etwas betroffen':'kaum betroffen'}</span></button>`}).join('')}</div></div>`}
+
+/* Bildschirme */
+function optCard(t){const p=ui.play;
+if(!condOk(t.cond,p.vals))return`<article class="oc no"><div class="oh"><h3>${esc(t.label)}</h3>${ic('eye-off')}</div><p class="ok">Geht gerade nicht: Dafür müsste ${esc(condTxt(t.cond))} gelten, jetzt ist es ${Math.round(p.vals[t.cond.m])}.</p></article>`;
+let act;if(p.mode==='gruppe'){const n=p.votes[t.id]||0;act=`<div class="vote"><button data-a="p" data-p="vm" data-id="${t.id}" aria-label="Eine Stimme weniger für ${esc(t.label)}">${ic('minus')}</button><b>${n}</b><button data-a="p" data-p="vp" data-id="${t.id}" aria-label="Eine Stimme mehr für ${esc(t.label)}">${ic('plus')}</button><span>Stimmen</span></div>${p.tie&&p.tie.includes(t.id)?`<button class="pri" data-a="p" data-p="choose" data-id="${t.id}">${ic('check')}Diese nehmen</button>`:''}`}
+else act=`<button class="pri" data-a="p" data-p="choose" data-id="${t.id}">${ic('check')}Das wähle ich</button>`;
+return`<article class="oc"><div class="oh"><h3>${esc(t.label)}</h3>${t.jahre?`<span class="tag" title="So lange dauert es">${ic('hourglass')}${esc(t.jahre)} J.</span>`:''}</div>${t.kurz?`<p class="ok">${gl(t.kurz)}</p>`:''}
+<div class="effs">${chips(t.effects)}</div>${waage(t.effects)}<div>${wkBadge(t.wk)}</div>${quote(t.contribId)}
+<div class="oact"><button data-a="p" data-p="info" data-id="${t.id}">${ic('info-circle')}Infobox</button>${act}</div></article>`}
+function play(){const el=$('#play');
+if(!S.nodes.length){el.innerHTML='<div class="card2">Noch kein Szenario vorhanden. Lege es in der Werkstatt an.</div>';return}
+if(!ui.play||!node(ui.play.cur))pNew();const p=ui.play;let h='';
+const back=p.hist.length?`<button data-a="p" data-p="back">${ic('arrow-left')}Zurück</button>`:'';
+if(p.phase==='start'){
+h=`<span class="kick">${ic('planet')} Mitmach-Simulation</span><h2 tabindex="-1">${esc(L.titel)}</h2><p class="lead">${gl(L.introKurz)}</p>
+<p class="q">Wie möchtest du spielen?</p><div class="tiles2"><button class="tile" data-a="p" data-p="mode" data-m="solo">${ic('user','lg')}<b>Allein</b><span>Du entscheidest selbst</span></button><button class="tile" data-a="p" data-p="mode" data-m="gruppe">${ic('users-group','lg')}<b>In der Gruppe</b><span>Ihr stimmt gemeinsam ab, zum Beispiel im Workshop</span></button></div>`}
+else if(p.phase==='rolle'){
+h=`<span class="kick">${ic('user')} Deine Rolle</span><h2 tabindex="-1">Wer bist du?</h2><p class="lead">Wir zeigen dir, was die Folgen für dich bedeuten.</p>
+<div class="tiles">${(S.roles||[]).map(r=>`<button class="tile" data-a="p" data-p="role" data-id="${esc(r.id)}">${ic(r.icon,'lg')}<b>${esc(r.name)}</b></button>`).join('')}</div><div class="navrow"><button data-a="p" data-p="new">${ic('arrow-left')}Zurück</button></div>`}
+else if(p.phase==='wahl'){const ro=(S.roles||[]).find(r=>r.id===p.role);
+const fits=sc=>!(sc.rollen||[]).length||!p.role||sc.rollen.includes(p.role);
+const list=L.scenarios.filter(fits).filter(sc=>sc.nodes.length).sort((a,b)=>((b.rollen||[]).includes(p.role)?1:0)-((a.rollen||[]).includes(p.role)?1:0));
+const roleIcons=sc=>(sc.rollen||[]).length?sc.rollen.map(id=>(S.roles||[]).find(r=>r.id===id)).filter(Boolean).map(r=>`<span class="tag">${ic(r.icon)}${esc(r.name)}</span>`).join(''):`<span class="tag">${ic('users')}für alle</span>`;
+h=`<span class="kick">${ic('map')} Szenario wählen</span><h2 tabindex="-1">${ro?'Was kannst du als '+esc(ro.name)+' tun?':'Worüber wollt ihr entscheiden?'}</h2><p class="lead">${ro?'Oben steht dein eigenes Szenario. Darunter das große Szenario für die ganze Gesellschaft.':'Wählt ein Szenario für eure Gruppe.'}</p>
+<div class="ocs">${list.map(sc=>`<button class="oc tile" style="align-items:flex-start;text-align:left;min-height:0" data-a="p" data-p="scen" data-id="${esc(sc.id)}">${ic(sc.icon||'planet','lg')}<b>${esc(sc.name)}</b><span>${esc(sc.kurz)}</span><span class="row" style="gap:6px">${roleIcons(sc)}</span></button>`).join('')}</div>
+<div class="navrow"><button data-a="p" data-p="${p.mode==='solo'&&(S.roles||[]).length?'backrole':'new'}">${ic('arrow-left')}Zurück</button></div>`}
+else if(p.phase==='step'){const n=node(p.cur),out=outT(n.id);
+h=`${!p.hist.length&&S.introKurz?`<div class="note2" style="display:flex;gap:10px;align-items:center">${ic(S.icon||'planet')}<span>${gl(S.introKurz)}</span></div>`:''}<span class="kick">${ic(n.type==='entscheidung'?'scale':n.type==='regel'?'adjustments':'planet')} Schritt ${p.hist.length+1}</span><h2 tabindex="-1">${esc(n.title)}</h2>${n.text?`<p class="lead">${gl(n.text)}</p>`:''}`;
+if(n.type==='entscheidung'){h+=`<p class="q">${p.mode==='gruppe'?'Stimmt ab: Wer ist wofür?':'Wofür entscheidest du dich?'}</p><div class="ocs">${out.map(optCard).join('')}</div>`;
+if(p.mode==='gruppe')h+=`${p.tie?`<div class="note2">${ic('scale')} Gleichstand. Besprecht es kurz und tippt bei einer Möglichkeit auf „Diese nehmen“.</div>`:''}${p.err?`<p class="say bad">${esc(p.err)}</p>`:''}<button class="pri big" data-a="p" data-p="tally">${ic('users-group')}Abstimmung auswerten</button>`}
+else if(n.type==='regel'){const hit=out.find(t=>condOk(t.cond,p.vals)),c=out.find(t=>t.cond&&t.cond.m&&met(t.cond.m))?.cond;
+h+=`<div class="card2"><h3 class="sm">${ic('adjustments')} Hier entscheidet die Lage, nicht du</h3>`;
+if(c){const v=Math.round(p.vals[c.m]);h+=`<div class="gauge" role="img" aria-label="${esc(met(c.m).name)} ist ${v}, die Grenze liegt bei ${esc(c.v)}"><div class="gt"><i class="${condOk(c,p.vals)?'hot':''}" style="width:${v}%"></i><span class="gl" style="left:${clamp(Number(c.v),0,100)}%"><em>Grenze ${esc(c.v)}</em></span><span class="gv" style="left:${v}%">${v}</span></div><div class="gn">${ic(met(c.m).icon||'adjustments')} ${esc(met(c.m).name)}</div></div>`}
+h+=out.map(t=>`<div class="rc${t===hit?' on':''}">${ic(t===hit?'check':'x')}<div><b>${esc(t.label)}</b><small>${t.cond&&t.cond.m?'wenn '+esc(condTxt(t.cond)):'sonst'}</small></div></div>`).join('')+`</div>`;
+h+=(hit?`<button class="pri big" data-a="p" data-p="choose" data-id="${hit.id}">${ic('arrow-right')}Folgen ansehen</button>`:'<p>Für diese Lage sieht das Szenario noch nichts vor.</p>')+`<div style="margin-top:14px">${quote((n.contribIds||[])[0])}</div>`}
+else if(out.length)h+=`<button class="pri big" data-a="p" data-p="choose" data-id="${out[0].id}">${ic('arrow-right')}Weiter</button>`;
+else h+='<p>Hier endet das Szenario noch ohne Ergebnis.</p>';
+h+=`<div class="card2" style="margin-top:20px"><h3 class="sm">${ic('chart-dots')}So steht es gerade</h3>${mini(p.vals,p.vals)}</div><div class="navrow">${back}</div>`}
+else if(p.phase==='folge'){const x=p.hist[p.hist.length-1],t=trn(x.t),n=node(t.to),rule=node(t.from)?.type==='regel';
+h=`<span class="kick">${ic(rule?'adjustments':'check')} ${rule?'Die Lage hat entschieden':p.mode==='gruppe'?'Eure Wahl':'Deine Wahl'}: ${esc(t.label)}</span><h2 tabindex="-1">Das passiert</h2><p class="lead">${gl(t.kurz||t.folge||n.text)}</p>
+<div class="tags">${Number(t.jahre)?`<span class="tag">${ic('hourglass')}${esc(t.jahre)} ${Number(t.jahre)===1?'Jahr':'Jahre'} vergehen · jetzt ${pYear()}</span>`:''}${wkBadge(t.wk)}</div>`;
+if(x.votes){const os=outT(t.from),tot=os.reduce((s,o)=>s+(x.votes[o.id]||0),0)||1;h+=`<div class="card2"><h3 class="sm">${ic('users-group')}So hat die Gruppe abgestimmt</h3>${os.map(o=>`<div class="vb${o.id===t.id?' win':''}"><span>${esc(o.label)}</span><div class="tr"><i class="new" style="width:${(x.votes[o.id]||0)/tot*100}%"></i></div><b>${x.votes[o.id]||0}</b></div>`).join('')}</div>`}
+h+=`<div class="card2"><h3 class="sm">${ic('sparkles')}So verändern sich die Werte</h3>${mini(x.prev,x.vals)}</div>${impact(x.vals,0)}
+<div class="navrow"><button class="pri big" data-a="p" data-p="next">${ic(n.type==='ende'?'flag':'arrow-right')}${n.type==='ende'?'Zum Ergebnis':'Weiter'}</button><button data-a="p" data-p="info" data-id="${t.id}">${ic('info-circle')}Infobox</button>${back}</div>`}
+else{const n=node(p.cur),y=pYear(),r=proj(p.vals[riskId()],p.preview),sv=S.services||[];
+if(!p.run){S.runs.push({end:n.title,path:p.hist.map(x=>trn(x.t)?.label||''),vals:Object.fromEntries(Object.entries(p.vals).map(([k,v])=>[k,Math.round(v)])),start:p.start});p.run=true;save()}
+const steps=p.hist.map(x=>trn(x.t)).filter(t=>t&&showsFolge(t));
+h=`<div class="endban">${ic('flag','lg')}<div><span class="kick">Ergebnis im Jahr ${y}</span><h2 tabindex="-1">${esc(n.title)}</h2><p class="lead">${gl(n.text)}</p></div></div>
+<div class="card2"><h3 class="sm">${ic('hourglass')}Blick in die Zukunft</h3><p class="hint">Was kann mit hoher Wahrscheinlichkeit passieren, wenn es so weitergeht? Tippe auf ein Jahr.</p>
+<div class="seg" role="group" aria-label="Zeitsprung">${[0,5,10,20].map(k=>`<button data-a="p" data-p="prev" data-n="${k}" class="${p.preview===k?'on':''}" aria-pressed="${p.preview===k}">${k?'+'+k+' Jahre':'Jetzt'}<small>${y+k}</small></button>`).join('')}</div>
+<div class="svcs">${sv.map(s=>{const k=svcState(s,r);return`<div class="svc s${k}">${ic(k?s.icon:'check')}<div><b>${esc(s.name)}</b><em>${SST[k]}</em><span>${k?esc(s.text):'funktioniert weiter'}</span></div></div>`}).join('')}</div></div>
+${impact(p.vals,p.preview)}
+<div class="card2"><h3 class="sm">${ic('map')}${p.mode==='gruppe'?'Euer':'Dein'} Weg</h3><ol class="path">${steps.map((t,i)=>`<li><span>${i+1}. ${esc(node(t.from)?.title)}</span><b>${esc(t.label)}</b><div class="effs">${chips(t.effects)}</div></li>`).join('')}</ol></div>
+<div class="card2"><h3 class="sm">${ic('flag')}Alle möglichen Ausgänge</h3><div class="ends">${S.nodes.filter(e=>e.type==='ende').map(e=>`<div class="end${e.id===n.id?' on':''}">${ic(e.id===n.id?'check':'flag')}<div>${e.id===n.id?'<small class="hint" style="display:block;margin:0">Euer Ergebnis</small>'.replace('Euer',p.mode==='gruppe'?'Euer':'Dein'):''}<b>${esc(e.title)}</b></div></div>`).join('')}</div>
+<div class="row"><button class="pri" data-a="p" data-p="restart">${ic('refresh')}Anderen Weg ausprobieren</button><button data-a="p" data-p="other">${ic('map')}Anderes Szenario</button></div></div>
+<div class="card2"><h3 class="sm">${ic('heart-handshake')}Wie ${p.mode==='gruppe'?'findet ihr':'findest du'} dieses Ergebnis?</h3>${p.rated?`<p style="margin:0">${ic('check')} Danke! Die Einschätzung „${esc(p.rated)}“ wurde gespeichert.</p>`:`<div class="rate">${[['thumb-up','Gefällt mir'],['mood-empty','Bin unsicher'],['thumb-down','Gefällt mir nicht']].map(([i,l])=>`<button data-a="p" data-p="rate" data-r="${l}">${ic(i,'lg')}<span>${l}</span></button>`).join('')}</div>`}</div>
+<div class="navrow">${back}</div>`}
+el.innerHTML=h;topbar();a11yPanel();worldRender();head()}
+function choose(id){const p=ui.play,t=trn(id);if(!t)return;const v={...p.vals};for(const m of S.metrics)v[m.id]=clamp(v[m.id]+(Number(t.effects?.[m.id])||0),0,100);
+p.hist.push({from:p.cur,t:id,prev:p.vals,vals:v,votes:p.mode==='gruppe'&&node(t.from)?.type==='entscheidung'?{...p.votes}:null});p.vals=v;p.cur=t.to;p.votes={};p.tie=null;p.err='';
+p.phase=showsFolge(t)?'folge':node(t.to).type==='ende'?'ende':'step';p.preview=0}
+function announce(m){$('#live').textContent='';setTimeout(()=>$('#live').textContent=m,50)}
+function speak(){if(!('speechSynthesis' in window)){announce('Vorlesen wird von diesem Browser nicht unterstützt.');return}
+try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#play').innerText.replace(/\s+/g,' '));u.lang='de-DE';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function pAct(b){const a=b.dataset.p;if(!ui.play)pNew();const p=ui.play,ph=p.phase;let rerender=true;
+switch(a){
+case'mode':p.mode=b.dataset.m;p.phase=p.mode==='solo'&&(S.roles||[]).length?'rolle':'wahl';break;
+case'role':p.role=b.dataset.id;p.phase='wahl';break;
+case'backrole':p.phase='rolle';p.role=null;break;
+case'scen':activate(b.dataset.id);save();ui.sim=null;ui.sel=null;ui.simStart=null;pNew(true);break;
+case'other':pNew(true);ui.play.phase='wahl';break;
+case'new':pNew();break;
+case'restart':pNew(true);break;
+case'choose':choose(b.dataset.id);break;
+case'next':p.phase=node(p.cur).type==='ende'?'ende':'step';break;
+case'back':{const x=p.hist.pop();if(!x)break;p.cur=x.from;p.vals=x.prev;p.phase='step';p.run=false;p.rated='';p.preview=0;p.votes=x.votes||{};p.tie=null;break}
+case'vp':case'vm':p.votes[b.dataset.id]=Math.max(0,(p.votes[b.dataset.id]||0)+(a==='vp'?1:-1));p.err='';p.tie=null;break;
+case'tally':{const os=outT(p.cur).filter(t=>condOk(t.cond,p.vals)),mx=Math.max(0,...os.map(t=>p.votes[t.id]||0));
+if(!mx){p.err='Tragt zuerst die Stimmen mit Plus und Minus ein.';break}const top=os.filter(t=>(p.votes[t.id]||0)===mx);
+if(top.length>1){p.tie=top.map(t=>t.id);announce('Gleichstand');break}choose(top[0].id);break}
+case'prev':p.preview=Number(b.dataset.n)||0;break;
+case'rate':{p.rated=b.dataset.r;let i=S.contribs.length+1;while(cb('b'+i))i++;
+S.contribs.push({id:'b'+i,text:b.dataset.r+' (Ergebnis: '+node(p.cur).title+')',subjectId:(S.subjects.find(s=>/bürger|bewohn/i.test(s.name))||{}).id||'',format:p.mode==='gruppe'?'Gruppenbewertung in der Simulation':'Bewertung in der Simulation',date:today(),tags:'Rückmeldung'});save();announce('Danke für die Einschätzung');break}
+case'info':rerender=false;openDlg(infoTrans(trn(b.dataset.id)));break;
+case'gl':{rerender=false;const g=(S.glossar||[]).find(x=>x.wort===b.dataset.g);if(g)openDlg(`<span class="kick">${ic('bulb')} Kurz erklärt</span><h2 id="dlg-t">${esc(g.wort)}</h2><p class="lead">${esc(g.text)}</p>`);break}
+case'roleinfo':{rerender=false;const ro=(S.roles||[]).find(x=>x.id===b.dataset.id);if(ro)openDlg(infoRole(ro,proj(p.vals[riskId()],Number(b.dataset.n)||0)));break}
+case'intro':rerender=false;openDlg(`<span class="kick">${ic('planet')} Worum geht es?</span><h2 id="dlg-t">${esc(S.name)}</h2><p class="lead">${gl(S.intro)}</p>`);break;
+case'close':rerender=false;closeDlg();break;
+case'speak':rerender=false;speak();break;
+case'a11y':ui.a11y=!ui.a11y;rerender=false;topbar();a11yPanel();break;
+case'w':rerender=false;WD.mode=b.dataset.w;worldRender();break}
+if(!rerender)return;const sy=window.scrollY;play();
+if(p!==ui.play||ui.play.phase!==ph||['choose','back','restart','new','scen','other'].includes(a)){const h2=$('#play h2');if(h2)h2.focus({preventScroll:true});window.scrollTo({top:0,behavior:pref.still?'auto':'smooth'});announce($('#play h2')?.textContent||'')}
+else window.scrollTo(0,sy)}
+
+/* ---------- Daten ---------- */
+function daten(){$('#d-json').value=libJSON(2);$('#d-msg').textContent='';
+$('#d-reset').innerHTML=ui.reset?'<span>Alles verwerfen und das Beispiel neu laden?</span><button class="danger" data-a="resetYes">Ja, zurücksetzen</button><button data-a="resetNo">Abbrechen</button>':'<button class="danger" data-a="reset">Alles auf Beispiel zurücksetzen</button>'}
+function load(txt){try{const o=JSON.parse(txt);
+if(Array.isArray(o.scenarios)&&o.scenarios.length){const E=exampleLib();SHARED.forEach(k=>{if(!Array.isArray(o[k]))o[k]=E[k]});L=o;activate(o.active)}
+else if(['nodes','trans','metrics'].every(k=>Array.isArray(o[k]))){const sc={...o};SHARED.forEach(k=>{if(Array.isArray(o[k]))o[k].forEach(x=>{if(x&&x.id&&!L[k].some(y=>y.id===x.id))L[k].push(x)});delete sc[k]});sc.id=uid('sz');sc.rollen=sc.rollen||[];L.scenarios.push(sc);activate(sc.id)}
+else throw 0;save();ui.play=null;ui.sel=null;ui.sim=null;ui.simStart=null;head();$('#d-msg').textContent='Geladen.';daten()}catch(e){$('#d-msg').textContent='Das ist kein gültiges Szenario im JSON-Format.'}}
+$('#d-file').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(load)});
+
+/* ---------- Aktionen und Ansichten ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-v]');if(!b)return;
+if(b.dataset.v){location.hash=b.dataset.v;return}
+const a=b.dataset.a,id=b.dataset.id,sel=selObj();
+switch(a){
+case'add':{const k=S.nodes.length;const n={id:uid('n'),type:b.dataset.t,title:TY[b.dataset.t]+' '+(k+1),text:'',contribIds:[],subjectId:'',reason:'',x:30+(k*47)%(GW-W-60),y:30+(k*61)%(GH-H-60)};S.nodes.push(n);if(!S.start)S.start=n.id;ui.sel={k:'n',id:n.id};save();drawGraph();panel();break}
+case'conn':ui.conn='wait';ui.sel=null;drawGraph();panel();break;
+case'connFrom':ui.conn=sel.id;panel();break;
+case'cancel':ui.conn=null;panel();break;
+case'start':S.start=sel.id;save();drawGraph();panel();break;
+case'delN':S.trans=S.trans.filter(t=>t.from!==sel.id&&t.to!==sel.id);S.nodes=S.nodes.filter(n=>n!==sel);if(S.start===sel.id)S.start=S.nodes[0]?.id||'';ui.sel=null;save();drawGraph();panel();break;
+case'delT':S.trans=S.trans.filter(t=>t!==sel);ui.sel=null;save();drawGraph();panel();break;
+case'selT':ui.sel={k:'t',id};drawGraph();panel();break;
+case'selN':ui.sel={k:'n',id};drawGraph();panel();break;
+case'up':{const i=S.trans.indexOf(sel);for(let j=i-1;j>=0;j--)if(S.trans[j].from===sel.from){S.trans.splice(i,1);S.trans.splice(j,0,sel);break}save();panel();break}
+case'showB':ui.hlB=id;ui.sel=null;location.hash='editor';break;
+case'editB':ui.editB=id;beitraege();$('#b-form').scrollIntoView({behavior:'smooth',block:'start'});break;
+case'cancelB':ui.editB=null;beitraege();break;
+case'delB':S.contribs=S.contribs.filter(c=>c.id!==id);L.scenarios.forEach(sc=>{sc.nodes.forEach(n=>n.contribIds=(n.contribIds||[]).filter(x=>x!==id));sc.trans.forEach(t=>{if(t.contribId===id)t.contribId=''})});save();beitraege();break;
+case'addS':S.subjects.push({id:uid('s'),name:'Neues Subjekt',role:''});save();grundlagen();break;
+case'delS':S.subjects=S.subjects.filter(s=>s.id!==id);save();grundlagen();break;
+case'addM':S.metrics.push({id:uid('m'),name:'Neue Kennzahl',start:50});save();grundlagen();break;
+case'delM':S.metrics=S.metrics.filter(m=>m.id!==id);save();grundlagen();break;
+case'choose':choose(id);break;
+case'back':{const x=ui.sim.hist.pop();ui.sim.cur=x.from;ui.sim.vals=x.prev;ui.sim.saved=false;simulation();break}
+case'restart':simNew();simulation();break;
+case'saveRun':{const sm=ui.sim;S.runs.push({end:node(sm.cur).title,path:sm.hist.map(x=>S.trans.find(t=>t.id===x.t)?.label||''),vals:Object.fromEntries(Object.entries(sm.vals).map(([k,v])=>[k,Math.round(v)])),start:sm.start});sm.saved=true;save();simulation();break}
+case'clearRuns':S.runs=[];save();simulation();break;
+case'p':pAct(b);break;
+case'goto':ui.sel={k:b.dataset.k,id};location.hash='editor';break;
+case'copy':navigator.clipboard.writeText($('#d-json').value).then(()=>$('#d-msg').textContent='Kopiert.',()=>{$('#d-json').select();$('#d-msg').textContent='Text ist markiert, bitte mit Strg+C kopieren.'});break;
+case'import':load($('#d-json').value);break;
+case'reset':ui.reset=true;daten();break;case'resetNo':ui.reset=false;daten();break;
+case'resetYes':ui.reset=false;load(JSON.stringify(exampleLib()));break;
+case'addSc':{const sc=emptyScenario();sc.subjects=L.subjects;L.scenarios.push(sc);activate(sc.id);save();ui.sel=null;ui.sim=null;ui.play=null;location.hash='grundlagen';route();break}
+case'delSc':ui.delSc=true;grundlagen();break;case'delScNo':ui.delSc=false;grundlagen();break;
+case'delScYes':ui.delSc=false;if(L.scenarios.length>1){L.scenarios=L.scenarios.filter(x=>x!==S);activate(L.scenarios[0].id);save();ui.sel=null;ui.sim=null;ui.play=null;route()}break;
+break}});
+function head(){const p=ui.view==='spielen',pre=!ui.play||['start','rolle','wahl'].includes(ui.play.phase);$('header').classList.toggle('play',p);$('#h-title').textContent=p?(pre?L.titel:(S.name||'Szenario')):'Werkstatt';
+$('#h-sub').textContent=p?'Du entscheidest, wir zeigen die Folgen.':'Beiträge erfassen, Szenarien bauen und auf ihren Ursprung zurückführen';
+$('#scen-pick').innerHTML=p?'':`<select id="sp-sel" aria-label="Szenario wählen">${L.scenarios.map(sc=>`<option value="${esc(sc.id)}"${sc===S?' selected':''}>${esc(sc.name)}</option>`).join('')}</select><button data-a="addSc">+ Szenario</button>`;
+document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',p?b.dataset.v==='spielen':b.dataset.v==='editor'))}
+document.addEventListener('change',e=>{if(e.target.id!=='sp-sel')return;activate(e.target.value);save();ui.sel=null;ui.sim=null;ui.simStart=null;ui.play=null;ui.delSc=false;route()});
+const VIEWS=['spielen','editor','beitraege','grundlagen','simulation','pruefung','daten'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'spielen';ui.view=v;
+VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+if(v!=='editor')ui.hlB=ui.view==='editor'?ui.hlB:null;
+head();if(v==='spielen')play();else if(v==='editor'){drawGraph();panel()}else if(v==='beitraege')beitraege();else if(v==='grundlagen')grundlagen();else if(v==='simulation')simulation();else if(v==='pruefung')pruefung();else daten()}
+window.addEventListener('hashchange',route);
+head();route();
+}
+</script>
+</body>
+</html>
